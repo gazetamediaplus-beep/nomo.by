@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Многополосные брошюры — Бренд Медиа плюс</title>
+<meta name="description" content="Многополосные брошюры A4 на скрепке в Бренд Медиа плюс. Страницы кратно 4, печать на SRA3, расчёт онлайн.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="/favicon.ico">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+  .product-title{font-size:28px;line-height:1.2;margin-bottom:8px;color:#0f172a}
+  .price-preview{background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:2px solid #bfdbfe;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+  .price-preview-label{font-size:12px;color:#475569;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .price-preview-value{font-size:15px;color:#334155;line-height:1.4}
+  .price-preview-value p{margin:2px 0}
+  .price-preview-value .total{font-size:26px;font-weight:800;color:#1d4ed8;line-height:1.1;margin-top:4px}
+  .variant-block.compact h4{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15px;color:#334155}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2563eb;color:#fff;font-size:12px;font-weight:700;flex:0 0 auto}
+  .form-field{display:flex;flex-direction:column;gap:6px}
+  .form-label{font-size:13px;color:#475569;font-weight:600}
+  .form-field input,.form-field textarea{font-size:15px}
+  .btn-primary{background:#2563eb;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .btn-primary:hover{background:#1d4ed8;box-shadow:0 6px 18px rgba(37,99,235,.45)}
+  .btn-sm{padding:8px 14px;font-size:13px}
+  .product-img-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#94a3b8;font-size:13px;text-align:center;padding:20px}
+  .product-img-placeholder svg{opacity:.5}
+  @media (max-width:768px){
+    .product-layout{padding-bottom:90px}
+    .breadcrumbs{font-size:13px;margin-bottom:12px;padding:8px 12px;background:#fff;border-radius:8px;border:1px solid #e2e8f0}
+    .product-title{font-size:22px}
+    .price-preview-value .total{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span></a>
+    <nav class="nav">
+      <a href="index.html">Каталог</a>
+      <a href="index.html#calc">Расчёт</a>
+      <a href="info.html">Полезно</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="site-search">
+      <input type="text" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off">
+      <div id="siteSearchResults" class="site-search-results"></div>
+    </div>
+    <div class="header-contacts">
+      <div class="hc-item"><span class="hc-label">Тел./факс</span><a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a></div>
+      <div class="hc-item"><span class="hc-label">Мобильный</span><a href="tel:+375292243243" class="hc-value">+375 (29) 224-32-43</a></div>
+      <div class="hc-item"><span class="hc-label">Email</span><a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a></div>
+    </div>
+    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </button>
+  </div>
+</header>
+<script>
+  (function () {
+    var btn = document.getElementById('headerContactsToggle');
+    var hdr = document.querySelector('.header');
+    if (!btn || !hdr) return;
+    btn.addEventListener('click', function () {
+      var open = hdr.classList.toggle('contacts-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+<main class="container section">
+  <div class="breadcrumbs" id="breadcrumbs"></div>
+  <div class="product-layout">
+    <div class="product-visual">
+      <div class="product-main-img">
+        <img id="mainImg" src="" alt="" style="display:none">
+        <div id="mainImgPlaceholder" class="product-img-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>Фото скоро появится</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <h1 id="prodTitle" class="product-title">Загрузка…</h1>
+      <p id="prodDesc" class="product-desc"></p>
+      <div class="price-preview" id="pricePreview">
+        <div class="price-preview-label">Цена</div>
+        <div class="price-preview-value" id="calcResult">—</div>
+      </div>
+      <div class="variant-block compact">
+        <h4><span class="step-num">1</span> Параметры брошюры</h4>
+        <div class="calc-fields">
+          <label>Плотность бумаги <select id="brochurePaper"></select></label>
+          <label>Количество страниц (кратно 4)
+            <select id="brochurePages">
+              <option value="8">8 страниц</option>
+              <option value="12">12 страниц</option>
+              <option value="16">16 страниц</option>
+              <option value="20">20 страниц</option>
+              <option value="24">24 страницы</option>
+              <option value="28">28 страниц</option>
+              <option value="32">32 страницы</option>
+            </select>
+          </label>
+        </div>
+        <label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;color:#475569;font-weight:500;margin-top:12px">
+          <input type="checkbox" id="brochureStaple" checked style="width:auto"> Скрепка (+<span id="staplePriceLabel">9.00</span> BYN за тираж)
+        </label>
+      </div>
+      <div class="variant-block compact">
+        <h4><span class="step-num">2</span> Количество</h4>
+        <div class="calc-fields">
+          <label>Тираж (шт)
+            <div class="qty-slider-row">
+              <input type="range" id="brochureQtyRange" min="1" max="500" step="1" value="10">
+              <input type="number" id="brochureQty" min="1" max="5000" step="1" value="10">
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="price-panel" id="pricePanel">
+        <h3>Оформить заявку</h3>
+        <div class="order-form" id="orderForm">
+          <label class="form-field"><span class="form-label">Ваше имя</span><input type="text" id="orderName" placeholder="Иван"></label>
+          <label class="form-field"><span class="form-label">Телефон</span><input type="tel" id="orderPhone" placeholder="+375 (29) 123-45-67"></label>
+                    <label class="form-field">
+            <span class="form-label">Комментарий (необязательно)</span>
+            <textarea id="orderComment" placeholder="Уточнения по заказу"></textarea>
+          </label>
+
+          <label class="pd-consent" style="display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;color:#475569;cursor:pointer;margin:4px 0 8px;">
+            <input type="checkbox" id="pdConsent" style="width:auto;margin-top:2px;flex:0 0 auto;" required>
+            <span>
+              Я согласен на обработку моих персональных данных (имя, телефон) для связи по заявке
+              в соответствии с <a href="privacy.html" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:underline;">Политикой конфиденциальности</a>.
+            </span>
+          </label>
+
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAFid9RplIBNsAPt8" data-theme="light"></div>
+
+          <div class="order-actions">
+            <button class="btn btn-primary" id="sendTelegram">📨 Отправить в Telegram</button>
+            <button class="btn btn-outline" id="sendEmail">✉️ Email</button>
+            <button class="btn btn-outline btn-sm" id="sendViber">Viber</button>
+          </div>
+          <p class="order-status" id="orderStatus"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer"><div class="container">© Бренд Медиа плюс, 2026</div></footer>
+<div class="sticky-price-bar" id="stickyPriceBar" hidden>
+  <div class="sticky-price-bar-inner">
+    <div class="sticky-price-text"><span class="sticky-price-label">Итого:</span><span class="sticky-price-value" id="stickyPriceValue">—</span></div>
+    <button type="button" class="btn btn-small" id="stickyPriceDetailsBtn">Подробнее ▾</button>
+  </div>
+</div>
+<div class="modal price-panel-modal" id="pricePanelModal" style="display:none">
+  <div class="modal-box" style="max-width:640px;max-height:92vh">
+    <div class="price-panel-modal-head">
+      <h3>Параметры заказа</h3>
+      <button type="button" class="btn btn-outline btn-small" id="pricePanelCollapseBtn">Свернуть ▴</button>
+    </div>
+    <div id="pricePanelMount"></div>
+  </div>
+</div>
+<script src="js/init-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/search.js"></script>
+<script src="js/seo.js"></script>
+<script src="js/order-common.js"></script>
+<script src="js/product-brochure.js"></script>
+</body>
+</html>

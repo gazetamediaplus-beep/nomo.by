@@ -1,0 +1,2773 @@
+{
+    "brands": [
+        {
+            "id": "colop",
+            "name": "COLOP"
+        },
+        {
+            "id": "trodat",
+            "name": "TRODAT"
+        },
+        {
+            "id": "grm",
+            "name": "GRM"
+        }
+    ],
+    "shapes": [
+        {
+            "id": "rect",
+            "name": "Прямоугольные"
+        },
+        {
+            "id": "square",
+            "name": "Квадратные"
+        },
+        {
+            "id": "oval",
+            "name": "Овальные"
+        },
+        {
+            "id": "tri",
+            "name": "Треугольные"
+        },
+        {
+            "id": "round",
+            "name": "Круглые"
+        }
+    ],
+    "colors": [
+        {
+            "id": "black",
+            "name": "Чёрный",
+            "hex": "#0f172a"
+        },
+        {
+            "id": "blue",
+            "name": "Синий",
+            "hex": "#2563eb"
+        },
+        {
+            "id": "red",
+            "name": "Красный",
+            "hex": "#dc2626"
+        },
+        {
+            "id": "green",
+            "name": "Зелёный",
+            "hex": "#16a34a"
+        },
+        {
+            "id": "transparent",
+            "name": "Бесцветный",
+            "hex": "#e2e8f0"
+        }
+    ],
+    "items": [
+        {
+            "id": "c-r-1",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer C10",
+            "size": "27 × 10",
+            "sizeCliche": "25 × 8",
+            "purpose": "Мини-штамп, реквизиты, «Оплачено»",
+            "priceKit": 38,
+            "priceBody": 20,
+            "pricePad": 0,
+            "priceCliche": 15,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/round/c-r-1/images/Colop-Printer-10-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/round/c-r-1/images/Colop-Printer-10-black.jpg",
+                "blue": "images/catalog/colop/round/c-r-1/images/Colop-Printer-10-blue.jpg",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-r-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-r-1/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-r-1/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-r-1/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-r-1/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-r-1/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-r-2",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer C20",
+            "size": "38 × 14",
+            "sizeCliche": "36 × 12",
+            "purpose": "Стандартный малый штамп, ФИО, должность",
+            "priceKit": 40,
+            "priceBody": 25,
+            "pricePad": 0,
+            "priceCliche": 20,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-black.jpg",
+                "blue": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-blue.jpg",
+                "red": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-red.jpg",
+                "green": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-green.jpg",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-r-2-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/c-r-2/pads/e_20-Colop-Printer20-PrinterC20-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-2-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/c-r-2/pads/e_20-Colop-Printer20-PrinterC20-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-2-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/c-r-2/pads/e_20-Colop-Printer20-PrinterC20-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-2-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/c-r-2/pads/e_20-Colop-Printer20-PrinterC20-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-2-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/c-r-2/pads/e_20-Colop-Printer20-PrinterC20-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-r-3",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer C30",
+            "size": "47 × 18",
+            "sizeCliche": "45 × 16",
+            "purpose": "Самый популярный офисный размер",
+            "priceKit": 45,
+            "priceBody": 25,
+            "pricePad": 0,
+            "priceCliche": 25,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/c-r-3/Colop-Printer-C-30-1.png",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-black.jpg",
+                "blue": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-blue.jpg",
+                "red": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-red.jpg",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-r-3-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-3/pads/e_30-Colop-Printer30-PrinterC30-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-3-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-3/pads/e_30-Colop-Printer30-PrinterC30-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-3-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-3/pads/e_30-Colop-Printer30-PrinterC30-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-3-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-3/pads/e_30-Colop-Printer30-PrinterC30-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-3-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-3/pads/e_30-Colop-Printer30-PrinterC30-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-r-4",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer C40",
+            "size": "59 × 23",
+            "sizeCliche": "57 × 21",
+            "purpose": "Большой штамп, полные реквизиты",
+            "priceKit": 45,
+            "priceBody": 30,
+            "pricePad": 0,
+            "priceCliche": 25,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                "blue": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-blue.jpg",
+                "red": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-red.jpg",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-r-4-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-4/pads/e_40-Colop-Printer40-PrinterC40-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-4-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-4/pads/e_40-Colop-Printer40-PrinterC40-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-4-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-4/pads/e_40-Colop-Printer40-PrinterC40-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-4-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-4/pads/e_40-Colop-Printer40-PrinterC40-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-4-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-4/pads/e_40-Colop-Printer40-PrinterC40-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-r-5",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer C50",
+            "size": "69 × 30",
+            "sizeCliche": "67 × 28",
+            "purpose": "Крупный штамп",
+            "priceKit": 75,
+            "priceBody": 40,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/c-r-5/images/Colop-Printer-50-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/c-r-5/images/Colop-Printer-50-black.jpg",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-r-5-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-5/pads/e_50-Colop-Printer50-PrinterC50-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-5-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-5/pads/e_50-Colop-Printer50-PrinterC50-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-5-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-5/pads/e_50-Colop-Printer50-PrinterC50-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-5-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-5/pads/e_50-Colop-Printer50-PrinterC50-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-5-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-5/pads/e_50-Colop-Printer50-PrinterC50-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-r-6",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer 55",
+            "size": "60 × 40",
+            "sizeCliche": "58 × 38",
+            "purpose": "Широкий формат",
+            "priceKit": 75,
+            "priceBody": 54,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-black.jpg",
+                "blue": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-blue.jpg",
+                "red": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-red.jpg",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-r-6-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/c-r-6/pads/e_55-Colop-Printer-55-Printer-55-Dater-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-6-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/c-r-6/pads/e_55-Colop-Printer-55-Printer-55-Dater-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-6-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/c-r-6/pads/e_55-Colop-Printer-55-Dater-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-6-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-c-r-6-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/c-r-6/pads/e_55-Colop-Printer-55-Printer-55-Dater-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-r-7",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer 35",
+            "size": "50 × 30",
+            "sizeCliche": "48 × 28",
+            "purpose": "Максимальный размер",
+            "priceKit": 75,
+            "priceBody": 52,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/c-r-7/images/Colop-Printer-35-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/c-r-7/images/Colop-Printer-35-black.jpg",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-r-7-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-7/pads/e_35-Colop-Printer35-Printer35Dater-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-7-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-7/pads/e_35-Colop-Printer35-Printer35Dater-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-7-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-7/pads/e_35-Colop-Printer35-Printer35Dater-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-7-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-7/pads/e_35-Colop-Printer35-Printer35Dater-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-7-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 25,
+                    "image": "images/catalog/colop/rect/c-r-7/pads/e_35-Colop-Printer35-Printer35Dater-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-r-8",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer 15",
+            "size": "69 × 10",
+            "sizeCliche": "67 × 8",
+            "purpose": "Ультратонкая оснастка",
+            "priceKit": 55,
+            "priceBody": 45,
+            "pricePad": 0,
+            "priceCliche": 18,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/c-r-8/images/Colop-Printer-15-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/c-r-8/images/Colop-Printer-15-black.jpg",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-r-8-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-8/pads/E_15-Colop-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-8-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-8/pads/E_15-Colop-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-8-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-8/pads/E_15-Colop-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-8-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-8/pads/E_15-Colop-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-r-8-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-r-8/pads/E_15-Colop-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-sq-1",
+            "brandId": "colop",
+            "shapeId": "square",
+            "name": "Printer Q20",
+            "size": "20 × 20",
+            "sizeCliche": "18 × 18",
+            "purpose": "Мини-логотип",
+            "priceKit": 55,
+            "priceBody": 38,
+            "pricePad": 0,
+            "priceCliche": 25,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-sq-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-sq-2",
+            "brandId": "colop",
+            "shapeId": "square",
+            "name": "Printer Q30",
+            "size": "30 × 30",
+            "sizeCliche": "28 × 28",
+            "purpose": "QR-код",
+            "priceKit": 57,
+            "priceBody": 40,
+            "pricePad": 0,
+            "priceCliche": 30,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-sq-2-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-2-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-2-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-2-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-2-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-sq-3",
+            "brandId": "colop",
+            "shapeId": "square",
+            "name": "Printer Q40",
+            "size": "40 × 40",
+            "sizeCliche": "38 × 38",
+            "purpose": "Крупный логотип",
+            "priceKit": 85,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-sq-3-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-3-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-3-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-3-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-sq-3-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-ov-1",
+            "brandId": "colop",
+            "shapeId": "oval",
+            "name": "Printer Oval 44",
+            "size": "41 × 24",
+            "sizeCliche": "39 × 22",
+            "purpose": "Малая овальная печать",
+            "priceKit": 80,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 30,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/oval/c-ov-1/images/Colop-Printer-Oval-44-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/oval/c-ov-1/images/Colop-Printer-Oval-44-black.jpg",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-ov-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 25,
+                    "image": "images/catalog/colop/oval/c-ov-1/pads/e_oval44-Colop-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-ov-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 25,
+                    "image": "images/catalog/colop/oval/c-ov-1/pads/e_oval44-Colop-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-ov-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 25,
+                    "image": "images/catalog/colop/oval/c-ov-1/pads/e_oval44-Colop-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-ov-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 25,
+                    "image": "images/catalog/colop/oval/c-ov-1/pads/e_oval44-Colop-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-ov-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 25,
+                    "image": "images/catalog/colop/oval/c-ov-1/pads/e_oval44-Colop-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-ov-2",
+            "brandId": "colop",
+            "shapeId": "oval",
+            "name": "Printer Oval 55",
+            "size": "58 × 37",
+            "sizeCliche": "56 × 35",
+            "purpose": "Самый ходовой овал",
+            "priceKit": 85,
+            "priceBody": 55,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/oval/c-ov-2/images/Colop-Printer-Oval-55-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/oval/c-ov-2/images/Colop-Printer-Oval-55-black.jpg",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-ov-2-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 28,
+                    "image": "images/catalog/colop/oval/c-ov-2/pads/e_oval55-Colop-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-ov-2-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 28,
+                    "image": "images/catalog/colop/oval/c-ov-2/pads/e_oval55-Colop-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-ov-2-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 28,
+                    "image": "images/catalog/colop/oval/c-ov-2/pads/e_oval55-Colop-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-ov-2-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 28,
+                    "image": "images/catalog/colop/oval/c-ov-2/pads/e_oval55-Colop-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-ov-2-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 28,
+                    "image": "images/catalog/colop/oval/c-ov-2/pads/e_oval55-Colop-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-tri-1",
+            "brandId": "colop",
+            "shapeId": "tri",
+            "name": "Printer Triangel 30",
+            "size": "30 × 30 × 30",
+            "sizeCliche": "28 × 28 × 28",
+            "purpose": "Малый треугольник",
+            "priceKit": 60,
+            "priceBody": 40,
+            "pricePad": 0,
+            "priceCliche": 25,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-tri-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-tri-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-tri-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-tri-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-tri-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-tri-2",
+            "brandId": "colop",
+            "shapeId": "tri",
+            "name": "Printer Triangel T45",
+            "size": "45 × 45 × 45",
+            "sizeCliche": "43 × 43 × 43",
+            "purpose": "Стандартный треугольник",
+            "priceKit": 75,
+            "priceBody": 45,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/tri/c-tri-2/images/Colop-Printer-T45-color-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/tri/c-tri-2/images/Colop-Printer-T45-color-black.jpg",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-tri-2-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 22,
+                    "image": "images/catalog/colop/tri/c-tri-2/pads/E_T45-Colop-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-tri-2-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 22,
+                    "image": "images/catalog/colop/tri/c-tri-2/pads/E_T45-Colop-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-tri-2-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 22,
+                    "image": "images/catalog/colop/tri/c-tri-2/pads/E_T45-Colop-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-tri-2-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 22,
+                    "image": "images/catalog/colop/tri/c-tri-2/pads/E_T45-Colop-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-tri-2-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 22,
+                    "image": "images/catalog/colop/tri/c-tri-2/pads/E_T45-Colop-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-rd-1",
+            "brandId": "colop",
+            "shapeId": "round",
+            "name": "Printer R17",
+            "size": "Ø 17",
+            "sizeCliche": "Ø 15",
+            "purpose": "Мини-штамп",
+            "priceKit": 48,
+            "priceBody": 29,
+            "pricePad": 0,
+            "priceCliche": 20,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/round/c-rd-1/images/Colop-Printer-R17-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/round/c-rd-1/images/Colop-Printer-R17-black.jpg",
+                "blue": "images/catalog/colop/round/c-rd-1/images/Colop-Printer-R17-blue.jpg",
+                "red": "images/catalog/colop/round/c-rd-1/images/Colop-Printer-R17-red.jpg",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-rd-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-rd-1/pads/E_R17-Colop-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-rd-1/pads/E_R17-Colop-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-rd-1/pads/E_R17-Colop-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-rd-1/pads/E_R17-Colop-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 17,
+                    "image": "images/catalog/colop/round/c-rd-1/pads/E_R17-Colop-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-rd-2",
+            "brandId": "colop",
+            "shapeId": "round",
+            "name": "Printer R24",
+            "size": "Ø 24",
+            "sizeCliche": "Ø 22",
+            "purpose": "Малый круг",
+            "priceKit": 52,
+            "priceBody": 36,
+            "pricePad": 0,
+            "priceCliche": 20,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/round/c-rd-2/images/Colop-Printer-R24-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/round/c-rd-2/images/Colop-Printer-R24-black.jpg",
+                "blue": "images/catalog/colop/round/c-rd-2/images/Colop-Printer-R24-blue.jpg",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-rd-2-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 20,
+                    "image": "images/catalog/colop/round/c-rd-2/pads/E_R24-Colop-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-2-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 20,
+                    "image": "images/catalog/colop/round/c-rd-2/pads/E_R24-Colop-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-2-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 20,
+                    "image": "images/catalog/colop/round/c-rd-2/pads/E_R24-Colop-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-2-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 20,
+                    "image": "images/catalog/colop/round/c-rd-2/pads/E_R24-Colop-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-2-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 20,
+                    "image": "images/catalog/colop/round/c-rd-2/pads/E_R24-Colop-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-rd-3",
+            "brandId": "colop",
+            "shapeId": "round",
+            "name": "Printer R30",
+            "size": "Ø 30",
+            "sizeCliche": "Ø 28",
+            "purpose": "Универсальный круг",
+            "priceKit": 55,
+            "priceBody": 40,
+            "pricePad": 0,
+            "priceCliche": 25,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-rd-3-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-3-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-3-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-3-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-3-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-rd-4",
+            "brandId": "colop",
+            "shapeId": "round",
+            "name": "Printer R40",
+            "size": "Ø 40",
+            "sizeCliche": "Ø 38",
+            "purpose": "Крупный штамп",
+            "priceKit": 85,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/round/c-rd-4/images/Trodat-46042.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-chernaya.jpg",
+                "blue": "",
+                "red": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-rubin.jpg",
+                "green": "",
+                "transparent": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-belaya.jpg"
+            },
+            "pads": [
+                {
+                    "id": "pad-c-rd-4-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 28,
+                    "image": "images/catalog/colop/round/c-rd-4/pads/E_R40-Colop-black-1.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-4-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 28,
+                    "image": "images/catalog/colop/round/c-rd-4/pads/E_R40-Colop-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-4-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 28,
+                    "image": "images/catalog/colop/round/c-rd-4/pads/E_R40-Colop-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-4-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 28,
+                    "image": "images/catalog/colop/round/c-rd-4/pads/E_R40-Colop-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-4-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 28,
+                    "image": "images/catalog/colop/round/c-rd-4/pads/E_R40-Colop-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-rd-5",
+            "brandId": "colop",
+            "shapeId": "round",
+            "name": "Printer R45",
+            "size": "Ø 45",
+            "sizeCliche": "Ø 43",
+            "purpose": "Максимальный размер",
+            "priceKit": 85,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-rd-5-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-5-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-5-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-5-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-5-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-rd-6",
+            "brandId": "colop",
+            "shapeId": "round",
+            "name": "Colop R2045 металлическая",
+            "size": "Ø 45",
+            "sizeCliche": "Ø 43",
+            "purpose": "Премиум",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-rd-6-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-6-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-6-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-6-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-6-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "c-rd-7",
+            "brandId": "colop",
+            "shapeId": "round",
+            "name": "FSC Mix R30",
+            "size": "Ø 30",
+            "sizeCliche": "Ø 28",
+            "purpose": "Эко-серия",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-rd-7-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-7-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-7-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-7-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-rd-7-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "t-r-1",
+            "brandId": "trodat",
+            "shapeId": "rect",
+            "name": "Printy 4910",
+            "size": "26 × 9",
+            "sizeCliche": "24 × 7",
+            "purpose": "Мини-штамп",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-t-r-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "t-r-2",
+            "brandId": "trodat",
+            "shapeId": "rect",
+            "name": "Printy 4911",
+            "size": "38 × 14",
+            "sizeCliche": "36 × 12",
+            "purpose": "Стандартный малый штамп",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-t-r-2-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-2-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-2-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-2-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-2-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "t-r-3",
+            "brandId": "trodat",
+            "shapeId": "rect",
+            "name": "Printy 4912",
+            "size": "47 × 18",
+            "sizeCliche": "45 × 16",
+            "purpose": "Популярный офисный размер",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-t-r-3-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-3-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-3-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-3-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-3-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "t-r-4",
+            "brandId": "trodat",
+            "shapeId": "rect",
+            "name": "Printy 4913",
+            "size": "58 × 22",
+            "sizeCliche": "56 × 20",
+            "purpose": "Большой штамп",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-t-r-4-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-4-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-4-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-4-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-4-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "t-r-5",
+            "brandId": "trodat",
+            "shapeId": "rect",
+            "name": "Printy 4927",
+            "size": "60 × 40",
+            "sizeCliche": "58 × 38",
+            "purpose": "Широкий формат",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-t-r-5-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-5-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-5-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-5-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-5-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "t-r-6",
+            "brandId": "trodat",
+            "shapeId": "round",
+            "name": "Ideal 46042",
+            "size": "Ø 42",
+            "sizeCliche": "Ø 40",
+            "purpose": "Профессиональная серия",
+            "priceKit": 85,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-black.jpg",
+                "blue": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-blue.jpg",
+                "red": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-red.jpg",
+                "green": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-green.jpg",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-t-r-6-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 28,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-t-r-6-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 28,
+                    "image": "images/catalog/trodat/round/t-r-6/pads/6_46042-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-t-r-6-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 28,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-t-r-6-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 28,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-t-r-6-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 28,
+                    "image": "images/catalog/trodat/round/t-r-6/pads/6_46042-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "g-r-1",
+            "brandId": "grm",
+            "shapeId": "rect",
+            "name": "GRM 20",
+            "size": "38 × 14",
+            "sizeCliche": "36 × 12",
+            "purpose": "Эконом-штамп",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-g-r-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "g-r-2",
+            "brandId": "grm",
+            "shapeId": "rect",
+            "name": "GRM 30",
+            "size": "47 × 18",
+            "sizeCliche": "45 × 16",
+            "purpose": "Эконом-штамп",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-g-r-2-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-2-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-2-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-2-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-2-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "g-r-3",
+            "brandId": "grm",
+            "shapeId": "rect",
+            "name": "GRM 40",
+            "size": "59 × 23",
+            "sizeCliche": "57 × 21",
+            "purpose": "Эконом-штамп",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-g-r-3-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-3-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-3-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-3-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-3-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "g-r-4",
+            "brandId": "grm",
+            "shapeId": "rect",
+            "name": "GRM 4927 P3 Hummer",
+            "size": "60 × 40",
+            "sizeCliche": "58 × 38",
+            "purpose": "Усиленный корпус",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-g-r-4-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-4-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-4-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-4-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-r-4-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "g-rd-1",
+            "brandId": "grm",
+            "shapeId": "round",
+            "name": "GRM R24 Office",
+            "size": "Ø 24",
+            "sizeCliche": "Ø 22",
+            "purpose": "Офисная печать",
+            "priceKit": 0,
+            "priceBody": 0,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-g-rd-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-rd-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-rd-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-rd-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-rd-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "g-rd-2",
+            "brandId": "grm",
+            "shapeId": "round",
+            "name": "GRM R40 Hummer",
+            "size": "Ø 40",
+            "sizeCliche": "Ø 38",
+            "purpose": "Усиленная автоматическая печать",
+            "priceKit": 85,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/grm/round/g-rd-2/images/grm-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/grm/round/g-rd-2/images/grm-black.jpg",
+                "blue": "images/catalog/grm/round/g-rd-2/images/grm-blue.jpg",
+                "red": "images/catalog/grm/round/g-rd-2/images/grm-red.jpg",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-g-rd-2-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-g-rd-2-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 28,
+                    "image": "images/catalog/grm/round/g-rd-2/pads/2694.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-rd-2-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 28,
+                    "image": "images/catalog/grm/round/g-rd-2/pads/images-1.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-rd-2-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 28,
+                    "image": "images/catalog/grm/round/g-rd-2/pads/images.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-g-rd-2-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": false
+                }
+            ]
+        },
+        {
+            "id": "c-dt-1",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer 25",
+            "size": "75 × 15",
+            "sizeCliche": "73 × 13",
+            "purpose": "Датер (только оснастка)",
+            "priceKit": 58,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 20,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/c-dt-1/images/Colop-Printer-25-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/c-dt-1/images/Colop-Printer-25-black.jpg",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-c-dt-1-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-dt-1/pads/E_25-Colop-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-dt-1-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-dt-1/pads/E_25-Colop-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-dt-1-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-dt-1/pads/E_25-Colop-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-dt-1-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-dt-1/pads/E_25-Colop-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-c-dt-1-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 20,
+                    "image": "images/catalog/colop/rect/c-dt-1/pads/E_25-Colop-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "cat-1793363251797",
+            "brandId": "trodat",
+            "shapeId": "round",
+            "name": "Trodat Micro Printy 9342",
+            "size": "Ø 42",
+            "sizeCliche": "Ø 40",
+            "purpose": "",
+            "priceKit": 85,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/trodat/round/cat-1793363251797/images/Trodat-9342-micro-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/trodat/round/cat-1793363251797/images/Trodat-9342-micro-black.jpg",
+                "blue": "images/catalog/trodat/round/cat-1793363251797/images/Trodat-9342-micro-blue.jpg",
+                "red": "images/catalog/trodat/round/cat-1793363251797/images/Trodat-9342-micro-red.jpg",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-cat-1793363251797-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-cat-1793363251797-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-cat-1793363251797-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-cat-1793363251797-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": false
+                },
+                {
+                    "id": "pad-cat-1793363251797-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": false
+                }
+            ]
+        },
+        {
+            "id": "cat-1793363515812",
+            "brandId": "trodat",
+            "shapeId": "square",
+            "name": "Trodat Printy 4924",
+            "size": "40 × 40",
+            "sizeCliche": "38 × 38",
+            "purpose": "",
+            "priceKit": 85,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/trodat/square/cat-1793363515812/images/Trodat-4924-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/trodat/square/cat-1793363515812/images/Trodat-4924-black.jpg",
+                "blue": "images/catalog/trodat/square/cat-1793363515812/images/Trodat-4924-blue.jpg",
+                "red": "images/catalog/trodat/square/cat-1793363515812/images/Trodat-4924-red.jpg",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-cat-1793363515812-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793363515812-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793363515812-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793363515812-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793363515812-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 0,
+                    "image": "",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "cat-1793610795907",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Printer C60",
+            "size": "75 × 37",
+            "sizeCliche": "73 × 35",
+            "purpose": "",
+            "priceKit": 75,
+            "priceBody": 50,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/cat-1793610795907/images/Colop-Printer-C60-black.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/cat-1793610795907/images/Colop-Printer-C60-black.jpg",
+                "blue": "images/catalog/colop/rect/cat-1793610795907/images/Colop-Printer-C60-blue.jpg",
+                "red": "images/catalog/colop/rect/cat-1793610795907/images/Colop-Printer-C60-red.jpg",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-cat-1793610795907-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/cat-1793610795907/pads/e_60-Colop-Printer-60-Printer-C60-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793610795907-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/cat-1793610795907/pads/e_60-Colop-Printer-60-Printer-C60-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793610795907-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/cat-1793610795907/pads/e_60-Colop-Printer-60-Printer-C60-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793610795907-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/cat-1793610795907/pads/e_60-Colop-Printer-60-Printer-C60-green-1.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793610795907-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 28,
+                    "image": "images/catalog/colop/rect/cat-1793610795907/pads/e_60-Colop-Printer-60-Printer-C60-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "cat-1793719304191",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Датер Colop S120",
+            "size": "23 × 4",
+            "sizeCliche": "21 × 2",
+            "purpose": "",
+            "priceKit": 28,
+            "priceBody": 28,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": false,
+            "imageStamp": "images/catalog/colop/rect/cat-1793719304191/images/dater-s120-Colop1.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "images/catalog/colop/rect/cat-1793719304191/images/dater-s120-Colop1.jpg",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-cat-1793719304191-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793719304191-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793719304191-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793719304191-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793719304191-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "cat-1793719741959",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Нумератор S126",
+            "size": "23 × 4",
+            "sizeCliche": "21 × 2",
+            "purpose": "",
+            "priceKit": 27,
+            "priceBody": 27,
+            "pricePad": 0,
+            "priceCliche": 0,
+            "available": true,
+            "hasCliche": false,
+            "imageStamp": "images/catalog/colop/rect/cat-1793719741959/images/numerator-s126-Colop.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "",
+                "blue": "images/catalog/colop/rect/cat-1793719741959/images/numerator-s126-Colop.jpg",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-cat-1793719741959-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793719741959-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793719741959-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793719741959-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793719741959-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 18,
+                    "image": "images/catalog/colop/rect/cat-1793719304191/pads/e_10-Colop-Printer10-PrinterC10-S160-S120-S120W-S-126-no-color.jpg",
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "cat-1793773264808",
+            "brandId": "colop",
+            "shapeId": "rect",
+            "name": "Датер colop 35",
+            "size": "50 × 30",
+            "sizeCliche": "48 × 28",
+            "purpose": "",
+            "priceKit": 95,
+            "priceBody": 65,
+            "pricePad": 0,
+            "priceCliche": 35,
+            "available": true,
+            "hasCliche": true,
+            "imageStamp": "images/catalog/colop/rect/cat-1793773264808/images/dater-printer35-Colop.jpg",
+            "imagePad": "",
+            "images": {
+                "black": "images/catalog/colop/rect/cat-1793773264808/images/dater-printer35-Colop.jpg",
+                "blue": "",
+                "red": "",
+                "green": "",
+                "transparent": ""
+            },
+            "pads": [
+                {
+                    "id": "pad-cat-1793773264808-black",
+                    "colorId": "black",
+                    "colorName": "Чёрная",
+                    "price": 22,
+                    "image": "images/catalog/colop/rect/cat-1793773264808/pads/e_35Colop-Printer35-Printer35Dater-black.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793773264808-blue",
+                    "colorId": "blue",
+                    "colorName": "Синяя",
+                    "price": 22,
+                    "image": "images/catalog/colop/rect/cat-1793773264808/pads/e_35Colop-Printer35-Printer35Dater-blue.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793773264808-red",
+                    "colorId": "red",
+                    "colorName": "Красная",
+                    "price": 22,
+                    "image": "images/catalog/colop/rect/cat-1793773264808/pads/e_35Colop-Printer35-Printer35Dater-red.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793773264808-green",
+                    "colorId": "green",
+                    "colorName": "Зелёная",
+                    "price": 22,
+                    "image": "images/catalog/colop/rect/cat-1793773264808/pads/e_35Colop-Printer35-Printer35Dater-green.jpg",
+                    "available": true
+                },
+                {
+                    "id": "pad-cat-1793773264808-transparent",
+                    "colorId": "transparent",
+                    "colorName": "Бесцветная",
+                    "price": 22,
+                    "image": "images/catalog/colop/rect/cat-1793773264808/pads/e_35Colop-Printer35-Printer35Dater-no-color.jpg",
+                    "available": true
+                }
+            ]
+        }
+    ]
+}

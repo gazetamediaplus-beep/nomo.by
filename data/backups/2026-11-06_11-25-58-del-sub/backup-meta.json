@@ -1,0 +1,11 @@
+{
+    "created_at": "2026-11-06T11:25:58+03:00",
+    "reason": "del-sub",
+    "files": [
+        "products.json",
+        "categories.json",
+        "stamp-catalog.json"
+    ],
+    "server": "nomo.by",
+    "admin_ip": "178.122.138.80"
+}

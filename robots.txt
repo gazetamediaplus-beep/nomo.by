@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /data/
+Disallow: /templates/
+Disallow: /*.php$
+Allow: /product.php
+Allow: /category.php
+
+Sitemap: https://nomo.by/sitemap.xml

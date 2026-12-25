@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Полезная информация — Бренд Медиа плюс</title>
+<meta name="description" content="Инструкция по заправке штемпельной подушки, образцы заявки на изготовление печати и акта об уничтожении. Полезные материалы для клиентов.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="/favicon.ico">
+<style>
+  /* Локальные стили для страницы "Полезно", чтобы не менять style.css */
+  .info-page { max-width: 900px; margin: 0 auto; }
+  .info-intro { color: #475569; margin-bottom: 32px; font-size: 16px; }
+
+  .info-accordion { display: flex; flex-direction: column; gap: 16px; }
+  .info-item {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .info-item:hover { box-shadow: 0 4px 16px rgba(15,23,42,.06); }
+  .info-item.open { border-color: #93c5fd; box-shadow: 0 4px 20px rgba(37,99,235,.12); }
+
+  .info-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+  }
+  .info-header:hover { background: #f8fafc; }
+  .info-icon {
+    flex: 0 0 44px;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: #eff6ff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    color: #2563eb;
+  }
+  .info-title {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+  .info-arrow {
+    flex: 0 0 auto;
+    color: #94a3b8;
+    font-size: 18px;
+    transition: transform .25s;
+  }
+  .info-item.open .info-arrow { transform: rotate(180deg); color: #2563eb; }
+
+  .info-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+    background: #fff;
+  }
+  .info-item.open .info-body { max-height: 2000px; }
+  .info-body-inner {
+    padding: 0 24px 24px 24px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .info-body-inner h4 {
+    font-size: 15px;
+    color: #0f172a;
+    margin: 16px 0 8px;
+  }
+  .info-body-inner h4:first-child { margin-top: 0; }
+  .info-body-inner ol, .info-body-inner ul {
+    margin: 8px 0 16px;
+    padding-left: 22px;
+  }
+  .info-body-inner li { margin-bottom: 6px; }
+  .info-body-inner p { margin: 8px 0; }
+
+  .info-note {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #92400e;
+  }
+  .info-note strong { color: #78350f; }
+
+  .info-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .info-downloads a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2563eb;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .info-downloads a:hover { background: #1d4ed8; }
+  .info-downloads a.secondary {
+    background: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+  }
+  .info-downloads a.secondary:hover { background: #2563eb; color: #fff; }
+
+  /* Видео-обёртка */
+  .info-video {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 16px 0;
+    background: #000;
+  }
+  .info-video iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 600px) {
+    .info-header { padding: 16px; gap: 12px; }
+    .info-icon { flex: 0 0 38px; width: 38px; height: 38px; font-size: 18px; }
+    .info-title { font-size: 15px; }
+    .info-body-inner { padding: 0 16px 20px 16px; padding-top: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span></a>
+    <nav class="nav">
+      <a href="index.html">Каталог</a>
+      <a href="index.html#calc">Расчёт</a>
+      <a href="info.html">Полезно</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+        <div class="site-search">
+      <input type="text" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off">
+      <div id="siteSearchResults" class="site-search-results"></div>
+    </div>
+    <div class="header-contacts">
+      <div class="hc-item"><span class="hc-label">Тел./факс</span><a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a></div>
+      <div class="hc-item"><span class="hc-label">Мобильный</span><a href="tel:+375292243243" class="hc-value">+375 (29) 224-32-43</a></div>
+      <div class="hc-item"><span class="hc-label">Email</span><a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a></div>
+    </div>
+    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var btn = document.getElementById('headerContactsToggle');
+    var hdr = document.querySelector('.header');
+    if (!btn || !hdr) return;
+    btn.addEventListener('click', function () {
+      var open = hdr.classList.toggle('contacts-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+<div class="container section">
+  <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Полезная информация</span></div>
+
+  <div class="info-page">
+  <h2>Полезная информация</h2>
+  <p class="info-intro">
+  Инструкции по уходу за штемпельной продукцией и образцы документов для оформления заказов
+  и уничтожения печатей в соответствии с законодательством Республики Беларусь.
+</p>
+
+<!-- ===== Липкое мини-меню (теги-якоря) ===== -->
+<div class="info-tags" id="infoTags">
+  <a href="#refill" class="info-tag active" data-target="refill">💧 Заправка подушки</a>
+  <a href="#zayavka" class="info-tag" data-target="zayavka">📄 Образец заявки</a>
+  <a href="#unichtozhenie" class="info-tag" data-target="unichtozhenie">📋 Уничтожение печати</a>
+</div>
+
+<div class="info-accordion" id="infoAccordion">
+
+      <!-- Блок 1: Заправка подушки -->
+      <div class="info-item open" id="refill">
+        <div class="info-header" data-toggle="info">
+          <div class="info-icon">💧</div>
+          <div class="info-title">Как заправить штемпельную подушку краской</div>
+          <div class="info-arrow">▾</div>
+        </div>
+        <div class="info-body">
+          <div class="info-body-inner">
+            <p>Когда оттиск становится бледным и неровным, подушку не обязательно менять — её можно заправить.</p>
+
+            <h4>Что понадобится</h4>
+            <ul>
+              <li>Штемпельная краска <strong>только на водной основе</strong> (подходит для бумаги).</li>
+              <li>Краска того же цвета, что и оригинальная подушка.</li>
+              <li>Салфетка или бумажное полотенце.</li>
+            </ul>
+
+            <div class="info-note">
+              <strong>Важно:</strong> Не используйте краску на спиртовой или масляной основе — она может повредить штемпельный материал. При заправке подушки другим цветом результат может быть непредсказуемым.
+            </div>
+
+            <h4>Порядок действий</h4>
+            <ol>
+              <li>Извлеките подушку из оснастки (если она сменная).</li>
+              <li>Нанесите несколько капель краски равномерно по поверхности подушки. Не заливайте слишком много — это может привести к размытому оттиску.</li>
+              <li>Дайте краске впитаться в течение нескольких минут (обычно 5–15 минут).</li>
+              <li>Промокните излишки краски салфеткой, если они остались на поверхности.</li>
+              <li>Вставьте подушку обратно и сделайте пробный оттиск на черновике.</li>
+            </ol>
+
+            <p>Если подушка потеряла форму, «забилась» или материал деформировался — проще заменить её на новую, чем заправлять.</p>
+
+            <h4>Наглядное видео</h4>
+            <div class="info-video">
+              <iframe
+                src="https://www.youtube.com/embed/GcScLyfD4KQ"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <h4>Сменная подушка: как вставить</h4>
+            <p>Нажмите на крышку оснастки, опустив плату с клише примерно на 0,5 см. Зафиксируйте её двумя кнопками по бокам крышки. В открывшийся проём вставьте подушку красящей стороной вниз.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок 2: Заявка на изготовление -->
+      <div class="info-item" id="zayavka">
+        <div class="info-header" data-toggle="info">
+          <div class="info-icon">📄</div>
+          <div class="info-title">Образец заявки на изготовление штемпельной продукции</div>
+          <div class="info-arrow">▾</div>
+        </div>
+        <div class="info-body">
+          <div class="info-body-inner">
+            <p>Для изготовления печати, штампа или клише в штемпельно-граверную мастерскую подаётся заявление (письмо) с описанием изделия.</p>
+
+            <h4>Что обычно указывается в заявке</h4>
+            <ul>
+              <li>Наименование организации (или ФИО индивидуального предпринимателя).</li>
+              <li>Юридический адрес и контактные данные.</li>
+              <li>Что именно требуется изготовить: печать, штамп, факсимиле, клише.</li>
+              <li>Описание или эскиз оттиска.</li>
+              <li>Основание (при замене — причина: износ, переименование, утеря и т.п.).</li>
+            </ul>
+
+            <p>К заявлению могут прилагаться копии свидетельства о регистрации, устава, документ об оплате.</p>
+
+            <div class="info-downloads">
+              <a href="files/zayavka-na-izgotovlenie.html" target="_blank" rel="noopener">📥 Открыть образец заявки</a>
+            </div>
+            <p class="muted" style="font-size:13px;margin-top:10px;">Образец предоставляется в ознакомительных целях. Вы можете заполнить его в электронном виде или распечатать.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок 3: Уничтожение печати -->
+      <div class="info-item" id="unichtozhenie">
+        <div class="info-header" data-toggle="info">
+          <div class="info-icon">📋</div>
+          <div class="info-title">Уничтожение печати: процедура и образец акта</div>
+          <div class="info-arrow">▾</div>
+        </div>
+        <div class="info-body">
+          <div class="info-body-inner">
+            <p>Если у организации изменилось наименование, печать пришла в негодность или утратила актуальность, её следует уничтожить.</p>
+
+            <h4>Когда это требуется</h4>
+            <ul>
+              <li>Реорганизация или переименование организации.</li>
+              <li>Износ печати (клише пришло в негодность от времени).</li>
+              <li>Утрата или замена печати.</li>
+            </ul>
+
+            <h4>Как оформляется уничтожение</h4>
+            <p>Создаётся комиссия (приказом руководителя), которая уничтожает печать способом, исключающим её восстановление (например, измельчение и сожжение). По итогам составляется <strong>акт об уничтожении</strong>.</p>
+
+            <p>В акте указываются: состав комиссии, наименование уничтожаемой печати, её оттиск, причина и способ уничтожения, вывод о невозможности восстановления. Акт подписывается членами комиссии и утверждается руководителем.</p>
+
+            <div class="info-note">
+              <strong>Примечание:</strong> Порядок уничтожения гербовых печатей может отличаться от простых. Рекомендуем уточнить требования в локальных правовых актах вашей организации.
+            </div>
+
+            <div class="info-downloads">
+              <a href="files/akt-unichtozheniya.html" target="_blank" rel="noopener" class="secondary">📥 Открыть образец акта</a>
+            </div>
+            <p class="muted" style="font-size:13px;margin-top:10px;">Образец носит ознакомительный характер и может быть адаптирован под требования вашей организации.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">© Бренд Медиа плюс, 2026</div>
+</footer>
+
+<script src="js/init-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/search.js"></script>
+<script src="js/seo.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    const tags = document.querySelectorAll('.info-tag');
+    const items = document.querySelectorAll('.info-item');
+    if (!tags.length || !items.length) return;
+
+    const header = document.querySelector('.header');
+    const infoTagsBar = document.querySelector('.info-tags');
+
+    // Пересчитываем переменную --header-height (для sticky)
+    function updateHeaderHeight() {
+      if (!header) return;
+      const h = header.offsetHeight;
+      document.documentElement.style.setProperty('--header-height', h + 'px');
+    }
+    updateHeaderHeight();
+    window.addEventListener('resize', updateHeaderHeight);
+    window.addEventListener('orientationchange', updateHeaderHeight);
+
+    // Флаг: не менять active при скролле, если пользователь только что кликнул
+    let ignoreScrollUntil = 0;
+
+    // Функция: точный отступ сверху = header + info-tags + 16px
+    function getScrollOffset() {
+      const headerH = header ? header.offsetHeight : 70;
+      const tagsH = infoTagsBar ? infoTagsBar.offsetHeight : 50;
+      return headerH + tagsH + 16;
+    }
+
+    // === 1. Клик по заголовку аккордеона: раскрыть/закрыть ===
+    document.querySelectorAll('[data-toggle="info"]').forEach(headerEl => {
+      headerEl.addEventListener('click', () => {
+        const item = headerEl.closest('.info-item');
+        if (!item) return;
+        item.classList.toggle('open');
+        ignoreScrollUntil = Date.now() + 800;
+      });
+    });
+
+    // === 2. Клик по тегу: активный + раскрыть + плавный скролл ===
+    tags.forEach(tag => {
+      tag.addEventListener('click', (e) => {
+        const targetId = tag.dataset.target;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        e.preventDefault();
+
+        tags.forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+
+        if (!target.classList.contains('open')) {
+          target.classList.add('open');
+        }
+
+        ignoreScrollUntil = Date.now() + 1000;
+
+        // Точный скролл: отступ = header + info-tags + 16px
+        const offset = getScrollOffset();
+        const rect = target.getBoundingClientRect();
+        const top = window.pageYOffset + rect.top - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+
+        if (history.replaceState) {
+          history.replaceState(null, '', '#' + targetId);
+        }
+      });
+    });
+
+    // === 3. При скролле: активный тег по видимому разделу ===
+    function updateActiveByScroll() {
+      if (Date.now() < ignoreScrollUntil) return;
+
+      const offset = getScrollOffset();
+      const headerOffset = offset + (window.innerHeight * 0.1);
+      let activeId = null;
+
+      items.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top <= headerOffset && rect.bottom > headerOffset) {
+          activeId = item.id;
+        }
+      });
+
+      if (!activeId) {
+        let closest = null;
+        let closestDist = Infinity;
+        items.forEach(item => {
+          const rect = item.getBoundingClientRect();
+          const dist = Math.abs(rect.top - headerOffset);
+          if (rect.top <= headerOffset && dist < closestDist) {
+            closestDist = dist;
+            closest = item;
+          }
+        });
+        if (closest) activeId = closest.id;
+      }
+
+      if (activeId) {
+        tags.forEach(t => {
+          t.classList.toggle('active', t.dataset.target === activeId);
+        });
+      }
+    }
+
+    let scrollTimer = null;
+    window.addEventListener('scroll', () => {
+      if (scrollTimer) return;
+      scrollTimer = requestAnimationFrame(() => {
+        updateActiveByScroll();
+        scrollTimer = null;
+      });
+    }, { passive: true });
+
+    // === 4. При загрузке: если есть hash — раскрыть нужный ===
+    const hash = location.hash.replace('#', '');
+    if (hash) {
+      const target = document.getElementById(hash);
+      const tag = document.querySelector('.info-tag[data-target="' + hash + '"]');
+      if (target && target.classList.contains('info-item')) {
+        target.classList.add('open');
+        if (tag) {
+          tags.forEach(t => t.classList.remove('active'));
+          tag.classList.add('active');
+        }
+        setTimeout(() => {
+          const offset = getScrollOffset();
+          const top = window.pageYOffset + target.getBoundingClientRect().top - offset;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }, 100);
+      }
+    } else {
+      if (items[0]) items[0].classList.add('open');
+      if (tags[0]) tags[0].classList.add('active');
+    }
+
+    updateActiveByScroll();
+  })();
+</script>
+</body>
+</html>

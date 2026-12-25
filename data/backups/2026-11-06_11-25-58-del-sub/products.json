@@ -1,0 +1,2780 @@
+[
+    {
+        "id": "prod-1",
+        "name": "Штамп \"Копия верна\" на автоматической оснастке",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1-3",
+        "description": "Оснастка пластиковая, подушка сменная",
+        "image": "images/products/11-1.png",
+        "productType": "stamp",
+        "basePrice": 40,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": {
+            "printerc40-kopiya-verna": {
+                "name": "Копия верка clop",
+                "cliches": [
+                    {
+                        "id": "cl-1793360417187-852",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/kopiya-verna.jpg",
+                        "price": 20,
+                        "size": "36 × 12",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793360418742-700",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/kopiya-verna1-2.jpg",
+                        "price": 20,
+                        "size": "36 × 12",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793360420117-675",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/kopiya-verna2.jpg",
+                        "price": 20,
+                        "size": "36 × 12",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793360422431-334",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/s58-22_9-73-4.jpg",
+                        "price": 20,
+                        "size": "36 × 12",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793360467882-72",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/s58-22_9-74-3.jpg",
+                        "price": 20,
+                        "size": "36 × 12",
+                        "available": true
+                    }
+                ]
+            },
+            "grp-1793379498724": {
+                "name": "Без названия",
+                "sameDesignDifferentPrice": true,
+                "cliches": [
+                    {
+                        "id": "cl-1793379508876-476",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/kopiya-verna-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    }
+                ]
+            },
+            "grp-1793379539965": {
+                "name": "Копия верна",
+                "sameDesignDifferentPrice": true,
+                "cliches": [
+                    {
+                        "id": "cl-1793379545653-678",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/kopiya-verna-2.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793379551787-703",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/kopiya-verna1-3.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793379552052-469",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/kopiya-verna2-2.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793379562581-166",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/s58-22_9-73-5.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793379570212-499",
+                        "name": "Клише 36 × 12мм",
+                        "image": "images/cliches/s58-22_9-74-4.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        "bodies": [
+            {
+                "catalogItemId": "c-r-2",
+                "name": "Printer C20",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "38 × 14",
+                "sizeCliche": "36 × 12",
+                "purpose": "Стандартный малый штамп, ФИО, должность",
+                "image": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-red.jpg",
+                    "green": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-green.jpg",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 40,
+                "priceBody": 25,
+                "pricePad": 0,
+                "priceCliche": 20,
+                "hasCliche": true,
+                "priceAdd": 25,
+                "cliches": [],
+                "shareClichesGroup": "grp-1793379539965",
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-r-3",
+                "name": "Printer C30",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "47 × 18",
+                "sizeCliche": "45 × 16",
+                "purpose": "Самый популярный офисный размер",
+                "image": "images/catalog/colop/rect/c-r-3/Colop-Printer-C-30-1.png",
+                "images": [],
+                "padImage": "",
+                "priceKit": 45,
+                "priceBody": 25,
+                "pricePad": 0,
+                "priceCliche": 25,
+                "hasCliche": true,
+                "priceAdd": 25,
+                "cliches": [],
+                "shareClichesGroup": "grp-1793379539965",
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-r-4",
+                "name": "Printer C40",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "59 × 23",
+                "sizeCliche": "57 × 21",
+                "purpose": "Большой штамп, полные реквизиты",
+                "image": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-red.jpg",
+                    "green": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-green.jpg",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 45,
+                "priceBody": 30,
+                "pricePad": 0,
+                "priceCliche": 25,
+                "hasCliche": true,
+                "priceAdd": 30,
+                "cliches": [],
+                "shareClichesGroup": "grp-1793379539965",
+                "pad": null
+            }
+        ],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-2",
+        "name": "Печать круглая для фирмы",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1-2",
+        "description": "Круглая печать организации. Основной оттиск компании, содержащий полное наименование и местонахождение до города или района. Используется для заверения договоров, финансовых документов, актов и другой официальной документации, придавая им юридическую силу. Изготавливается в строгом соответствии с требованиями законодательства.",
+        "image": "images/bodies/Colop-Printer-R40.webp",
+        "productType": "seal",
+        "basePrice": 85,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": {
+            "round-firm": {
+                "name": "Печать для юрлиц",
+                "cliches": [
+                    {
+                        "id": "cl-1793301741549-705",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_01.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301743244-284",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_02.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301744756-888",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_03.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301745741-876",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_04.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301746277-22",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_05.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301746837-264",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_06.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301747373-246",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_07.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301748269-752",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_08.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301748837-29",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_09.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301749428-816",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_10.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301750021-754",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_11.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301750645-318",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_12.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301751389-806",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_13.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301751957-844",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_14.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301752612-421",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_15.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301753237-572",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_16.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301753893-156",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_17.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301754933-347",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_18.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301755581-87",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_19.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301756269-562",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_20.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301757612-354",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_21.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301758293-611",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_22.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301758981-263",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_23.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793301760205-455",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_24.jpg",
+                        "price": 0,
+                        "size": "Ø 38",
+                        "available": true
+                    }
+                ]
+            },
+            "round-firm1": {
+                "name": "Печать организации",
+                "sameDesignDifferentPrice": false,
+                "cliches": [
+                    {
+                        "id": "cl-1793530456962-277",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_01.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530458090-13",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_02.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530458954-339",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_03.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530459490-638",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_04.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530460058-553",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_05.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530460562-539",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_06.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530461066-670",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_07.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530461602-545",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_08.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530462169-704",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_09.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530462706-709",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_10.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530463186-430",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_11.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530463778-636",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_12.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530464522-834",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_13.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530465002-858",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_14.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530465770-291",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_15.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530466306-361",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_16.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530466962-352",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_17.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530468482-519",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_18.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530469018-300",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_19.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530469610-908",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_20.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530471282-556",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_21.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530471906-157",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_22.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530472562-13",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_23.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793530473962-873",
+                        "name": "Клише Ø 38мм",
+                        "image": "images/cliches/firm_24.jpg",
+                        "price": 35,
+                        "size": "Ø 38",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        "bodies": [
+            {
+                "catalogItemId": "c-rd-4",
+                "name": "Printer R40",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "round",
+                "shapeName": "Круглые",
+                "size": "Ø 40",
+                "sizeCliche": "Ø 38",
+                "purpose": "Крупный штамп",
+                "image": "images/catalog/colop/round/c-rd-4/images/Trodat-46042.jpg",
+                "images": {
+                    "black": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-chernaya.jpg",
+                    "blue": "",
+                    "red": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-rubin.jpg",
+                    "green": "",
+                    "transparent": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-belaya.jpg"
+                },
+                "padImage": "",
+                "priceKit": 85,
+                "priceBody": 50,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 50,
+                "cliches": [],
+                "shareClichesGroup": "round-firm1",
+                "pad": null
+            },
+            {
+                "catalogItemId": "t-r-6",
+                "name": "Ideal 46042",
+                "brandId": "trodat",
+                "brandName": "TRODAT",
+                "shapeId": "round",
+                "shapeName": "Круглые",
+                "size": "Ø 42",
+                "sizeCliche": "Ø 40",
+                "purpose": "Профессиональная серия",
+                "image": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-black.jpg",
+                "images": {
+                    "black": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-black.jpg",
+                    "blue": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-blue.jpg",
+                    "red": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-red.jpg",
+                    "green": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-green.jpg",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 85,
+                "priceBody": 50,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 50,
+                "cliches": [],
+                "shareClichesGroup": "round-firm1",
+                "pad": null
+            }
+        ],
+        "cliches": [
+            {
+                "id": "cl-1",
+                "name": "Круглая стандарт",
+                "image": "",
+                "priceAdd": 15
+            },
+            {
+                "id": "cl-2",
+                "name": "Круглая с логотипом",
+                "image": "",
+                "priceAdd": 25
+            }
+        ],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-3",
+        "name": "Визитки 90×50 мм",
+        "categoryId": "cat-2",
+        "subcategoryId": "sub-2-1",
+        "description": "Печать визиток. Выберите бумагу, стороны и тираж.",
+        "image": "images/products/vizitki.webp",
+        "productType": "card",
+        "basePrice": 0,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [
+            {
+                "id": "cv-1",
+                "name": "4+0 (одност.)",
+                "paper": "Мелованная",
+                "density": 300,
+                "sides": 1,
+                "image": "images/cards/Vizitka-4-0.png",
+                "prices": [
+                    10,
+                    15,
+                    33,
+                    50,
+                    63,
+                    72,
+                    90,
+                    102,
+                    112,
+                    120,
+                    130,
+                    150
+                ]
+            },
+            {
+                "id": "cv-2",
+                "name": "4+4 (двухст.)",
+                "paper": "Мелованная",
+                "density": 300,
+                "sides": 2,
+                "image": "images/cards/Vizitka-4-4.png",
+                "prices": [
+                    17,
+                    25,
+                    40,
+                    63,
+                    79,
+                    91,
+                    114,
+                    129,
+                    141,
+                    152,
+                    164,
+                    190
+                ]
+            },
+            {
+                "id": "cv-3",
+                "name": "4+0 (одност.)",
+                "paper": "Дизайнерская",
+                "density": 300,
+                "sides": 1,
+                "image": "images/cards/Vizitka-Gold-4-0.png",
+                "prices": [
+                    16,
+                    21,
+                    46,
+                    70,
+                    88,
+                    100,
+                    126,
+                    142,
+                    156,
+                    168,
+                    182,
+                    210
+                ]
+            },
+            {
+                "id": "cv-4",
+                "name": "4+4 (двухст.)",
+                "paper": "Дизайнерская",
+                "density": 300,
+                "sides": 2,
+                "image": "images/cards/Vizitka-Gold-4-4.png",
+                "prices": [
+                    18,
+                    25,
+                    55,
+                    83,
+                    105,
+                    120,
+                    150,
+                    170,
+                    185,
+                    200,
+                    215,
+                    250
+                ]
+            },
+            {
+                "id": "cv-5",
+                "name": "4+0 (одност.)",
+                "paper": "Эконом",
+                "density": 130,
+                "sides": 1,
+                "image": "images/cards/Vizitka-4-0-1.png",
+                "prices": [
+                    8,
+                    14,
+                    19,
+                    30,
+                    37,
+                    73,
+                    54,
+                    61,
+                    67,
+                    72,
+                    78,
+                    90
+                ]
+            },
+            {
+                "id": "cv-6",
+                "name": "4+4 (двухст.)",
+                "paper": "Эконом",
+                "density": 130,
+                "sides": 2,
+                "image": "images/cards/Vizitka-4-4-1.png",
+                "prices": [
+                    15,
+                    18,
+                    28,
+                    43,
+                    55,
+                    62,
+                    78,
+                    88,
+                    97,
+                    105,
+                    112,
+                    130
+                ]
+            },
+            {
+                "id": "cv-7",
+                "name": "4+0 (одност.)",
+                "paper": "Эконом",
+                "density": 200,
+                "sides": 1,
+                "image": "images/cards/Vizitka-4-0-2.png",
+                "prices": [
+                    10,
+                    17,
+                    24,
+                    36,
+                    46,
+                    52,
+                    66,
+                    74,
+                    82,
+                    88,
+                    95,
+                    110
+                ]
+            },
+            {
+                "id": "cv-8",
+                "name": "4+4 (двухст.)",
+                "paper": "Эконом",
+                "density": 200,
+                "sides": 2,
+                "image": "images/cards/Vizitka-4-4-2.png",
+                "prices": [
+                    17,
+                    23,
+                    33,
+                    50,
+                    63,
+                    72,
+                    90,
+                    102,
+                    112,
+                    120,
+                    130,
+                    150
+                ]
+            }
+        ],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-5",
+        "name": "Буклет, Евробуклет, биговка по центру",
+        "categoryId": "cat-2",
+        "subcategoryId": "sub-2-3",
+        "description": "Буклет в развернутом состоянии может имеет формат А6, А5 или А4, цветность печати 4+4. Количество сгибов может быть 1 или 2.",
+        "image": "images/products/buklet-1big.png",
+        "productType": "booklet",
+        "basePrice": 0,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "format": "A4",
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true,
+        "imageFolds1": "images/products/buklet-1big-1.png",
+        "imageFolds2": "images/products/Mockup-litle.png",
+        "bookletVariants": [],
+        "flyerVariants": []
+    },
+    {
+        "id": "chip-1",
+        "name": "Чип для домофона Южук",
+        "categoryId": "cat-3",
+        "subcategoryId": "sub-3-1",
+        "description": "Двух контактная, кодируемая таблетка ЮЖУК.",
+        "image": "images/chips/youzhuk.png",
+        "productType": "chip",
+        "basePrice": 15,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "chip-2",
+        "name": "Чип для домофона 1990",
+        "categoryId": "cat-3",
+        "subcategoryId": "sub-3-2",
+        "description": "Контактная - кодируемая таблетка RW1990 Даллас. Многократная, аналог TM08v2 для копирования Dallas, простых вариантов Метаком и Цифрал.",
+        "image": "images/chips/1990.png",
+        "productType": "chip",
+        "basePrice": 10,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "chip-3",
+        "name": "Чип для домофона 2007",
+        "categoryId": "cat-3",
+        "subcategoryId": "sub-3-2",
+        "description": "обновленная версия заготовки RW2007 для копирования ключей стандартов CYFRAL (DC-2000) и ТМ2002. Обладает максимально схожими характеристиками с оригинальными ключами CYFRAL и ТМ2002.",
+        "image": "images/products/1.jpg",
+        "productType": "chip",
+        "basePrice": 15,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "chip-4",
+        "name": "Чип для домофона R-Fid",
+        "categoryId": "cat-3",
+        "subcategoryId": "sub-3-3",
+        "description": "Бесконтактная заготовка для создания копий  RFID ключей формата EM-Marine, HID ProxII, Motorola(Indala). Может быть многократно перезаписана, поддерживается финализация ключа.",
+        "image": "images/products/183734607_w600_h600_183734607.webp",
+        "productType": "chip",
+        "basePrice": 10,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "photo-1",
+        "name": "Печать фотографий A6 (10×15 см)",
+        "categoryId": "cat-4",
+        "subcategoryId": "sub-4-1",
+        "description": "ДЛЯ АЛЬБОМНОГО ХРАНЕНИЯ. 6 цветная струйная печать, яркая цветопередача, плотная глянцевая бумага 230 г/м²",
+        "image": "images/products/05.jpg",
+        "productType": "photo",
+        "basePrice": 0,
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [
+            {
+                "id": "pv-1",
+                "name": "Стандартная фотография 10×15 см",
+                "priceAdd": 0.75,
+                "image": "images/photos/mk6oxs6op1c67hf0j9s4gp7wfwyo22mq.png"
+            },
+            {
+                "id": "pv-2",
+                "name": "Две фотографии на одном листе 10×15 см",
+                "priceAdd": 0.75,
+                "image": "images/photos/dubleA6.png"
+            },
+            {
+                "id": "pv-3",
+                "name": "Фотография в стиле полароид 10×15 см",
+                "priceAdd": 0.75,
+                "image": "images/photos/polaroid.png"
+            },
+            {
+                "id": "pv-4",
+                "name": "Фотография в стиле полароид 7×10 см",
+                "priceAdd": 0.55,
+                "image": "images/photos/polaroid7x10.png"
+            }
+        ],
+        "photoPapers": [
+            {
+                "id": "pp-1",
+                "name": "Плотность 240 г/м²",
+                "priceAdd": 0
+            }
+        ],
+        "photoFinishes": [
+            {
+                "id": "pf-1",
+                "name": "Глянцевая",
+                "priceAdd": 0
+            }
+        ],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true,
+        "sharedClichesGroups": []
+    },
+    {
+        "id": "prod-1792867194548",
+        "name": "Листовки",
+        "categoryId": "cat-2",
+        "subcategoryId": "sub-2-2",
+        "description": "Листовки — эффективный инструмент рекламы и информирования. Яркие, компактные и информативные, они привлекают внимание целевой аудитории и доносят ключевое сообщение в сжатой форме. Идеально подходят для акций, мероприятий, услуг и товаров. Печать на качественной бумаге с возможностью выбора формата, дизайна и тиража.",
+        "image": "images/products/A6-Lesenka.jpg",
+        "productType": "flyer",
+        "basePrice": 7,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "format": "A4",
+        "paperOptions": [
+            "130",
+            "170",
+            "250",
+            "300"
+        ],
+        "foldsOptions": [],
+        "cutAllowed": true,
+        "bookletVariants": [],
+        "flyerVariants": []
+    },
+    {
+        "id": "prod-1792929439447",
+        "name": "Штамп для документов",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1-3",
+        "description": "Штамп для документов. Используется для проставления реквизитов организации на договорах, накладных, счетах и другой деловой документации. Обеспечивает быстрое и аккуратное нанесение информации о компании. Доступен в различных размерах: стандартный 60×40 мм или компактный 58×22 мм.",
+        "image": "images/products/Trodat-44055.jpg",
+        "productType": "stamp",
+        "basePrice": 85,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": {
+            "dlya-dokumentov": {
+                "name": "Для документов",
+                "sameDesignDifferentPrice": true,
+                "cliches": [
+                    {
+                        "id": "cl-1793608571783-984",
+                        "name": "Клише 56 × 35мм",
+                        "image": "images/cliches/Oval-55-dlya-dokumentov-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793608572812-360",
+                        "name": "Клише 56 × 35мм",
+                        "image": "images/cliches/Oval-55-dlya-dokumentov.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793608573219-389",
+                        "name": "Клише 56 × 35мм",
+                        "image": "images/cliches/Oval-55-dlya-dokumentov-2.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793608609207-776",
+                        "name": "Клише 56 × 35мм",
+                        "image": "images/cliches/Oval-55-dlya-dokumentov-3.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    }
+                ]
+            },
+            "dlya-dokumentov1": {
+                "name": "Для документов прямоугольные",
+                "sameDesignDifferentPrice": true,
+                "cliches": [
+                    {
+                        "id": "cl-1793608646967-180",
+                        "name": "Клише Клише 57 × 21мм",
+                        "image": "images/cliches/pc40-20-dlya-dokumentov.jpg",
+                        "price": 25,
+                        "size": "Клише 57 × 21мм",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        "bodies": [
+            {
+                "catalogItemId": "c-ov-2",
+                "name": "Printer Oval 55",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "oval",
+                "shapeName": "Овальные",
+                "size": "58 × 37",
+                "sizeCliche": "56 × 35",
+                "purpose": "Самый ходовой овал",
+                "image": "images/catalog/colop/oval/c-ov-2/images/Colop-Printer-Oval-55-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/oval/c-ov-2/images/Colop-Printer-Oval-55-black.jpg",
+                    "blue": "",
+                    "red": "",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 85,
+                "priceBody": 55,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 55,
+                "cliches": [],
+                "pad": {
+                    "image": "images/catalog/colop/oval/c-ov-2/Colop_E_oval_44_Blue.jpg",
+                    "price": 28
+                },
+                "shareClichesGroup": "dlya-dokumentov"
+            },
+            {
+                "catalogItemId": "c-r-6",
+                "name": "Printer 55",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "60 × 40",
+                "sizeCliche": "58 × 38",
+                "purpose": "Широкий формат",
+                "image": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 75,
+                "priceBody": 54,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 54,
+                "cliches": [],
+                "pad": {
+                    "image": "images/catalog/colop/rect/c-r-6/Colop_E_Printer55.jpg",
+                    "price": 25
+                },
+                "shareClichesGroup": "dlya-dokumentov"
+            },
+            {
+                "catalogItemId": "c-ov-1",
+                "name": "Printer Oval 44",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "oval",
+                "shapeName": "Овальные",
+                "size": "41 × 24",
+                "sizeCliche": "39 × 22",
+                "purpose": "Малая овальная печать",
+                "image": "images/catalog/colop/oval/c-ov-1/images/Colop-Printer-Oval-44-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/oval/c-ov-1/images/Colop-Printer-Oval-44-black.jpg",
+                    "blue": "",
+                    "red": "",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 80,
+                "priceBody": 50,
+                "pricePad": 0,
+                "priceCliche": 30,
+                "hasCliche": true,
+                "priceAdd": 50,
+                "cliches": [
+                    {
+                        "id": "cl-1793608924410",
+                        "name": "Клише 39 × 22мм для Printer Oval 44",
+                        "image": "images/cliches/Oval-44-dlya-dokumentov-1.jpg",
+                        "price": 30,
+                        "size": "39 × 22"
+                    }
+                ],
+                "pad": {
+                    "image": "images/catalog/colop/oval/c-ov-1/Colop_E_oval_44_Blue.jpg",
+                    "price": 25
+                }
+            },
+            {
+                "catalogItemId": "c-r-4",
+                "name": "Printer C40",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "59 × 23",
+                "sizeCliche": "Клише 57 × 21мм",
+                "purpose": "Большой штамп, полные реквизиты",
+                "image": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 45,
+                "priceBody": 30,
+                "pricePad": 0,
+                "priceCliche": 25,
+                "hasCliche": true,
+                "priceAdd": 30,
+                "cliches": [],
+                "shareClichesGroup": "dlya-dokumentov1",
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-r-3",
+                "name": "Printer C30",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "47 × 18",
+                "sizeCliche": "Клише 45 × 16мм",
+                "purpose": "Самый популярный офисный размер",
+                "image": "images/catalog/colop/rect/c-r-3/Colop-Printer-C-30-1.png",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 45,
+                "priceBody": 25,
+                "pricePad": 0,
+                "priceCliche": 25,
+                "hasCliche": true,
+                "priceAdd": 25,
+                "cliches": [],
+                "shareClichesGroup": "dlya-dokumentov1",
+                "pad": null
+            },
+            {
+                "catalogItemId": "t-r-6",
+                "name": "Ideal 46042",
+                "brandId": "trodat",
+                "brandName": "TRODAT",
+                "shapeId": "round",
+                "shapeName": "Круглые",
+                "size": "Ø 42",
+                "sizeCliche": "Ø 40",
+                "purpose": "Профессиональная серия",
+                "image": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-black.jpg",
+                "images": {
+                    "black": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-black.jpg",
+                    "blue": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-blue.jpg",
+                    "red": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-red.jpg",
+                    "green": "images/catalog/trodat/round/t-r-6/images/Trodat-Ideal-46042-green.jpg",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 85,
+                "priceBody": 50,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 50,
+                "cliches": [
+                    {
+                        "id": "cl-1793608875270",
+                        "name": "Клише Ø 40мм для Ideal 46042",
+                        "image": "images/cliches/R40-dlya-dokumentov.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            }
+        ],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1792949664837",
+        "name": "Штамп треугольный для целевых штампов",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1-3",
+        "description": "Треугольный штамп для целевого использования. Компактная форма позволяет удобно размещать специальные отметки, пометки или служебные надписи на документах. Идеально подходит для маркировки, указания статуса обработки или нанесения кратких информационных сообщений.",
+        "image": "images/products/T45.jpg",
+        "productType": "stamp",
+        "basePrice": 75,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": {
+            "treugolnaya": {
+                "name": "Треугольные",
+                "sameDesignDifferentPrice": false,
+                "cliches": [
+                    {
+                        "id": "cl-1793620541730-12",
+                        "name": "Клише 38 × 38 × 38мм",
+                        "image": "images/cliches/TRIANGLE-dlya-dokumentov.jpg",
+                        "price": 30,
+                        "size": "38 × 38 × 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793620542439-200",
+                        "name": "Клише 38 × 38 × 38мм",
+                        "image": "images/cliches/TRIANGLE-dlya-dokumentov1.jpg",
+                        "price": 30,
+                        "size": "38 × 38 × 38",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793620543368-660",
+                        "name": "Клише 38 × 38 × 38мм",
+                        "image": "images/cliches/TRIANGLE-dlya-dokumentov2.jpg",
+                        "price": 30,
+                        "size": "38 × 38 × 38",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        "bodies": [
+            {
+                "catalogItemId": "c-tri-2",
+                "name": "Printer Triangel 40",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "tri",
+                "shapeName": "Треугольные",
+                "size": "40 × 40 × 40",
+                "sizeCliche": "38 × 38 × 38",
+                "purpose": "Стандартный треугольник",
+                "image": "",
+                "images": [],
+                "padImage": "",
+                "priceKit": 65,
+                "priceBody": 45,
+                "pricePad": 0,
+                "priceCliche": 30,
+                "hasCliche": true,
+                "priceAdd": 45,
+                "cliches": [],
+                "shareClichesGroup": "treugolnaya",
+                "pad": {
+                    "image": "images/catalog/colop/tri/c-tri-2/7399502675.jpg",
+                    "price": 25
+                }
+            },
+            {
+                "catalogItemId": "c-r-6",
+                "name": "Printer 55",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "60 × 40",
+                "sizeCliche": "58 × 38",
+                "purpose": "Широкий формат",
+                "image": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 75,
+                "priceBody": 54,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 54,
+                "cliches": [],
+                "shareClichesGroup": "treugolnaya",
+                "pad": null
+            }
+        ],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793003878391",
+        "name": "Многополосная брошюра А4 вертикальная на скрепке",
+        "categoryId": "cat-2",
+        "subcategoryId": "sub-2-4",
+        "description": "Многополосные брошюры А4 на скрепке. Размер в сложенном виде 210х297 мм; Печатается на формате бумаги SRA3, фальцуется (сгибается) по середине. Вертикальная ориентация - портретная; Количество страниц должно быть кратно 4 - 8, 12, 16...",
+        "image": "images/products/1Broshuta12list.png",
+        "productType": "brochure",
+        "basePrice": 0,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "format": "A4",
+        "orientation": "portrait",
+        "paperOptions": [
+            "80",
+            "130",
+            "170",
+            "250"
+        ],
+        "stapleCost": 9,
+        "stapleAllowed": true,
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793016110465",
+        "name": "Печать круглая для ИП (индивидуального предпринимателя)",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1-1",
+        "description": "Круглая печать для индивидуального предпринимателя (ИП). Содержит ФИО предпринимателя, УНП и указание на статус «Индивидуальный предприниматель». Применяется для заверения договоров, счетов, актов выполненных работ и другой документации. Не является обязательной по закону, но широко используется в деловом обороте для подтверждения подлинности документов.",
+        "image": "images/products/Trodat-46042.jpg",
+        "productType": "stamp",
+        "basePrice": 85,
+        "bodies": [
+            {
+                "catalogItemId": "c-rd-4",
+                "name": "Printer R40",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "round",
+                "shapeName": "Круглые",
+                "size": "Ø 40",
+                "purpose": "Крупный штамп",
+                "image": "",
+                "padImage": "",
+                "priceKit": 85,
+                "priceBody": 50,
+                "pricePad": 28,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 50,
+                "cliches": [
+                    {
+                        "id": "cl-1793015810401",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_01.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015829021",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_02.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015855851",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_03.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015862736",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_04.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015870052",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_05.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015879839",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_06.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015921742",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_07.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015930480",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_08.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015938562",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_09.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015948784",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_10.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015959342",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_11.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015968356",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_12.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015976136",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_13.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015985669",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_14.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793015993433",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_15.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016000773",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_16.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016008538",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_17.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016015947",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_18.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016022246",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_19.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016032437",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_20.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016043216",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_21.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016053961",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_22.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016061934",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_23.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    },
+                    {
+                        "id": "cl-1793016071444",
+                        "name": "Клише Ø 40 для Printer R40",
+                        "image": "images/cliches/Itog3_Stranica_24.jpg",
+                        "price": 35,
+                        "size": "Ø 40"
+                    }
+                ],
+                "pad": {
+                    "image": "",
+                    "price": 28
+                }
+            }
+        ],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true,
+        "sharedClichesGroups": []
+    },
+    {
+        "id": "prod-1793082971279",
+        "name": "Многополосная брошюра А4 на скрепке",
+        "categoryId": "cat-2",
+        "subcategoryId": "sub-2-4",
+        "description": "Многополосная брошюра А4 на скрепке размер в сложенном виде 210х297 (А4) мм; Печатается на формате бумаги SRA3.",
+        "image": "images/products/Mnogopolosnaya-broshyura-A5-na-skrepke.jpg",
+        "productType": "brochure",
+        "basePrice": 0,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "format": "A4",
+        "orientation": "portrait",
+        "paperOptions": [
+            "80",
+            "130",
+            "170",
+            "250"
+        ],
+        "stapleCost": 9,
+        "stapleAllowed": true,
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793204203749",
+        "name": "Штамп с реквизитами",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1-3",
+        "description": "Штамп с реквизитами организации. Предназначен для проставления основных данных компании на договорах, накладных и других документах. Доступен в различных размерах: стандартный большой формат 60×40 мм или компактный вариант 58×22 мм. Может содержать наименование организации, УНП, ОКПО, р/с, юридический адрес и другие необходимые реквизиты.",
+        "image": "images/products/shtamp-s-rekvizitame.jpg",
+        "productType": "stamp",
+        "basePrice": 75,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [
+            {
+                "catalogItemId": "c-r-6",
+                "name": "Printer 55",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "60 × 40",
+                "sizeCliche": "58 × 38",
+                "purpose": "Широкий формат",
+                "image": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-6/images/Colop-Printer-55-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 75,
+                "priceBody": 54,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 54,
+                "cliches": [
+                    {
+                        "id": "cl-1793611381563",
+                        "name": "Клише 58 × 38мм для Printer 55",
+                        "image": "images/cliches/Rekviziti-60x40-1.jpg",
+                        "price": 35,
+                        "size": "58 × 38"
+                    }
+                ],
+                "pad": {
+                    "image": "images/catalog/colop/rect/c-r-6/PAD-trodatideal4911.webp",
+                    "price": 28
+                }
+            },
+            {
+                "catalogItemId": "c-r-5",
+                "name": "Printer C50",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "69 × 30",
+                "sizeCliche": "67 × 28",
+                "purpose": "Крупный штамп",
+                "image": "images/catalog/colop/rect/c-r-5/images/Colop-Printer-50-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-5/images/Colop-Printer-50-black.jpg",
+                    "blue": "",
+                    "red": "",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 75,
+                "priceBody": 40,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 40,
+                "cliches": [
+                    {
+                        "id": "cl-1793861335063",
+                        "name": "Клише 67 × 28мм для Printer C50",
+                        "image": "images/cliches/Rekviziti-72x35-1.jpg",
+                        "price": 35,
+                        "size": "67 × 28"
+                    }
+                ],
+                "pad": {
+                    "image": "images/catalog/colop/rect/c-r-5/PAD-trodatideal4911.webp",
+                    "price": 28
+                }
+            },
+            {
+                "catalogItemId": "c-r-4",
+                "name": "Printer C40",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "59 × 23",
+                "sizeCliche": "Клише 57 × 21мм",
+                "purpose": "Большой штамп, полные реквизиты",
+                "image": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 45,
+                "priceBody": 30,
+                "pricePad": 0,
+                "priceCliche": 25,
+                "hasCliche": true,
+                "priceAdd": 30,
+                "cliches": [
+                    {
+                        "id": "cl-1793611349583",
+                        "name": "Клише Клише 57 × 21мм для Printer C40",
+                        "image": "images/cliches/Rekviziti-55x20-1.jpg",
+                        "price": 25,
+                        "size": "Клише 57 × 21мм"
+                    }
+                ],
+                "pad": {
+                    "image": "images/catalog/colop/rect/c-r-4/PAD-trodatideal4911-1.webp",
+                    "price": 25
+                }
+            },
+            {
+                "catalogItemId": "cat-1793610795907",
+                "name": "Printer C60",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "75 × 37",
+                "sizeCliche": "73 × 35",
+                "purpose": "",
+                "image": "images/catalog/colop/rect/cat-1793610795907/images/Colop-Printer-C60-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/cat-1793610795907/images/Colop-Printer-C60-black.jpg",
+                    "blue": "images/catalog/colop/rect/cat-1793610795907/images/Colop-Printer-C60-blue.jpg",
+                    "red": "images/catalog/colop/rect/cat-1793610795907/images/Colop-Printer-C60-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 75,
+                "priceBody": 50,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 50,
+                "cliches": [
+                    {
+                        "id": "cl-1793611341292",
+                        "name": "Клише 73 × 35мм для Printer C60",
+                        "image": "images/cliches/Rekviziti-72x35.jpg",
+                        "price": 35,
+                        "size": "73 × 35"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-r-3",
+                "name": "Printer C30",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "47 × 18",
+                "sizeCliche": "Клише 45 × 16мм",
+                "purpose": "Самый популярный офисный размер",
+                "image": "images/catalog/colop/rect/c-r-3/Colop-Printer-C-30-1.png",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-3/images/Colop-Printer-C30-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 45,
+                "priceBody": 25,
+                "pricePad": 0,
+                "priceCliche": 25,
+                "hasCliche": true,
+                "priceAdd": 25,
+                "cliches": [
+                    {
+                        "id": "cl-1793611332479",
+                        "name": "Клише Клише 45 × 16мм для Printer C30",
+                        "image": "images/cliches/Rekviziti-45x15-1.jpg",
+                        "price": 25,
+                        "size": "Клише 45 × 16мм"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-r-2",
+                "name": "Printer C20",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "38 × 14",
+                "sizeCliche": "Клише 36 × 12мм",
+                "purpose": "Стандартный малый штамп, ФИО, должность",
+                "image": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-red.jpg",
+                    "green": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-green.jpg",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 40,
+                "priceBody": 25,
+                "pricePad": 0,
+                "priceCliche": 20,
+                "hasCliche": true,
+                "priceAdd": 25,
+                "cliches": [
+                    {
+                        "id": "cl-1793611311005",
+                        "name": "Клише Клише 36 × 12мм для Printer C20",
+                        "image": "images/cliches/Rekviziti-35x12-2.jpg",
+                        "price": 20,
+                        "size": "Клише 36 × 12мм"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            }
+        ],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793204833107",
+        "name": "Факсимиле (штамп с подписью)",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1-6",
+        "description": "Факсимиле — штамп с точной копией подписи руководителя или уполномоченного лица. Используется для быстрого заверения документов, договоров и внутренней корреспонденции при наличии доверенности на право применения факсимиле. Обеспечивает экономию времени и идентичность оттиска оригинальной подписи.",
+        "image": "images/products/20093869876.jpg",
+        "productType": "stamp",
+        "basePrice": 40,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [
+            {
+                "catalogItemId": "c-r-2",
+                "name": "Printer C20",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "38 × 14",
+                "sizeCliche": "Клише 36 × 12мм",
+                "purpose": "Стандартный малый штамп, ФИО, должность",
+                "image": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-red.jpg",
+                    "green": "images/catalog/colop/rect/c-r-2/images/Colop-Printer-C20-green.jpg",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 40,
+                "priceBody": 25,
+                "pricePad": 0,
+                "priceCliche": 20,
+                "hasCliche": true,
+                "priceAdd": 25,
+                "cliches": [
+                    {
+                        "id": "cl-1793429929652",
+                        "name": "Клише Клише 36 × 12мм для Printer C20",
+                        "image": "images/cliches/faximile_5-1.jpg",
+                        "price": 20,
+                        "size": "Клише 36 × 12мм"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-r-3",
+                "name": "Printer C30",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "47 × 18",
+                "sizeCliche": "Клише 45 × 16мм",
+                "purpose": "Самый популярный офисный размер",
+                "image": "images/catalog/colop/rect/c-r-3/Colop-Printer-C-30-1.png",
+                "images": [],
+                "padImage": "",
+                "priceKit": 45,
+                "priceBody": 25,
+                "pricePad": 0,
+                "priceCliche": 25,
+                "hasCliche": true,
+                "priceAdd": 25,
+                "cliches": [
+                    {
+                        "id": "cl-1793429943204",
+                        "name": "Клише Клише 45 × 16мм для Printer C30",
+                        "image": "images/cliches/faximile_4-1.jpg",
+                        "price": 25,
+                        "size": "Клише 45 × 16мм"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-r-4",
+                "name": "Printer C40",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "59 × 23",
+                "sizeCliche": "Клише 57 × 21мм",
+                "purpose": "Большой штамп, полные реквизиты",
+                "image": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-black.jpg",
+                    "blue": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-blue.jpg",
+                    "red": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-red.jpg",
+                    "green": "images/catalog/colop/rect/c-r-4/images/Colop-Printer-40-green.jpg",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 45,
+                "priceBody": 30,
+                "pricePad": 0,
+                "priceCliche": 25,
+                "hasCliche": true,
+                "priceAdd": 30,
+                "cliches": [
+                    {
+                        "id": "cl-1793429978260",
+                        "name": "Клише Клише 57 × 21мм для Printer C40",
+                        "image": "images/cliches/faximile_3-1.jpg",
+                        "price": 25,
+                        "size": "Клише 57 × 21мм"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-rd-4",
+                "name": "Printer R40",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "round",
+                "shapeName": "Круглые",
+                "size": "Ø 40",
+                "sizeCliche": "Ø 38",
+                "purpose": "Крупный штамп",
+                "image": "images/catalog/colop/round/c-rd-4/images/Trodat-46042.jpg",
+                "images": {
+                    "black": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-chernaya.jpg",
+                    "blue": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40.webp",
+                    "red": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-Red.jpg",
+                    "green": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-Green.jpg",
+                    "transparent": "images/catalog/colop/round/c-rd-4/images/Colop-Printer-R40-belaya.jpg"
+                },
+                "padImage": "",
+                "priceKit": 85,
+                "priceBody": 50,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 50,
+                "cliches": [
+                    {
+                        "id": "cl-1793429985612",
+                        "name": "Клише Ø 38мм для Printer R40",
+                        "image": "images/cliches/faximile_6-1.jpg",
+                        "price": 35,
+                        "size": "Ø 38"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            }
+        ],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793208547312",
+        "name": "Печать врача",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1793800939336",
+        "description": "Печать врача. Содержит ФИО специалиста, должность и наименование медицинского учреждения. Используется для заверения медицинских документов: больничных листов, рецептов, справок, направлений и выписок из медицинской карты. Обеспечивает юридическую значимость медицинских документов и подтверждает полномочия лечащего врача.",
+        "image": "images/products/ColopPrinterR17.png",
+        "productType": "stamp",
+        "basePrice": 48,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": {
+            "round-vrach": {
+                "name": "Для врача 15-22мм",
+                "sameDesignDifferentPrice": true,
+                "cliches": [
+                    {
+                        "id": "cl-1793429518829-202",
+                        "name": "Клише Ø 15мм",
+                        "image": "images/cliches/doctor15-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793429519661-100",
+                        "name": "Клише Ø 15мм",
+                        "image": "images/cliches/doctor17-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793429520525-119",
+                        "name": "Клише Ø 15мм",
+                        "image": "images/cliches/doctor21-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793429550101-714",
+                        "name": "Клише Ø 15мм",
+                        "image": "images/cliches/doctor23-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793429550813-129",
+                        "name": "Клише Ø 15мм",
+                        "image": "images/cliches/doctor25-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793429560885-413",
+                        "name": "Клише Ø 15мм",
+                        "image": "images/cliches/doctor26-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    },
+                    {
+                        "id": "cl-1793429572893-716",
+                        "name": "Клише Ø 15мм",
+                        "image": "images/cliches/doctor27-1.jpg",
+                        "price": 0,
+                        "size": "",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        "bodies": [
+            {
+                "catalogItemId": "c-rd-1",
+                "name": "Printer R17",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "round",
+                "shapeName": "Круглые",
+                "size": "Ø 17",
+                "sizeCliche": "Ø 15",
+                "purpose": "Мини-штамп",
+                "image": "images/catalog/colop/round/c-rd-1/images/Colop-Printer-R17-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/round/c-rd-1/images/Colop-Printer-R17-black.jpg",
+                    "blue": "images/catalog/colop/round/c-rd-1/images/Colop-Printer-R17-blue.jpg",
+                    "red": "images/catalog/colop/round/c-rd-1/images/Colop-Printer-R17-red.jpg",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 48,
+                "priceBody": 29,
+                "pricePad": 0,
+                "priceCliche": 20,
+                "hasCliche": true,
+                "priceAdd": 29,
+                "cliches": [],
+                "shareClichesGroup": "round-vrach",
+                "pad": null
+            },
+            {
+                "catalogItemId": "c-rd-2",
+                "name": "Printer R24",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "round",
+                "shapeName": "Круглые",
+                "size": "Ø 24",
+                "sizeCliche": "Ø 22",
+                "purpose": "Малый круг",
+                "image": "images/catalog/colop/round/c-rd-2/images/Colop-Printer-R24-black.jpg",
+                "images": {
+                    "black": "images/catalog/colop/round/c-rd-2/images/Colop-Printer-R24-black.jpg",
+                    "blue": "images/catalog/colop/round/c-rd-2/images/Colop-Printer-R24-blue.jpg",
+                    "red": "",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 52,
+                "priceBody": 36,
+                "pricePad": 0,
+                "priceCliche": 20,
+                "hasCliche": true,
+                "priceAdd": 36,
+                "cliches": [],
+                "shareClichesGroup": "round-vrach",
+                "pad": null
+            }
+        ],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793625742485",
+        "name": "Краска синяя",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1793776275884",
+        "description": "Используйте стандартную штемпельную краску на водной основе (для бумажных оттисков) от производителей Trodat и Colop. Нанесите несколько капель (равномерно, зигзагом или сеткой) на поверхность подушечки.",
+        "image": "images/products/7011_blue.png",
+        "productType": "paint",
+        "basePrice": 20,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793626368422",
+        "name": "Краска красная",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1793776275884",
+        "description": "Используйте стандартную штемпельную краску на водной основе (для бумажных оттисков) от производителей Trodat и Colop. Нанесите несколько капель (равномерно, зигзагом или сеткой) на поверхность подушечки.",
+        "image": "images/products/7011_red.png",
+        "productType": "paint",
+        "basePrice": 20,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793626427395",
+        "name": "Краска зеленая",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1793776275884",
+        "description": "Используйте стандартную штемпельную краску на водной основе (для бумажных оттисков) от производителей Trodat и Colop. Нанесите несколько капель (равномерно, зигзагом или сеткой) на поверхность подушечки.",
+        "image": "images/products/7011_green.png",
+        "productType": "paint",
+        "basePrice": 20,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793626471952",
+        "name": "Краска черная",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1793776275884",
+        "description": "Используйте стандартную штемпельную краску на водной основе (для бумажных оттисков) от производителей Trodat и Colop. Нанесите несколько капель (равномерно, зигзагом или сеткой) на поверхность подушечки.",
+        "image": "images/products/7011_black.png",
+        "productType": "paint",
+        "basePrice": 20,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    },
+    {
+        "id": "prod-1793719276536",
+        "name": "Датеры и нумераторы",
+        "categoryId": "cat-1",
+        "subcategoryId": "sub-1-5",
+        "description": "Датеры назначение: нанесение даты производства, срока годности или даты упаковки на продукцию\nНумераторы назначение: присвоение уникальных номеров, серийная маркировка",
+        "image": "images/products/dater-s120-Colop1.jpg",
+        "productType": "stamp",
+        "basePrice": 27,
+        "imageBadge": {
+            "show": true,
+            "color": "#dc2626"
+        },
+        "sharedClichesGroups": [],
+        "bodies": [
+            {
+                "catalogItemId": "cat-1793719741959",
+                "name": "Нумератор S126",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "23 × 4",
+                "sizeCliche": "21 × 2",
+                "purpose": "",
+                "image": "images/catalog/colop/rect/cat-1793719741959/images/numerator-s126-Colop.jpg",
+                "images": {
+                    "black": "",
+                    "blue": "images/catalog/colop/rect/cat-1793719741959/images/numerator-s126-Colop.jpg",
+                    "red": "",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 27,
+                "priceBody": 27,
+                "pricePad": 0,
+                "priceCliche": 0,
+                "hasCliche": false,
+                "priceAdd": 27,
+                "cliches": [],
+                "shareClichesGroup": null,
+                "pad": null
+            },
+            {
+                "catalogItemId": "cat-1793719304191",
+                "name": "Датер Colop S120",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "23 × 4",
+                "sizeCliche": "21 × 2",
+                "purpose": "",
+                "image": "images/catalog/colop/rect/cat-1793719304191/images/dater-s120-Colop1.jpg",
+                "images": {
+                    "black": "",
+                    "blue": "images/catalog/colop/rect/cat-1793719304191/images/dater-s120-Colop1.jpg",
+                    "red": "",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 28,
+                "priceBody": 28,
+                "pricePad": 0,
+                "priceCliche": 0,
+                "hasCliche": false,
+                "priceAdd": 28,
+                "cliches": [],
+                "shareClichesGroup": null,
+                "pad": null
+            },
+            {
+                "catalogItemId": "cat-1793773264808",
+                "name": "Датер colop 35",
+                "brandId": "colop",
+                "brandName": "COLOP",
+                "shapeId": "rect",
+                "shapeName": "Прямоугольные",
+                "size": "50 × 30",
+                "sizeCliche": "48 × 28",
+                "purpose": "",
+                "image": "images/catalog/colop/rect/cat-1793773264808/images/dater-printer35-Colop.jpg",
+                "images": {
+                    "black": "images/catalog/colop/rect/cat-1793773264808/images/dater-printer35-Colop.jpg",
+                    "blue": "",
+                    "red": "",
+                    "green": "",
+                    "transparent": ""
+                },
+                "padImage": "",
+                "priceKit": 95,
+                "priceBody": 65,
+                "pricePad": 0,
+                "priceCliche": 35,
+                "hasCliche": true,
+                "priceAdd": 65,
+                "cliches": [
+                    {
+                        "id": "cl-1793773476244",
+                        "name": "Клише 48 × 28мм для Датер colop 35",
+                        "image": "images/cliches/klishe48x28-dater-printer35-Colop.jpg",
+                        "price": 35,
+                        "size": "48 × 28"
+                    }
+                ],
+                "shareClichesGroup": null,
+                "pad": null
+            }
+        ],
+        "cliches": [],
+        "pads": [],
+        "photoVariants": [],
+        "photoPapers": [],
+        "photoFinishes": [],
+        "cardVariants": [],
+        "bookletVariants": [],
+        "flyerVariants": [],
+        "paperOptions": [
+            "130",
+            "170",
+            "250"
+        ],
+        "foldsOptions": [
+            1,
+            2
+        ],
+        "cutAllowed": true
+    }
+]

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заявка на изготовление штемпельной продукции — Бренд Медиа плюс</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    line-height: 1.2;
+    color: #000;
+    background: #f1f5f9;
+    padding: 10px;
+  }
+  .doc {
+    background: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 10mm 14mm 8mm 16mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  }
+
+  /* Блок адресата */
+  .addressee-block {
+    margin-left: auto;
+    width: 90mm;
+    font-size: 9.5pt;
+    line-height: 1.15;
+    margin-bottom: 3mm;
+  }
+  .addressee-label { text-align: right; }
+  .addressee-org { text-align: right; font-weight: bold; }
+  .addressee-info {
+    text-align: right;
+    font-size: 9.5pt;
+    margin-bottom: 0;
+  }
+  .addressee-line {
+    border-bottom: 1px solid #000;
+    height: 15px;
+    margin: 0;
+  }
+  .addressee-hint {
+    font-size: 7.5pt;
+    color: #888;
+    text-align: right;
+    margin-bottom: 1px;
+    font-style: italic;
+    line-height: 1;
+  }
+  .addressee-from-label { text-align: right; margin-top: 3px; }
+
+  .doc-header {
+    text-align: center;
+    margin-bottom: 2mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1.5px solid #000;
+  }
+  .doc-header h1 {
+    font-size: 13pt;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    line-height: 1.1;
+  }
+  .doc-header .sub {
+    font-size: 9pt;
+    color: #333;
+    margin-top: 1px;
+  }
+
+  .doc h2 {
+    font-size: 11pt;
+    text-align: center;
+    margin: 2.5mm 0 1.5mm;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    line-height: 1.1;
+  }
+
+  .field {
+    margin-bottom: 1mm;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .field-label {
+    flex: 0 0 auto;
+    min-width: 62mm;
+    font-size: 10.5pt;
+    line-height: 1.15;
+  }
+  .field-input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    font-family: inherit;
+    font-size: 10.5pt;
+    padding: 0 3px;
+    min-height: 16px;
+    line-height: 1.15;
+  }
+  .field-input:focus {
+    outline: none;
+    border-bottom-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .section-title {
+    font-weight: bold;
+    margin: 2mm 0 1mm;
+    font-size: 10.5pt;
+    line-height: 1.15;
+  }
+
+  .checkbox-row {
+    margin: 0 0 0 8mm;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5pt;
+    line-height: 1.15;
+    min-height: 16px;
+  }
+  .checkbox-row input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    accent-color: #2563eb;
+    flex: 0 0 auto;
+  }
+  .checkbox-row .inline-input {
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    font-family: inherit;
+    font-size: 10.5pt;
+    padding: 0 3px;
+    min-width: 100px;
+    line-height: 1.15;
+  }
+  .checkbox-row .inline-input:focus {
+    outline: none;
+    border-bottom-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .sketch-box {
+    border: 1px dashed #999;
+    height: 22mm;
+    margin: 1mm 0 1.5mm;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 9pt;
+    font-style: italic;
+  }
+
+  .note {
+    font-size: 8pt;
+    color: #555;
+    font-style: italic;
+    margin: 1mm 0;
+    line-height: 1.15;
+  }
+
+  .signature-block {
+    margin-top: 3mm;
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+    flex-wrap: wrap;
+  }
+  .signature-item {
+    flex: 1;
+    min-width: 45mm;
+  }
+  .signature-line {
+    border-bottom: 1px solid #000;
+    height: 14px;
+    margin-bottom: 1px;
+  }
+  .signature-label {
+    font-size: 8pt;
+    color: #333;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .doc-footer {
+    margin-top: 2mm;
+    padding-top: 1mm;
+    border-top: 1px solid #ccc;
+    font-size: 7pt;
+    color: #666;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .print-btn {
+    display: block;
+    margin: 0 auto 10px;
+    padding: 8px 20px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #1d4ed8; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .doc {
+      box-shadow: none;
+      width: 210mm;
+      min-height: auto;
+      padding: 8mm 12mm 6mm 14mm;
+      margin: 0;
+    }
+    .print-btn { display: none; }
+    .field-input, .checkbox-row .inline-input {
+      border-bottom: 1px solid #000 !important;
+      background: transparent !important;
+    }
+  }
+  @media (max-width: 700px) {
+    .doc { width: 100%; min-height: auto; padding: 12px; }
+    .field { flex-direction: column; align-items: stretch; gap: 1px; }
+    .field-label { min-width: 0; }
+    .addressee-block { width: 100%; margin-left: 0; }
+    .addressee-label, .addressee-org, .addressee-info, .addressee-hint, .addressee-from-label { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<button type="button" class="print-btn" onclick="window.print()">🖨 Распечатать / Сохранить как PDF</button>
+
+<div class="doc">
+
+  <!-- Адресат (исполнитель — заполнен) -->
+  <div class="addressee-block">
+    <div class="addressee-label">Директору</div>
+    <div class="addressee-org">ООО «Бренд Медиа плюс»</div>
+    <div class="addressee-org">Симонову Д.С.</div>
+    <div class="addressee-info">УНП 291480273</div>
+    <div class="addressee-info">225209, Брестская обл., г. Берёза, ул. Ленина, 66, оф. 334</div>
+
+    <div class="addressee-from-label">от</div>
+    <div class="addressee-line"></div>
+    <div class="addressee-hint">(наименование организации / ИП заявителя)</div>
+    <div class="addressee-line"></div>
+    <div class="addressee-hint">(адрес, УНП, телефон)</div>
+  </div>
+
+  <div class="doc-header">
+    <h1>Заявка на изготовление штемпельной продукции</h1>
+    <div class="sub">Заполните поля, затем распечатайте или сохраните как PDF</div>
+  </div>
+
+  <div class="field">
+    <span class="field-label">Наименование организации / ИП:</span>
+    <input type="text" class="field-input" placeholder=" ">
+  </div>
+  <div class="field">
+    <span class="field-label">Юридический адрес:</span>
+    <input type="text" class="field-input" placeholder=" ">
+  </div>
+  <div class="field">
+    <span class="field-label">УНП:</span>
+    <input type="text" class="field-input" placeholder=" ">
+  </div>
+  <div class="field">
+    <span class="field-label">Контактное лицо, телефон:</span>
+    <input type="text" class="field-input" placeholder=" ">
+  </div>
+  <div class="field">
+    <span class="field-label">Email:</span>
+    <input type="email" class="field-input" placeholder=" ">
+  </div>
+
+  <h2>Прошу изготовить</h2>
+
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb1">
+    <label for="cb1">Печать</label>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb2">
+    <label for="cb2">Штамп</label>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb3">
+    <label for="cb3">Клише (без оснастки)</label>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb4">
+    <label for="cb4">Факсимиле</label>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb5">
+    <label for="cb5">Другое: <input type="text" class="inline-input" placeholder=" "></label>
+  </div>
+
+  <div class="section-title">Параметры изделия</div>
+  <div class="field">
+    <span class="field-label">Размер оттиска:</span>
+    <input type="text" class="field-input" placeholder=" ">
+  </div>
+  <div class="field">
+    <span class="field-label">Форма:</span>
+    <input type="text" class="field-input" placeholder="круглая / прямоугольная / овальная / треугольная">
+  </div>
+  <div class="field">
+    <span class="field-label">Оснастка:</span>
+    <input type="text" class="field-input" placeholder="автоматическая / механическая / без оснастки">
+  </div>
+
+  <div class="section-title">Основание для изготовления</div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb6">
+    <label for="cb6">Первичное изготовление</label>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb7">
+    <label for="cb7">Замена в связи с износом</label>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb8">
+    <label for="cb8">Замена в связи с переименованием / реорганизацией</label>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb9">
+    <label for="cb9">Восстановление утраченной печати</label>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cb10">
+    <label for="cb10">Другое: <input type="text" class="inline-input" placeholder=" "></label>
+  </div>
+
+  <div class="section-title">Эскиз оттиска</div>
+  <div class="sketch-box">
+    Место для эскиза или описания оттиска (можно вписать вручную после печати)
+  </div>
+
+  <p class="note">
+    К заявке могут прилагаться копии свидетельства о государственной регистрации, устава,
+    документа об оплате — в соответствии с требованиями законодательства Республики Беларусь.
+  </p>
+
+  <div class="signature-block">
+    <div class="signature-item">
+      <div class="signature-line"></div>
+      <div class="signature-label">Должность</div>
+    </div>
+    <div class="signature-item">
+      <div class="signature-line"></div>
+      <div class="signature-label">Подпись / ФИО</div>
+    </div>
+    <div class="signature-item">
+      <div class="signature-line"></div>
+      <div class="signature-label">Дата</div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    Образец носит ознакомительный характер. Адаптируйте форму под требования вашей организации.
+  </div>
+</div>
+
+</body>
+</html>

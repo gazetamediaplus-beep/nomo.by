@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Акт об уничтожении печати — Бренд Медиа плюс</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    line-height: 1.2;
+    color: #000;
+    background: #f1f5f9;
+    padding: 10px;
+  }
+  .doc {
+    background: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 10mm 14mm 8mm 16mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  }
+
+  /* Шапка с утверждением */
+  .approve-block {
+    margin-left: auto;
+    width: 80mm;
+    font-size: 9.5pt;
+    line-height: 1.2;
+    margin-bottom: 4mm;
+    text-align: left;
+  }
+  .approve-label { font-weight: bold; text-transform: uppercase; margin-bottom: 2px; }
+  .approve-line {
+    border-bottom: 1px solid #000;
+    height: 15px;
+    margin: 1px 0;
+  }
+  .approve-hint {
+    font-size: 7.5pt;
+    color: #888;
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 1px;
+  }
+  .approve-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    font-family: inherit;
+    font-size: 9.5pt;
+    padding: 1px 3px;
+    min-height: 18px;
+    line-height: 1.15;
+  }
+  .approve-input:focus {
+    outline: none;
+    border-bottom-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .doc-header {
+    text-align: center;
+    margin-bottom: 4mm;
+    padding-bottom: 2mm;
+    border-bottom: 1.5px solid #000;
+  }
+  .doc-header h1 {
+    font-size: 14pt;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .doc-header .sub {
+    font-size: 9pt;
+    color: #333;
+    margin-top: 1px;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10mm;
+    margin-bottom: 3mm;
+    font-size: 10pt;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex: 1;
+    min-width: 45mm;
+  }
+  .meta-label { flex: 0 0 auto; }
+  .meta-input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    font-family: inherit;
+    font-size: 10pt;
+    padding: 1px 3px;
+    min-height: 18px;
+  }
+  .meta-input:focus {
+    outline: none;
+    border-bottom-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .field {
+    margin-bottom: 2mm;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .field-label {
+    flex: 0 0 auto;
+    min-width: 55mm;
+    font-size: 10.5pt;
+    line-height: 1.15;
+  }
+  .field-input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    font-family: inherit;
+    font-size: 10.5pt;
+    padding: 1px 3px;
+    min-height: 18px;
+    line-height: 1.15;
+  }
+  .field-input:focus {
+    outline: none;
+    border-bottom-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .section-title {
+    font-weight: bold;
+    margin: 3mm 0 1.5mm;
+    font-size: 10.5pt;
+    line-height: 1.15;
+  }
+
+  .text-block {
+    font-size: 10.5pt;
+    line-height: 1.25;
+    margin-bottom: 2mm;
+  }
+  .text-block .inline-input {
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    font-family: inherit;
+    font-size: 10.5pt;
+    padding: 0 3px;
+    min-width: 80px;
+  }
+  .text-block .inline-input:focus {
+    outline: none;
+    border-bottom-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .commission-table,
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1mm 0 3mm;
+    font-size: 10pt;
+  }
+  .commission-table th,
+  .commission-table td,
+  .data-table th,
+  .data-table td {
+    border: 1px solid #000;
+    padding: 2px 4px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.15;
+  }
+  .commission-table th,
+  .data-table th {
+    background: #f1f5f9;
+    font-weight: bold;
+    text-align: center;
+    font-size: 9.5pt;
+  }
+  .commission-table td { height: 22px; }
+  .data-table td { height: 20px; }
+  .table-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 10pt;
+    padding: 0;
+    line-height: 1.15;
+  }
+  .table-input:focus {
+    outline: none;
+    background: #eff6ff;
+  }
+
+  .stamp-print {
+    border: 1px dashed #999;
+    height: 20mm;
+    margin: 1mm 0 2mm;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 9pt;
+    font-style: italic;
+  }
+
+  .note {
+    font-size: 8.5pt;
+    color: #555;
+    font-style: italic;
+    margin: 1mm 0;
+    line-height: 1.15;
+  }
+
+  .signature-block {
+    margin-top: 4mm;
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+    flex-wrap: wrap;
+  }
+  .signature-item {
+    flex: 1;
+    min-width: 45mm;
+  }
+  .signature-line {
+    border-bottom: 1px solid #000;
+    height: 16px;
+    margin-bottom: 1px;
+  }
+  .signature-label {
+    font-size: 8pt;
+    color: #333;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .doc-footer {
+    margin-top: 3mm;
+    padding-top: 1mm;
+    border-top: 1px solid #ccc;
+    font-size: 7pt;
+    color: #666;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .print-btn {
+    display: block;
+    margin: 0 auto 10px;
+    padding: 8px 20px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #1d4ed8; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .doc {
+      box-shadow: none;
+      width: 210mm;
+      min-height: auto;
+      padding: 8mm 12mm 6mm 14mm;
+      margin: 0;
+    }
+    .print-btn { display: none; }
+    .field-input, .meta-input, .approve-input, .table-input, .text-block .inline-input {
+      border-bottom: 1px solid #000 !important;
+      background: transparent !important;
+    }
+  }
+  @media (max-width: 700px) {
+    .doc { width: 100%; min-height: auto; padding: 12px; }
+    .field { flex-direction: column; align-items: stretch; gap: 1px; }
+    .field-label { min-width: 0; }
+    .meta-row { flex-direction: column; gap: 2mm; }
+    .approve-block { width: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<button type="button" class="print-btn" onclick="window.print()">🖨 Распечатать / Сохранить как PDF</button>
+
+<div class="doc">
+
+  <!-- Блок УТВЕРЖДАЮ -->
+  <div class="approve-block">
+    <div class="approve-label">УТВЕРЖДАЮ</div>
+    <input type="text" class="approve-input" placeholder="Наименование должности руководителя">
+    <input type="text" class="approve-input" placeholder="Наименование организации">
+    <div class="approve-hint">(подпись)</div>
+    <input type="text" class="approve-input" placeholder="Расшифровка подписи">
+    <input type="text" class="approve-input" placeholder="Дата утверждения">
+  </div>
+
+  <div class="doc-header">
+    <h1>Акт об уничтожении печати</h1>
+    <div class="sub">Составляется комиссией, назначенной приказом руководителя</div>
+  </div>
+
+  <!-- Мета: номер, дата, город -->
+  <div class="meta-row">
+    <div class="meta-item">
+      <span class="meta-label">№</span>
+      <input type="text" class="meta-input" placeholder=" ">
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Дата составления:</span>
+      <input type="text" class="meta-input" placeholder=" ">
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Город:</span>
+      <input type="text" class="meta-input" placeholder=" ">
+    </div>
+  </div>
+
+  <!-- Основание -->
+  <div class="field">
+    <span class="field-label">Основание:</span>
+    <input type="text" class="field-input" placeholder="приказ о назначении комиссии от «__» ______ 20__ г. № ___">
+  </div>
+
+  <!-- Состав комиссии -->
+  <div class="section-title">Состав комиссии</div>
+  <table class="commission-table">
+    <thead>
+      <tr>
+        <th style="width: 45%;">Должность, ФИО</th>
+        <th style="width: 35%;">Роль в комиссии</th>
+        <th style="width: 20%;">Подпись</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="text" class="table-input" placeholder=" "></td>
+        <td>Председатель</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><input type="text" class="table-input" placeholder=" "></td>
+        <td>Член комиссии</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><input type="text" class="table-input" placeholder=" "></td>
+        <td>Член комиссии</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><input type="text" class="table-input" placeholder=" "></td>
+        <td>Присутствовал(а)</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Сведения об уничтожаемой печати -->
+  <div class="section-title">Сведения об уничтожаемой печати</div>
+  <table class="data-table">
+    <tr>
+      <th style="width: 40%;">Показатель</th>
+      <th>Значение</th>
+    </tr>
+    <tr>
+      <td>Вид печати</td>
+      <td>
+        <label style="margin-right: 10px;"><input type="radio" name="stamp_type" value="org"> печать организации</label>
+        <label style="margin-right: 10px;"><input type="radio" name="stamp_type" value="struct"> печать структурного подразделения</label>
+        <label><input type="radio" name="stamp_type" value="purpose"> печать целевого назначения</label>
+      </td>
+    </tr>
+    <tr>
+      <td>Наименование организации (владельца печати)</td>
+      <td><input type="text" class="table-input" placeholder=" "></td>
+    </tr>
+    <tr>
+      <td>Описание печати (форма, размер, текст)</td>
+      <td><input type="text" class="table-input" placeholder=" "></td>
+    </tr>
+    <tr>
+      <td>Количество уничтожаемых печатей</td>
+      <td><input type="text" class="table-input" placeholder="прописью" style="width: 80px;"> шт.</td>
+    </tr>
+    <tr>
+      <td>Причина уничтожения</td>
+      <td>
+        <label style="margin-right: 10px;"><input type="radio" name="reason" value="rename"> переименование / реорганизация</label>
+        <label style="margin-right: 10px;"><input type="radio" name="reason" value="wear"> износ / негодность</label>
+        <label><input type="radio" name="reason" value="other"> иное</label>
+        <input type="text" class="table-input" placeholder="уточнение" style="margin-top: 3px;">
+      </td>
+    </tr>
+    <tr>
+      <td>Способ уничтожения</td>
+      <td><input type="text" class="table-input" placeholder="например: измельчение и сожжение"></td>
+    </tr>
+    <tr>
+      <td>Место и время уничтожения</td>
+      <td><input type="text" class="table-input" placeholder=" "></td>
+    </tr>
+  </table>
+
+  <!-- Оттиск -->
+  <div class="section-title">Оттиск уничтожаемой печати (до уничтожения)</div>
+  <div class="stamp-print">Место для оттиска печати</div>
+
+  <!-- Заключение -->
+  <div class="text-block">
+    Настоящим актом комиссия подтверждает, что печать
+    <input type="text" class="inline-input" placeholder="наименование / описание" style="min-width: 200px;">
+    уничтожена способом, исключающим возможность её восстановления и дальнейшего использования.
+    Возможность дальнейшего использования печати и восстановления исключена.
+  </div>
+
+  <div class="text-block">
+    Соответствующая запись внесена в журнал учёта печатей (штампов).
+  </div>
+
+  <div class="text-block">
+    Акт составлен в
+    <input type="text" class="inline-input" placeholder="2" style="min-width: 40px; text-align: center;">
+    экземплярах:
+    <input type="text" class="inline-input" placeholder="1-й экз. — в дело № ___; 2-й экз. — в бухгалтерию" style="min-width: 300px;">
+  </div>
+
+  <!-- Подписи -->
+  <div class="signature-block">
+    <div class="signature-item">
+      <div class="signature-line"></div>
+      <div class="signature-label">Председатель комиссии / подпись</div>
+    </div>
+    <div class="signature-item">
+      <div class="signature-line"></div>
+      <div class="signature-label">Член комиссии / подпись</div>
+    </div>
+    <div class="signature-item">
+      <div class="signature-line"></div>
+      <div class="signature-label">Член комиссии / подпись</div>
+    </div>
+  </div>
+
+  <div class="signature-block" style="margin-top: 2mm;">
+    <div class="signature-item">
+      <div class="signature-line"></div>
+      <div class="signature-label">С актом ознакомлен(а) / подпись, ФИО</div>
+    </div>
+    <div class="signature-item">
+      <div class="signature-line"></div>
+      <div class="signature-label">Дата</div>
+    </div>
+  </div>
+
+  <p class="note">
+    Порядок уничтожения печатей может регулироваться локальными правовыми актами организации.
+    Для гербовых печатей порядок может отличаться. Уточняйте требования в своих ЛПА.
+  </p>
+
+  <div class="doc-footer">
+    Образец носит ознакомительный характер. Адаптируйте форму под требования вашей организации.
+  </div>
+</div>
+
+</body>
+</html>

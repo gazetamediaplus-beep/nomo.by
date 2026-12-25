@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(60170857, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/60170857" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Категория — Бренд Медиа плюс</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span></a>
+
+    <nav class="nav">
+      <a href="index.html">Каталог</a>
+      <a href="index.html#calc">Расчёт</a>
+      <a href="info.html">Полезно</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+
+    <div class="site-search">
+      <input type="text" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off">
+      <div id="siteSearchResults" class="site-search-results"></div>
+    </div>
+
+    <div class="header-contacts">
+      <div class="hc-item">
+        <span class="hc-label">Тел./факс</span>
+        <a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a>
+      </div>
+      <div class="hc-item">
+        <span class="hc-label">Мобильный</span>
+        <a href="tel:+375292243243" class="hc-value">+375 (29) 224-32-43</a>
+      </div>
+      <div class="hc-item">
+        <span class="hc-label">Email</span>
+        <a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a>
+      </div>
+    </div>
+
+    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var btn = document.getElementById('headerContactsToggle');
+    var hdr = document.querySelector('.header');
+    if (!btn || !hdr) return;
+    btn.addEventListener('click', function () {
+      var open = hdr.classList.toggle('contacts-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+<div class="container section">
+  <div class="breadcrumbs" id="breadcrumbs"></div>
+  <h2 id="catTitle">Загрузка…</h2>
+
+  <div class="subcat-chips" id="subcatChips"></div>
+
+  <div class="shape-filter-block" id="shapeFilterBlock" style="display:none">
+    <div class="shape-filter-label">Форма оснастки:</div>
+    <div id="shapeFilterIcons" class="shape-filter-icons"></div>
+  </div>
+
+  <div id="productsRoot" class="products-grid"></div>
+</div>
+
+<footer class="footer">
+  <div class="container">© Бренд Медиа плюс, 2026</div>
+</footer>
+<script src="js/init-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/product-router.js"></script>
+<script src="js/search.js"></script>
+<script src="js/category.js"></script>
+<script src="js/seo.js"></script>
+</body>
+</html>

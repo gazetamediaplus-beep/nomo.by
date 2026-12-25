@@ -1,0 +1,179 @@
+﻿﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Восстановление штемпельных подушек −30% — Бренд Медиа плюс</title>
+<meta name="description" content="Восстановление штемпельных подушек: замена материала и заправка краской. Цена на 30% ниже новой. Подбор стоимости по форме и размеру оснастки.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/promo.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span></a>
+
+    <nav class="nav">
+      <a href="index.html">Каталог</a>
+      <a href="index.html#calc">Расчёт</a>
+      <a href="info.html">Полезно</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+        <div class="site-search">
+      <input type="text" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off">
+      <div id="siteSearchResults" class="site-search-results"></div>
+    </div>
+    <div class="header-contacts">
+      <div class="hc-item">
+        <span class="hc-label">Тел./факс</span>
+        <a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a>
+      </div>
+      <div class="hc-item">
+        <span class="hc-label">Мобильный</span>
+        <a href="tel:+375292243243" class="hc-value">+375 (29) 224-32-43</a>
+      </div>
+      <div class="hc-item">
+        <span class="hc-label">Email</span>
+        <a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a>
+      </div>
+    </div>
+
+    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var btn = document.getElementById('headerContactsToggle');
+    var hdr = document.querySelector('.header');
+    if (!btn || !hdr) return;
+    btn.addEventListener('click', function () {
+      var open = hdr.classList.toggle('contacts-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+<div class="container section">
+  <div class="breadcrumbs">
+    <a href="index.html">Главная</a> / <span>Акция: восстановление подушек</span>
+  </div>
+
+  <div class="promo-page-head">
+    <div class="promo-badge">Акция −30%</div>
+    <h1>Восстановление штемпельных подушек</h1>
+    <p class="promo-lead">
+      Заменим пористый материал на новый и заправим оригинальной краской.
+      Подушка снова даёт чёткий оттиск — как новая. Цена на 30% ниже новой подушки.
+    </p>
+    <div class="promo-actions">
+      <a href="promo-article.html" class="btn btn-outline">Как заправить самому</a>
+      <a href="#priceCalc" class="btn">Рассчитать стоимость ↓</a>
+    </div>
+  </div>
+
+  <!-- ===== Интерактивный подбор ===== -->
+  <div class="promo-calc" id="priceCalc">
+    <h2>Подберите стоимость восстановления</h2>
+    <p class="muted">Выберите форму оснастки, затем размер. Стоимость восстановления — ниже.</p>
+
+    <div class="shape-picker" id="shapePicker">
+      <button class="shape-pick-btn" data-shape="round" aria-label="Круглая оснастка">
+        <svg viewBox="0 0 80 80" width="72" height="72">
+          <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="4"/>
+          <circle cx="40" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/>
+        </svg>
+        <span>Круглая печать</span>
+      </button>
+      <button class="shape-pick-btn" data-shape="rect" aria-label="Прямоугольный штамп">
+        <svg viewBox="0 0 80 80" width="72" height="72">
+          <rect x="6" y="22" width="68" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="4"/>
+          <rect x="16" y="32" width="48" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/>
+        </svg>
+        <span>Прямоугольный штамп</span>
+      </button>
+    </div>
+
+    <div class="size-picker" id="sizePicker" hidden>
+      <div class="size-picker-title" id="sizePickerTitle">Выберите размер</div>
+      <div class="size-list" id="sizeList"></div>
+    </div>
+
+    <div class="promo-price-result" id="promoPriceResult" hidden>
+      <div class="price-card">
+        <div class="price-card-head">
+          <span id="priceCardShape">—</span>
+          <span class="price-card-badge">−30%</span>
+        </div>
+        <div class="price-card-size" id="priceCardSize">—</div>
+        <div class="price-card-row">
+          <span>Новая подушка</span>
+          <b id="priceCardNew">—</b>
+        </div>
+        <div class="price-card-row">
+          <span>Восстановление</span>
+          <b class="price-card-restore" id="priceCardRestore">—</b>
+        </div>
+        <div class="price-card-note">Цена восстановления уже со скидкой 30%</div>
+        <a href="index.html#calc" class="btn btn-small">Оставить заявку</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Что делаем ===== -->
+  <div class="promo-about">
+    <h2>Что входит в восстановление</h2>
+    <div class="promo-about-grid">
+      <div class="promo-about-item">
+        <div class="promo-about-icon">🧽</div>
+        <h3>Замена материала</h3>
+        <p>Старый поролон или пористый материал удаляем, ставим новый ремкомплект.</p>
+      </div>
+      <div class="promo-about-item">
+        <div class="promo-about-icon">💧</div>
+        <h3>Заправка краской</h3>
+        <p>Наносим свежую штемпельную краску нужного типа и объёма.</p>
+      </div>
+      <div class="promo-about-item">
+        <div class="promo-about-icon">✅</div>
+        <h3>Результат</h3>
+        <p>Чёткий и равномерный оттиск, как у новой подушки. Без замены оснастки.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Когда менять ===== -->
+  <div class="promo-when">
+    <h2>Когда пора восстанавливать</h2>
+    <ul class="promo-when-list">
+      <li>Оттиск стал бледным или неравномерным</li>
+      <li>Подушка «подсохла» и перестала отдавать краску</li>
+      <li>Материал сминается, рвётся, забился пылью</li>
+      <li>Нужно сменить цвет чернил (с синего на красный и т.п.)</li>
+    </ul>
+    <p class="muted">Обычную подушку можно заправлять краской 3–4 раза. После этого материал деформируется — проще заменить его, чем покупать новую подушку.</p>
+  </div>
+
+  <div class="promo-article-link">
+    <a href="promo-article.html" class="btn btn-outline">Как заправить подушку самостоятельно →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">© Бренд Медиа плюс, 2026</div>
+</footer>
+<script src="js/init-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/product-router.js"></script>
+<script src="js/search.js"></script>
+
+<script src="js/promo-page.js"></script>
+<script src="js/seo.js"></script>
+</body>
+</html>

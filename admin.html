@@ -1,0 +1,471 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Админ-панель — Бренд Медиа плюс</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span> — Админ</a>
+    <nav class="nav">
+      <a href="index.html">← На сайт</a>
+      <a href="#" id="logoutBtn">Выйти</a>
+    </nav>
+  </div>
+</header>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <h2>Вход в админ-панель</h2>
+    <input type="password" id="loginPass" placeholder="Пароль" autocomplete="current-password">
+    <button class="btn" id="loginBtn">Войти</button>
+    <p id="loginError" class="login-error"></p>
+  </div>
+</div>
+
+<div class="container section" id="adminApp" style="display:none">
+  <div class="tabs">
+    <button class="tab active" data-tab="categories">Категории</button>
+    <button class="tab" data-tab="products">Товары</button>
+    <button class="tab" data-tab="stampcatalog">Каталог Оснастки</button>
+    <button class="tab" data-tab="prices">Цены калькулятора</button>
+    <button class="tab" data-tab="upload">UPLOAD</button>
+    <button class="tab" data-tab="settings">Настройки</button>
+  </div>
+
+  <div class="tab-content active" id="tab-categories">
+  <h2>Категории и подкатегории</h2>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn" id="addProductBtn">+ Добавить товар</button>
+      <button class="btn btn-outline" id="syncProductsBtn">Сохранить товары на сервер</button>
+      <button class="btn btn-outline" id="exportYandexBtn">📥 Выгрузить для Яндекс.Бизнеса (CSV)</button>
+      <span id="syncStatus" style="font-size:14px;color:#64748b"></span>
+      <span id="exportYandexStatus" style="font-size:14px;color:#64748b"></span>
+    </div>
+  <div id="categoriesRoot"></div>
+</div>
+
+  <div class="tab-content" id="tab-products">
+    <h2>Номенклатура товаров</h2>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn" id="addProductBtn">+ Добавить товар</button>
+      <button class="btn btn-outline" id="syncProductsBtn">Сохранить товары на сервер</button>
+      <span id="syncStatus" style="font-size:14px;color:#64748b"></span>
+    </div>
+    <div id="productsRoot"></div>
+  </div>
+
+  <div class="tab-content" id="tab-stampcatalog">
+    <h2>Каталог оснасток</h2>
+    <p class="muted" style="font-size:14px;color:#64748b;margin-bottom:16px">
+      Здесь вы настраиваете оснастки для штампов и печатей. Цены (готовый штамп, оснастка, клише) вносите вручную.
+      Кнопка «🛏» открывает окно с картинками оснастки по цветам и подушками по цветам.
+    </p>
+
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+      <label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;color:#475569">
+        Бренд:
+        <select id="catalogBrandFilter" style="width:auto"></select>
+      </label>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:6px;font-size:14px;color:#475569">
+        Форма:
+        <div id="catalogShapeFilterIcons" class="shape-filter-icons"></div>
+      </div>
+      <button class="btn btn-outline" id="addCatalogItemBtn">+ Добавить оснастку</button>
+      <button class="btn" id="saveCatalogBtn">💾 Сохранить каталог на сервер</button>
+      <button class="btn btn-outline" id="syncCatalogDirsBtn">Обновить папки на сервере</button>
+      <span id="syncCatalogStatus" style="font-size:14px;color:#64748b"></span>
+    </div>
+
+    <div id="catalogItemsRoot"></div>
+  </div>
+
+  <div class="tab-content" id="tab-prices">
+    <h2>Настройки калькулятора</h2>
+    <div id="pricesRoot"></div>
+    <button class="btn" id="savePricesBtn">Сохранить цены</button>
+  </div>
+
+  <div class="tab-content" id="tab-upload">
+    <h2>UPLOAD — картинки</h2>
+    <p class="muted" style="font-size:14px;color:#64748b;margin-bottom:16px">
+      Загружайте картинки прямо отсюда. Файлы сохраняются в папки <code>images/…</code>.
+      Если папок ещё нет — они создадутся автоматически. Разрешены JPG, PNG, WebP, GIF, до 5 МБ.
+    </p>
+
+    <div class="upload-toolbar">
+      <button class="btn btn-outline" id="mkdirsBtn">Создать все папки</button>
+      <span class="upload-status" id="uploadStatus"></span>
+    </div>
+
+    <h3 style="margin-top:24px">Загрузить картинку</h3>
+    <div class="upload-form">
+      <label>Папка
+        <select id="uploadFolder"></select>
+      </label>
+      <label>Файл
+        <input type="file" id="uploadFileInput" accept="image/jpeg,image/png,image/webp,image/gif">
+      </label>
+      <button class="btn" id="uploadBtn">Загрузить</button>
+    </div>
+
+    <h3 style="margin-top:32px">Файлы на сервере</h3>
+    <div class="upload-toolbar">
+      <label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;color:#475569">
+        Показать папку:
+        <select id="listFolder" style="width:auto"></select>
+      </label>
+      <button class="btn btn-small btn-outline" id="refreshListBtn">Обновить</button>
+    </div>
+    <div id="filesList" class="upload-files-list"></div>
+  </div>
+
+  <div class="tab-content" id="tab-settings">
+    <h2>Настройки отправки заявок</h2>
+    <p class="muted" style="font-size:13px;color:#94a3b8;margin:-4px 0 12px">
+      Telegram-токен и секрет Turnstile хранятся на сервере (в <code>telegram-config.php</code>), не в браузере.
+      Здесь можно изменить только email и телефон Viber для ссылок.
+    </p>
+    <div class="settings-form">
+      <label>Email для заявок <input id="setEmail"></label>
+      <label>Viber телефон <input id="setViber"></label>
+      <button class="btn" id="saveSettingsBtn">Сохранить</button>
+    </div>
+
+    <h3 style="margin-top:32px">Смена пароля</h3>
+    <div class="settings-form">
+      <label>Новый пароль <input type="password" id="newPass" autocomplete="new-password"></label>
+      <label>Повторите пароль <input type="password" id="newPass2" autocomplete="new-password"></label>
+      <button class="btn" id="changePassBtn">Сменить пароль</button>
+    </div>
+
+    <h3 style="margin-top:32px">Статические страницы</h3>
+    <p class="muted" style="font-size:13px;color:#94a3b8;margin:-4px 0 8px">
+      Генерирует <code>index.html</code> из <code>data/products.json</code> и <code>data/categories.json</code>.
+      <b>Обычно не требуется</b> — главная страница обновляется автоматически при сохранении товаров, категорий или каталога оснасток.
+      Кнопка нужна только для принудительной генерации.
+    </p>
+    <div class="settings-form">
+      <button class="btn" id="generateStaticBtn">Сгенерировать главную страницу</button>
+      <span id="generateStaticStatus" style="font-size:14px;color:#64748b"></span>
+    </div>
+
+    <h3 style="margin-top:32px">Серверные бэкапы</h3>
+    <p class="muted" style="font-size:13px;color:#94a3b8;margin:-4px 0 8px">
+      Бэкапы создаются автоматически перед удалением категорий/подкатегорий и сохраняются в <code>data/backups/</code>.
+      Можно создать вручную, скачать архивом или восстановить.
+    </p>
+    <div class="settings-form">
+      <button class="btn" id="createServerBackupBtn">Создать бэкап на сервере</button>
+      <button class="btn btn-outline" id="refreshServerBackupsBtn">Обновить список</button>
+      <span id="serverBackupStatus" style="font-size:14px;color:#64748b"></span>
+    </div>
+    <div id="serverBackupsList" style="margin-top:12px"></div>
+
+    <h3 style="margin-top:32px">Sitemap.xml</h3>
+    <p class="muted" style="font-size:13px;color:#94a3b8;margin:-4px 0 8px">
+      Сгенерирует <code>sitemap.xml</code> в корне сайта со всеми актуальными страницами и товарами.
+    </p>
+    <div class="settings-form">
+      <button class="btn" id="generateSitemapBtn">Сгенерировать sitemap.xml</button>
+      <span id="sitemapStatus" style="font-size:14px;color:#64748b"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Модалка товара ===== -->
+<div class="modal" id="productModal" style="display:none">
+  <div class="modal-box">
+    <h3 id="modalTitle">Товар</h3>
+    <input type="hidden" id="prodId">
+
+    <label>Название <input id="prodName"></label>
+    <label>Категория <select id="prodCategory"></select></label>
+    <label>Подкатегория <select id="prodSubcategory"></select></label>
+    <label>Описание <textarea id="prodDesc"></textarea></label>
+
+    <label>Картинка для главной страницы
+      <div class="img-field">
+        <input id="prodImage" placeholder="URL картинки" style="flex:1">
+        <button type="button" class="btn btn-small btn-outline" id="pickFromFolderBtn">Из папки</button>
+        <button type="button" class="btn btn-small" data-upload-target="prodImage" data-upload-folder="products">Загрузить</button>
+      </div>
+      <div class="img-preview" id="prodImagePreview" style="display:none">
+        <img alt="Превью" src="">
+        <button type="button" class="btn btn-small btn-outline" id="clearProdImageBtn">Убрать</button>
+      </div>
+    </label>
+
+    <label>Тип шаблона страницы
+      <select id="prodProductType">
+        <option value="stamp">Штамп (оснастка + клише + подушка)</option>
+        <option value="seal">Печать (оснастка + клише + подушка)</option>
+        <option value="card">Визитки</option>
+        <option value="print">Распечатка / ксерокопия</option>
+        <option value="booklet">Буклеты</option>
+        <option value="brochure">Многополосные брошюры</option>
+        <option value="flyer">Листовки</option>
+        <option value="chip">Чипы для домофонов</option>
+        <option value="paint">Штемпельная краска</option>
+        <option value="photo">Фотографии</option>
+      </select>
+    </label>
+
+    <label>Цена в сборе / базовая цена, BYN
+      <input type="number" id="prodBasePrice" step="0.01" placeholder="Например, 30">
+    </label>
+
+    <label>Цвет бейджа цены на картинке
+      <div style="display:flex;gap:10px;align-items:center">
+        <input type="color" id="prodBadgeColor" value="#dc2626" style="width:80px;height:40px;padding:2px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer">
+        <span class="muted" style="font-size:12px;color:#94a3b8">Красный по умолчанию. Этот цвет используется для плашки с ценой на карточках оснасток и подушек.</span>
+      </div>
+    </label>
+
+    <div class="form-section" data-show-for="stamp,seal">
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0">
+      <h4>Оснастки (из каталога) и клише к ним</h4>
+      <p class="muted" style="font-size:12px;color:#94a3b8;margin:-4px 0 8px">
+        Под каждой оснасткой — свой список клише (название, картинка, цена, размер).
+        В карточке товара покупатель увидит клише именно той оснастки, которую выберет.
+        Для группировки клише между несколькими оснастками — кнопка «🔗 Объединить клише».
+      </p>
+      <div id="bodiesRoot" style="display:flex;flex-direction:column;gap:14px;margin-bottom:8px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="btn btn-small" id="openCatalogPickerBtn">+ Выбрать оснастки из каталога</button>
+        <button type="button" class="btn btn-small btn-outline" id="openSharedClichesBtn">🔗 Объединить клише</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0">
+      <h4>Сменные подушки (продаются отдельно)</h4>
+      <div id="padsEditor"></div>
+      <button type="button" class="btn btn-small btn-outline" id="addPadBtn">+ Подушка</button>
+    </div>
+
+    <div class="form-section" data-show-for="card">
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0">
+      <h4>Варианты визиток</h4>
+      <div id="cardVariantsEditor"></div>
+      <button type="button" class="btn btn-small btn-outline" id="addCardVariantBtn">+ Вариант</button>
+    </div>
+
+    <div class="form-section" data-show-for="flyer">
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0">
+      <h4>Параметры листовок</h4>
+      <div class="settings-form" style="max-width:none">
+        <label>Формат
+          <select id="flyerFormat">
+            <option value="A6">A6</option>
+            <option value="A5">A5</option>
+            <option value="A4">A4</option>
+            <option value="A3">A3</option>
+          </select>
+        </label>
+        <label>Доступные плотности бумаги (через запятую)
+          <input id="flyerPapers" placeholder="130,170,250">
+        </label>
+        <label style="flex-direction:row;align-items:center;gap:8px">
+          <input type="checkbox" id="flyerCut" style="width:auto"> Разрешить резку на формат (+<span id="flyerCutCostAdminLabel">9.00</span> BYN за тираж)
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section" data-show-for="booklet">
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0">
+      <h4>Параметры буклетов</h4>
+      <div class="settings-form" style="max-width:none">
+        <label>Доступные плотности бумаги (через запятую)
+          <input id="bookletPapers" placeholder="130,170,250">
+        </label>
+        <label>Доступные сгибы (через запятую)
+          <input id="bookletFolds" placeholder="1,2">
+        </label>
+        <label style="flex-direction:row;align-items:center;gap:8px">
+          <input type="checkbox" id="bookletCut" style="width:auto"> Разрешить резку на формат (+<span id="bookletCutCostAdminLabel">9.00</span> BYN за тираж)
+        </label>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0">
+      <h4>Картинки для сгибов</h4>
+      <p class="muted" style="font-size:12px;color:#94a3b8;margin:-4px 0 8px">
+        Если заданы — на странице буклета при выборе «1 сгиб» / «2 сгиба» главная картинка будет меняться.
+        Если не заданы — показывается общая картинка товара.
+      </p>
+      <label>Картинка для 1 сгиба
+        <div class="img-field">
+          <input id="bookletImgFolds1" placeholder="URL картинки" style="flex:1">
+          <button type="button" class="btn btn-small" data-upload-target="bookletImgFolds1" data-upload-folder="products">Загрузить</button>
+        </div>
+      </label>
+      <label>Картинка для 2 сгибов
+        <div class="img-field">
+          <input id="bookletImgFolds2" placeholder="URL картинки" style="flex:1">
+          <button type="button" class="btn btn-small" data-upload-target="bookletImgFolds2" data-upload-folder="products">Загрузить</button>
+        </div>
+      </label>
+    </div>
+
+    <div class="form-section" data-show-for="brochure">
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0">
+      <h4>Параметры многополосных брошюр</h4>
+      <div class="settings-form" style="max-width:none">
+        <label>Доступные плотности бумаги (через запятую)
+          <input id="brochurePapers" placeholder="130,170,250">
+        </label>
+        <label>Стоимость скрепки за тираж, BYN
+          <input type="number" step="0.01" id="brochureStapleCost" placeholder="9">
+        </label>
+        <label style="flex-direction:row;align-items:center;gap:8px">
+          <input type="checkbox" id="brochureStapleAllowed" style="width:auto" checked> Разрешить скрепку
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section" data-show-for="photo">
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0">
+      <h4>Фотографии</h4>
+      <div id="photoVariantsEditor"></div>
+      <button type="button" class="btn btn-small btn-outline" id="addPhotoVariantBtn">+ Тип фото</button>
+
+      <div id="photoPapersEditor" style="margin-top:12px"></div>
+      <button type="button" class="btn btn-small btn-outline" id="addPhotoPaperBtn">+ Плотность</button>
+
+      <div id="photoFinishesEditor" style="margin-top:12px"></div>
+      <button type="button" class="btn btn-small btn-outline" id="addPhotoFinishBtn">+ Тип бумаги</button>
+    </div>
+
+    <div class="modal-actions sticky-actions">
+      <button class="btn" id="saveProductBtn">Сохранить</button>
+      <button class="btn btn-outline" id="cancelProductBtn">Отмена</button>
+      <span class="dirty-hint" id="dirtyHint" style="display:none">Есть несохранённые изменения</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Большая модалка выбора оснасток из каталога ===== -->
+<div class="modal" id="catalogPickerModal" style="display:none">
+  <div class="modal-box" style="max-width:900px;max-height:92vh">
+    <h3>Выбор оснасток из каталога</h3>
+    <p class="muted" style="font-size:13px;color:#94a3b8;margin-top:-8px">
+      Выберите бренды → формы → нужные оснастки. После «Сохранить» они появятся в карточке товара.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px">
+      <div>
+        <div style="font-size:13px;color:#475569;font-weight:600;margin-bottom:6px">Бренды</div>
+        <div id="pickerBrands" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <div>
+        <div style="font-size:13px;color:#475569;font-weight:600;margin-bottom:6px">Формы</div>
+        <div id="pickerShapes" class="shape-filter-icons"></div>
+      </div>
+    </div>
+
+    <div id="pickerItemsRoot" style="max-height:45vh;overflow-y:auto;border:1px solid #e2e8f0;border-radius:10px;padding:8px;background:#f8fafc"></div>
+
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn" id="catalogPickerApplyBtn">Сохранить</button>
+      <button class="btn btn-outline" id="catalogPickerCancelBtn">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Модалка выбора файла из папки ===== -->
+<div class="modal" id="folderPickerModal" style="display:none">
+  <div class="modal-box" style="max-width:560px">
+    <h3>Выбрать картинку из папки</h3>
+    <label>Папка
+      <select id="folderPickerFolder"></select>
+    </label>
+    <label>Файл
+      <select id="folderPickerFile"><option value="">— загрузка… —</option></select>
+    </label>
+    <div class="modal-actions">
+      <button class="btn" id="folderPickerConfirmBtn">Вставить URL</button>
+      <button class="btn btn-outline" id="folderPickerCancelBtn">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Модалка: картинки оснастки по цветам + подушки по цветам ===== -->
+<div class="modal" id="catalogPadsModal" style="display:none">
+  <div class="modal-box" style="max-width:820px">
+    <h3 id="catalogPadsTitle">Картинки оснастки и подушки</h3>
+    <p class="muted" style="font-size:13px;color:#94a3b8;margin:-8px 0 12px">
+      Сверху — картинки оснастки по цветам. Ниже — подушки по цветам: цена, картинка и наличие.
+      Снимите галочку «в наличии» — эта подушка не будет показываться в карточке товара.
+    </p>
+
+    <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid #e2e8f0">
+      <div style="font-size:13px;color:#475569;font-weight:600;margin-bottom:6px">Картинка оснастки по цветам</div>
+      <div id="catalogImagesRoot"></div>
+    </div>
+
+    <div style="font-size:13px;color:#475569;font-weight:600;margin-bottom:6px">Подушки по цветам</div>
+    <div id="catalogPadsRoot"></div>
+
+    <div class="modal-actions">
+      <button class="btn" id="catPadsSaveBtn">Сохранить</button>
+      <button class="btn btn-outline" id="catPadsCancelBtn">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Модалка: объединение клише для выбранных оснасток ===== -->
+<div class="modal" id="sharedClichesModal" style="display:none">
+  <div class="modal-box" style="max-width:960px;max-height:92vh">
+    <h3 id="sharedClichesTitle">Объединение клише</h3>
+    <p class="muted" style="font-size:13px;color:#94a3b8;margin:-8px 0 12px">
+      Отметьте оснастки, для которых клише будут общими. Клише хранятся один раз и применяются ко всем отмеченным оснасткам.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px">
+      <div>
+        <div style="font-size:13px;color:#475569;font-weight:600;margin-bottom:6px">Название группы</div>
+        <input id="sharedClichesName" placeholder="Например: Круглые фирменные">
+      </div>
+      <div>
+        <div style="font-size:13px;color:#475569;font-weight:600;margin-bottom:6px">Ключ группы (латиницей)</div>
+        <input id="sharedClichesKey" placeholder="Например: round-firm" pattern="[a-z0-9\-]+">
+      </div>
+    </div>
+
+    <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;padding:10px 12px;background:#f0f9ff;border:1px solid #bfdbfe;border-radius:8px;cursor:pointer">
+      <input type="checkbox" id="sharedClichesSameDesign" style="width:auto;margin-top:2px">
+      <div>
+        <div style="font-size:13px;color:#1e40af;font-weight:600">Одинаковые клише, но разная стоимость</div>
+        <div style="font-size:12px;color:#1e40af;margin-top:2px">
+          Один и тот же дизайн клише применяется ко всем отмеченным оснасткам,
+          но размер и цена подтягиваются из каталога выбранной оснастки (размер клише, цена клише).
+        </div>
+      </div>
+    </label>
+
+    <div style="font-size:13px;color:#475569;font-weight:600;margin-bottom:6px">Выберите оснастки</div>
+    <div id="sharedClichesBodiesList" style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:10px;padding:10px;background:#f8fafc;margin-bottom:12px"></div>
+
+    <div style="font-size:13px;color:#475569;font-weight:600;margin-bottom:6px">Клише (общие для выбранных оснасток)</div>
+    <div id="sharedClichesEditor"></div>
+    <button type="button" class="btn btn-small btn-outline" id="addSharedClicheBtn">+ Клише</button>
+
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn" id="sharedClichesSaveBtn">Сохранить</button>
+      <button class="btn btn-outline" id="sharedClichesUnshareBtn" style="color:#dc2626;border-color:#dc2626">Разъединить</button>
+      <button class="btn btn-outline" id="sharedClichesCancelBtn">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="universalFileInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+
+<script src="js/init-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

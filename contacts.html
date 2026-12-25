@@ -1,0 +1,169 @@
+﻿﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Бренд Медиа плюс</title>
+<meta name="description" content="Контакты Бренд Медиа плюс: адрес, режим работы, телефон, email, оплата, банковские реквизиты. Оперативная полиграфия в Берёзе.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span></a>
+
+    <nav class="nav">
+      <a href="index.html">Каталог</a>
+      <a href="index.html#calc">Расчёт</a>
+      <a href="info.html">Полезно</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+        <div class="site-search">
+      <input type="text" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off">
+      <div id="siteSearchResults" class="site-search-results"></div>
+    </div>
+    <div class="header-contacts">
+      <div class="hc-item">
+        <span class="hc-label">Тел./факс</span>
+        <a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a>
+      </div>
+      <div class="hc-item">
+        <span class="hc-label">Мобильный</span>
+        <a href="tel:+375292243243" class="hc-value">+375 (29) 224-32-43</a>
+      </div>
+      <div class="hc-item">
+        <span class="hc-label">Email</span>
+        <a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a>
+      </div>
+    </div>
+
+    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var btn = document.getElementById('headerContactsToggle');
+    var hdr = document.querySelector('.header');
+    if (!btn || !hdr) return;
+    btn.addEventListener('click', function () {
+      var open = hdr.classList.toggle('contacts-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+<div class="container section">
+  <div class="breadcrumbs">
+    <a href="index.html">Главная</a> / <span>Контакты</span>
+  </div>
+
+  <h2>Контакты</h2>
+
+  <div class="contacts-layout">
+    <!-- Левая колонка: инфо + оплата + реквизиты -->
+    <div class="contacts-info">
+      <div class="contact-block">
+        <h3>Адрес</h3>
+        <p>Республика Беларусь, Брестская обл.,<br>
+           г. Берёза, ул. В. Ленина, 66,<br>
+           ТЦ «7Небо», 3-й этаж, офис 334</p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Режим работы</h3>
+        <table class="schedule-table">
+          <tr><td>Понедельник</td><td>09:00 — 17:30</td></tr>
+          <tr><td>Вторник</td><td>09:00 — 17:30</td></tr>
+          <tr><td>Среда</td><td>09:00 — 17:30</td></tr>
+          <tr><td>Четверг</td><td>09:00 — 17:30</td></tr>
+          <tr><td>Пятница</td><td>09:00 — 17:30</td></tr>
+          <tr class="weekend"><td>Суббота</td><td>Выходной</td></tr>
+          <tr class="weekend"><td>Воскресенье</td><td>Выходной</td></tr>
+        </table>
+        <p class="schedule-note">Обед: 13:00 — 14:00</p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Телефоны</h3>
+        <p>Тел./факс: <a href="tel:+375164334645">+375 (1643) 3-46-45</a></p>
+        <p>Мобильный: <a href="tel:+375292243243">+375 (29) 224-32-43</a></p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Email</h3>
+        <p><a href="mailto:gazeta_media@mail.ru">gazeta_media@mail.ru</a></p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Мессенджеры</h3>
+        <div class="messenger-links">
+          <a href="https://t.me/brendmedia" target="_blank" rel="noopener" class="btn btn-outline btn-small">Telegram</a>
+          <a href="viber://chat?number=%2B375292243243" class="btn btn-outline btn-small">Viber</a>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <h3>Оплата</h3>
+        <ul class="payment-list">
+          <li>Наличный расчёт</li>
+          <li>Безналичный расчёт — 100% предоплата</li>
+        </ul>
+        <p class="payment-note">
+          Работаем без НДС по Упрощённой системе налогообложения.
+        </p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Банковские реквизиты</h3>
+        <table class="requisites-table">
+          <tr>
+            <td>р/с</td>
+            <td>BY64 PJCB 3012 5308 4110 0000 0933</td>
+          </tr>
+          <tr>
+            <td>Банк</td>
+            <td>ЦБУ 501 ОАО «Приорбанк», БИК PJCBBY2X</td>
+          </tr>
+          <tr>
+            <td>УНП</td>
+            <td>291480273</td>
+          </tr>
+          <tr>
+            <td>Получатель</td>
+            <td>ООО «Бренд Медиа плюс»</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Правая колонка: карта -->
+    <div class="contacts-map">
+      <h3>Мы на карте</h3>
+      <div class="map-wrapper">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?um=constructor%3Aeb6e384d2caad0b23d501d9274e63d52f3c0f59dd3013de90596c24b0e6cd980&amp;scroll=true"
+          width="100%"
+          height="450"
+          frameborder="0"
+          allowfullscreen="true"
+          loading="lazy"
+          style="display:block;width:100%;height:450px;border:0;">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container">© Бренд Медиа плюс, 2026</div></footer>
+<script src="js/init-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/search.js"></script>
+<script src="js/seo.js"></script>
+</body>
+</html>

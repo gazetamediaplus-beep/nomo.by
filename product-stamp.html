@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Штамп — Бренд Медиа плюс</title>
+<meta name="description" content="Штампы в Бренд Медиа плюс. Оснастка, клише, сменная подушка. Расчёт стоимости онлайн.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="/favicon.ico">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+  /* ===== Стили для карточки товара (штамп) ===== */
+  .info-hint-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    color: #1e40af;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s, border-color .2s, transform .15s;
+    cursor: pointer;
+  }
+  .info-hint-btn:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+    color: #1e3a8a;
+    transform: translateY(-1px);
+  }
+  .info-hint-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .info-hint-btn:hover .info-hint-icon { background: #1d4ed8; }
+  .info-hint-text { line-height: 1.2; }
+  .info-hint-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+  .info-hint-btn--success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+  }
+  .info-hint-btn--success:hover {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #14532d;
+  }
+  .info-hint-btn--success .info-hint-icon { background: #16a34a; }
+  .info-hint-btn--success:hover .info-hint-icon { background: #15803d; }
+
+  /* Заголовок товара */
+  .product-title {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: #0f172a;
+  }
+
+  /* Цена — сверху */
+  .price-preview {
+    background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .price-preview-label {
+    font-size: 12px;
+    color: #475569;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .price-preview-value {
+    font-size: 15px;
+    color: #334155;
+    line-height: 1.4;
+  }
+  .price-preview-value p { margin: 2px 0; }
+  .price-preview-value .total {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1d4ed8;
+    line-height: 1.1;
+    margin-top: 4px;
+  }
+
+  /* Заголовки блоков с шагом */
+  .variant-block.compact h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: #334155;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+
+  /* Комплектация — «режим», а не «товар» */
+  #kitVariants {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  #kitVariants .variant-card {
+    padding: 12px 10px;
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    text-align: center;
+    transition: border-color .15s, background .15s;
+  }
+  #kitVariants .variant-card:hover {
+    border-color: #93c5fd;
+    background: #f0f9ff;
+  }
+  #kitVariants .variant-card.selected {
+    border-style: solid;
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 3px #dbeafe;
+  }
+  #kitVariants .variant-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  /* Форма — лейблы над полями */
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-label {
+    font-size: 13px;
+    color: #475569;
+    font-weight: 600;
+  }
+  .form-field input,
+  .form-field textarea {
+    font-size: 15px;
+  }
+
+  /* Кнопки — иерархия */
+  .btn-primary {
+    background: #2563eb;
+    box-shadow: 0 4px 14px rgba(37,99,235,.35);
+  }
+  .btn-primary:hover {
+    background: #1d4ed8;
+    box-shadow: 0 6px 18px rgba(37,99,235,.45);
+  }
+  .btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  /* «Нет фото» — иконка + текст */
+  .product-img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+  }
+  .product-img-placeholder svg { opacity: 0.5; }
+
+  /* Мобильная версия */
+  @media (max-width: 768px) {
+    .product-layout { padding-bottom: 90px; }
+    .breadcrumbs {
+      font-size: 13px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .product-title { font-size: 22px; }
+    .price-preview-value .total { font-size: 22px; }
+  }
+  @media (max-width: 480px) {
+    .cliche-preview-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-hint-btn { font-size: 13px; padding: 7px 12px; }
+    .info-hint-icon { width: 20px; height: 20px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span></a>
+    <nav class="nav">
+      <a href="index.html">Каталог</a>
+      <a href="index.html#calc">Расчёт</a>
+      <a href="info.html">Полезно</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="site-search">
+      <input type="text" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off">
+      <div id="siteSearchResults" class="site-search-results"></div>
+    </div>
+    <div class="header-contacts">
+      <div class="hc-item"><span class="hc-label">Тел./факс</span><a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a></div>
+      <div class="hc-item"><span class="hc-label">Мобильный</span><a href="tel:+375292243243" class="hc-value">+375 (29) 224-32-43</a></div>
+      <div class="hc-item"><span class="hc-label">Email</span><a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a></div>
+    </div>
+    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var btn = document.getElementById('headerContactsToggle');
+    var hdr = document.querySelector('.header');
+    if (!btn || !hdr) return;
+    btn.addEventListener('click', function () {
+      var open = hdr.classList.toggle('contacts-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+<main class="container section">
+  <div class="breadcrumbs" id="breadcrumbs"></div>
+
+  <div class="product-layout">
+    <div class="product-visual">
+      <div class="product-main-img">
+        <img id="mainImg" src="" alt="" data-src="" style="display:none">
+        <div id="mainImgPlaceholder" class="product-img-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-5-5L5 21"/>
+          </svg>
+          <span>Фото скоро появится</span>
+        </div>
+      </div>
+      <div id="subImages" class="product-sub-imgs"></div>
+    </div>
+
+    <div class="product-info">
+      <h1 id="prodTitle" class="product-title">Загрузка…</h1>
+      <p id="prodDesc" class="product-desc"></p>
+
+      <!-- Цена — сразу под описанием -->
+      <div class="price-preview" id="pricePreview">
+        <div class="price-preview-label">Цена</div>
+        <div class="price-preview-value" id="calcResult">—</div>
+      </div>
+
+      <div class="info-hint-group">
+        <a href="info.html#refill" class="info-hint-btn" title="Как заправить подушку и ухаживать за штампом">
+          <span class="info-hint-icon">ⓘ</span>
+          <span class="info-hint-text">Как заправить подушку</span>
+        </a>
+        <a href="files/zayavka-na-izgotovlenie.html" target="_blank" rel="noopener" class="info-hint-btn info-hint-btn--success" title="Образец заявки на изготовление штемпельной продукции">
+          <span class="info-hint-icon">📄</span>
+          <span class="info-hint-text">Образец заявки</span>
+        </a>
+      </div>
+
+      <!-- 1. Комплектация -->
+      <div class="variant-block compact" id="kitBlock">
+        <h4><span class="step-num">1</span> Комплектация</h4>
+        <div id="kitVariants" class="variant-grid"></div>
+      </div>
+
+      <!-- 2. Оснастка -->
+      <div class="variant-block compact" id="bodyBlock">
+        <h4><span class="step-num">2</span> Оснастка</h4>
+        <div id="bodyColorBlock" style="margin-bottom:10px;display:none">
+          <div style="font-size:12px;color:#475569;font-weight:600;margin-bottom:6px">Цвет оснастки</div>
+          <div id="bodyColorVariants" class="color-picker-row"></div>
+        </div>
+        <div id="bodyVariants" class="variant-grid"></div>
+      </div>
+
+      <!-- 3. Клише -->
+      <div class="variant-block compact" id="clicheBlock">
+        <h4><span class="step-num">3</span> Эскиз клише</h4>
+        <div id="clichePreviewRoot" class="cliche-preview-grid"></div>
+        <div class="cliche-picker-actions">
+          <button type="button" class="btn btn-outline btn-small" id="openClichePickerBtn">Выбрать из каталога</button>
+          <span class="muted" id="clicheCountHint" style="font-size:13px"></span>
+        </div>
+      </div>
+
+      <!-- 4. Подушка -->
+      <div class="variant-block compact" id="padBlock">
+        <h4><span class="step-num">4</span> Сменная подушка</h4>
+        <div id="padVariants" class="variant-grid"></div>
+      </div>
+
+      <!-- Заявка -->
+      <div class="price-panel" id="pricePanel">
+        <h3>Оформить заявку</h3>
+
+        <label class="form-field" style="margin-bottom:12px">
+          <span class="form-label">Количество, шт</span>
+          <input type="number" id="calcQty" value="1" min="1">
+        </label>
+
+        <div class="order-form" id="orderForm">
+          <label class="form-field">
+            <span class="form-label">Ваше имя</span>
+            <input type="text" id="orderName" placeholder="Иван">
+          </label>
+          <label class="form-field">
+            <span class="form-label">Телефон</span>
+            <input type="tel" id="orderPhone" placeholder="+375 (29) 123-45-67">
+          </label>
+          <label class="form-field">
+                      <label class="form-field">
+            <span class="form-label">Комментарий (необязательно)</span>
+            <textarea id="orderComment" placeholder="Уточнения по заказу"></textarea>
+          </label>
+
+          <label class="pd-consent" style="display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;color:#475569;cursor:pointer;margin:4px 0 8px;">
+            <input type="checkbox" id="pdConsent" style="width:auto;margin-top:2px;flex:0 0 auto;" required>
+            <span>
+              Я согласен на обработку моих персональных данных (имя, телефон) для связи по заявке
+              в соответствии с <a href="privacy.html" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:underline;">Политикой конфиденциальности</a>.
+            </span>
+          </label>
+
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAFid9RplIBNsAPt8" data-theme="light"></div>
+
+          <div class="order-actions">
+            <button class="btn btn-primary" id="sendTelegram">📨 Отправить в Telegram</button>
+            <button class="btn btn-outline" id="sendEmail">✉️ Email</button>
+            <button class="btn btn-outline btn-sm" id="sendViber">Viber</button>
+          </div>
+          <p class="order-status" id="orderStatus"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer"><div class="container">© Бренд Медиа плюс, 2026</div></footer>
+
+<!-- Лайтбокс для увеличения выбранного клише -->
+<dialog id="lightboxDialog" class="lightbox">
+  <button type="button" class="lightbox-close" aria-label="Закрыть">✕</button>
+  <button type="button" class="lightbox-prev" aria-label="Предыдущее">‹</button>
+  <button type="button" class="lightbox-next" aria-label="Следующее">›</button>
+  <div class="lightbox-counter">1 / 1</div>
+  <img class="lightbox-img" src="" alt="">
+  <button type="button" class="lightbox-select">Выбрать это клише</button>
+</dialog>
+
+<div class="modal" id="clichePickerModal" style="display:none">
+  <div class="modal-box" style="max-width:900px;max-height:92vh">
+    <h3>Выберите эскиз клише</h3>
+    <p class="muted" style="font-size:13px;color:#94a3b8;margin-top:-8px">Все клише для выбранной оснастки. Нажмите на карточку, чтобы выбрать.</p>
+    <div id="clichePickerGrid" class="cliche-picker-grid"></div>
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn btn-outline" id="clichePickerCancelBtn">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-price-bar" id="stickyPriceBar" hidden>
+  <div class="sticky-price-bar-inner">
+    <div class="sticky-price-text">
+      <span class="sticky-price-label">Итого:</span>
+      <span class="sticky-price-value" id="stickyPriceValue">—</span>
+    </div>
+    <button type="button" class="btn btn-small" id="stickyPriceDetailsBtn">Подробнее ▾</button>
+  </div>
+</div>
+
+<div class="modal price-panel-modal" id="pricePanelModal" style="display:none">
+  <div class="modal-box" style="max-width:640px;max-height:92vh">
+    <div class="price-panel-modal-head">
+      <h3>Параметры заказа</h3>
+      <button type="button" class="btn btn-outline btn-small" id="pricePanelCollapseBtn">Свернуть ▴</button>
+    </div>
+    <div id="pricePanelMount"></div>
+  </div>
+</div>
+<script src="js/init-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/search.js"></script>
+<script src="js/lightbox.js"></script>
+<script src="js/seo.js"></script>
+<script src="js/order-common.js"></script>
+<script>window.__PRODUCT_TYPE__ = 'stamp';</script>
+<script src="js/product-stamp-seal.js"></script>
+</body>
+</html>
