@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://challenges.cloudflare.com https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Заявка на изготовление штемпельной продукции — Бренд Медиа плюс</title>
 <style>
@@ -246,10 +247,11 @@
     .addressee-label, .addressee-org, .addressee-info, .addressee-hint, .addressee-from-label { text-align: left; }
   }
 </style>
+<script src="../js/common.js?v=3"></script>
 </head>
 <body>
 
-<button type="button" class="print-btn" onclick="window.print()">🖨 Распечатать / Сохранить как PDF</button>
+<button type="button" class="print-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 18H4V9h16v9h-3M7 14h10v7H7z"/></svg> Распечатать / Сохранить как PDF</button>
 
 <div class="doc">
 

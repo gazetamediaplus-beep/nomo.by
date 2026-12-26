@@ -1,0 +1,24 @@
+ОБНОВЛЕНИЕ САЙТА nomo.by
+
+1. СНАЧАЛА сделайте полную копию сайта на хостинге (в панели: сжать папку сайта в zip).
+2. Загрузите архив в корень сайта (там, где index.html) и распакуйте с заменой файлов.
+   Ваши товары, категории, пароль и telegram-config.php архив НЕ трогает.
+3. В панели Cloudflare: Caching → Configuration → Purge Everything.
+4. Откройте nomo.by/admin.html и войдите своим обычным паролем.
+   Настройки → «Оптимизировать изображения» (один раз).
+   Настройки → «Двухфакторная защита» → «Настроить 2FA» (настоятельно советую).
+5. Проверьте: главную, товар, категорию, nomo.by/pechati-bereza.php и отправку тестовой заявки
+   (должна прийти в Telegram и на gazeta_media@mail.ru; проверьте папку «Спам»).
+
+ЕСЛИ ЧТО-ТО НЕ ТАК — верните копию из пункта 1.
+Потеряли телефон с 2FA: удалите по FTP файл data/totp.json.
+Другой e-mail для заявок: в api/telegram-config.php добавьте строку  $ORDER_EMAIL = 'почта';
+
+ОТЗЫВЫ: создайте data/reviews.json по образцу data/reviews.example.json (только настоящие отзывы).
+ФОТО офиса и производства: положите в images/office/ — блок появится на главной сам.
+
+CLOUDFLARE (вручную): Speed → Optimization: включить Early Hints (Brotli уже работает).
+Caching → Cache Rules: URI Path starts with /images/ → Eligible for cache, Edge TTL 1 month.
+
+ВАЖНО: сделайте репозиторий на GitHub приватным (Settings → Change visibility).
+Сейчас любой может скачать из него токен Telegram-бота и хеш пароля.
