@@ -66,6 +66,7 @@ function bm_ai_default_services() {
 function bm_ai_defaults() {
     return [
         'enabled'        => false,
+        'widgetEnabled'  => true,   // показывать ИИ-агента (иконку и окно) на сайте
         'provider'       => 'deepseek',
         'apiKey'         => '',
         'model'          => '',

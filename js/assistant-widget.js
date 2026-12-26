@@ -1,9 +1,9 @@
 /*
  * assistant-widget.js — плавающий ИИ-агент подбора для nomo.by
- * Версия: 2026-12-26 (rev. 5)
+ * Версия: 2026-12-27 (rev. 6)
  *
  * Подключение (одна строка перед </body> на всех страницах):
- *   <script src="js/assistant-widget.js?v=5" defer></script>
+ *   <script src="js/assistant-widget.js?v=6" defer></script>
  *
  * Поведение:
  *   · на экране — только круглая иконка внизу справа (без подписи);
@@ -18,6 +18,11 @@
  *   data-label="ИИ-агент"      — текст подсказки при наведении
  *   data-delay="0"             — 0 (по умолчанию) приглашений нет;
  *                                число >0 — предложить подбор через N секунд
+ *
+ * Отключение: в админке (вкладка «ИИ-ассистент» → «ИИ-агент на сайте») владелец
+ * может скрыть агента. Перед показом виджет спрашивает api/ai-assistant.php?action=status;
+ * если там widget=false — иконка и окно не создаются, ссылки на assistant.html скрываются.
+ * Если сервер не ответил (статический хостинг, сбой) — виджет показывается как раньше.
  *
  * Внешних зависимостей нет: только DOM. Работает при их CSP
  * (script-src 'self'); iframe грузит страницу того же источника.
@@ -34,7 +39,32 @@
   }
   init();
 
+  /* Спрашиваем сервер, не отключил ли владелец ИИ-агента. Нет ответа — показываем. */
   function init() {
+    var done = false;
+    function go(enabled) {
+      if (done) return;
+      done = true;
+      if (enabled) build(); else hideAgent();
+    }
+    if (!window.fetch) { go(true); return; }
+    var timer = setTimeout(function () { go(true); }, 4000);
+    fetch("api/ai-assistant.php?action=status", { cache: "no-store", credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { clearTimeout(timer); go(!(d && d.widget === false)); })
+      .catch(function () { clearTimeout(timer); go(true); });
+  }
+
+  /* Агент отключён: ничего не создаём и убираем ссылки, которые ведут на страницу агента */
+  function hideAgent() {
+    window.bmAssistant = { ready: true, disabled: true, open: function () {}, close: function () {}, config: {} };
+    var st = document.createElement("style");
+    st.id = "bmaw-off";
+    st.textContent = 'a[href$="assistant.html"],a[href*="assistant.html?"],[data-assistant]{display:none !important}';
+    document.head.appendChild(st);
+  }
+
+  function build() {
     var script = document.currentScript || (function () {
       var all = document.getElementsByTagName("script");
       for (var i = all.length - 1; i >= 0; i--) {

@@ -3,6 +3,8 @@
  * Админ-API ИИ-ассистента (только после входа в админку, заголовок X-Admin-Token).
  *
  *   GET                               — настройки (ключ маскируется), состояние знаний, счётчики, журнал
+ *   POST {action:"set_widget", enabled:bool}
+ *                                     — показать / скрыть ИИ-агента на сайте (быстрый переключатель)
  *   POST {action:"save", ...}         — сохранить настройки (пустой apiKey = оставить прежний)
  *   POST {action:"test", apiKey?, provider?, model?, baseUrl?}
  *                                     — проверить подключение к DeepSeek / Qwen
@@ -69,6 +71,15 @@ $data = json_decode((string)file_get_contents('php://input', false, null, 0, 262
 if (!is_array($data)) bm_json_exit(['ok' => false, 'error' => 'Невалидный JSON'], 400);
 $action = (string)($data['action'] ?? '');
 
+/* ---------- set_widget: быстрое включение / отключение ИИ-агента на сайте ---------- */
+if ($action === 'set_widget') {
+    $cfg['widgetEnabled'] = !empty($data['enabled']);
+    if (!bm_ai_config_save($cfg)) {
+        bm_json_exit(['ok' => false, 'error' => 'Не удалось записать настройки: дайте права на запись папке data/ (chmod 775).'], 500);
+    }
+    bm_json_exit(ai_admin_state(bm_ai_config()));
+}
+
 /* ---------- save ---------- */
 if ($action === 'save') {
     $providers = bm_ai_providers();
@@ -82,6 +93,7 @@ if ($action === 'save') {
         $cfg['apiKey'] = $key;
     }
     $cfg['enabled'] = !empty($data['enabled']);
+    if (array_key_exists('widgetEnabled', $data)) $cfg['widgetEnabled'] = !empty($data['widgetEnabled']);
     $cfg['model'] = mb_substr(trim((string)($data['model'] ?? '')), 0, 80);
     $base = trim((string)($data['baseUrl'] ?? ''));
     if ($base !== '' && !preg_match('#^https://#i', $base)) bm_json_exit(['ok' => false, 'error' => 'Адрес API должен начинаться с https://'], 400);

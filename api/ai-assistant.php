@@ -7,6 +7,9 @@
  *                                      — краски с ценами, услуги заправки/восстановления, подушки по размерам
  *   POST {action:"chat", message, history[], answers{}, step}
  *                                      — ответ модели (DeepSeek/Qwen) по базе знаний и шаблону
+ *   POST {action:"order", channel:"bot"|"email"|"viber"|"telegram", message, name, phone}
+ *                                      — заявка с макетом: bot — Telegram-бот сайта, email — на почту,
+ *                                        viber/telegram — только запись в журнал (клиент пишет сам из своего мессенджера)
  *   POST {action:"escalate", question, phone, name, context}
  *                                      — вопрос менеджеру: Telegram + журнал заявок
  *
@@ -27,7 +30,11 @@ $cfg = bm_ai_config();
 if ($method === 'GET') {
     $action = (string)($_GET['action'] ?? 'status');
     if ($action === 'status') {
-        bm_json_exit(['ok' => true, 'ai' => bm_ai_is_ready($cfg), 'contacts' => $cfg['contacts']]);
+        bm_json_exit([
+            'ok' => true, 'ai' => bm_ai_is_ready($cfg), 'contacts' => $cfg['contacts'],
+            // false — владелец отключил ИИ-агента в админке: на сайте его показывать не нужно
+            'widget' => !isset($cfg['widgetEnabled']) || !empty($cfg['widgetEnabled']),
+        ]);
     }
     if ($action === 'offers') {
         $allowed = ['paint', 'refill', 'restore', 'pads'];
@@ -49,6 +56,7 @@ $action = (string)($data['action'] ?? 'chat');
 
 /* ---------- POST chat ---------- */
 if ($action === 'chat') {
+    if (isset($cfg['widgetEnabled']) && empty($cfg['widgetEnabled'])) bm_json_exit(['ok' => true, 'mode' => 'fallback', 'reason' => 'widget_off']);
     if (!bm_ai_is_ready($cfg)) bm_json_exit(['ok' => true, 'mode' => 'fallback', 'reason' => 'disabled']);
 
     $message = trim((string)($data['message'] ?? ''));
@@ -80,6 +88,70 @@ if ($action === 'chat') {
         'offers' => $r['offers'], 'needManager' => $r['need_manager'], 'managerQuestion' => $r['manager_question'],
         'contacts' => $cfg['contacts'],
     ]);
+}
+
+/* ---------- POST order: заявка с макетом (выбор канала) ---------- */
+if ($action === 'order') {
+    $channel = (string)($data['channel'] ?? 'bot');
+    if (!in_array($channel, ['bot', 'email', 'viber', 'telegram'], true)) bm_json_exit(['ok' => false, 'error' => 'Неизвестный канал'], 400);
+    if (!bm_rate_limit('ai-order:' . bm_client_ip(), 8, 600)) {
+        bm_json_exit(['ok' => false, 'error' => 'Слишком много заявок. Позвоните: ' . $cfg['contacts']['phoneText']], 429);
+    }
+    $cut = function ($key, $max) use ($data) {
+        $v = isset($data[$key]) && is_string($data[$key]) ? trim($data[$key]) : '';
+        return mb_substr(str_replace("\r", '', $v), 0, $max);
+    };
+    $message = $cut('message', 3000);
+    $name = str_replace("\n", ' ', $cut('name', 100));
+    $phone = str_replace("\n", ' ', $cut('phone', 40));
+    $service = str_replace("\n", ' ', $cut('service', 120));
+    if ($message === '') bm_json_exit(['ok' => false, 'error' => 'Пустая заявка'], 400);
+    // в Telegram-бот и на почту заявка уходит с нашей стороны — телефон обязателен;
+    // в Viber / Telegram клиент отправляет сообщение сам, телефон необязателен
+    if (in_array($channel, ['bot', 'email'], true) && strlen(preg_replace('/\D/', '', $phone)) < 7) {
+        bm_json_exit(['ok' => false, 'error' => 'Укажите телефон для связи'], 400);
+    }
+
+    $text = "🆕 Заявка с макетом (ИИ-ассистент nomo.by)\n\n" . $message . "\n\n— — —\n"
+          . ($name !== '' ? "Имя: $name\n" : '') . ($phone !== '' ? "Телефон: $phone\n" : '')
+          . "Канал: " . ['bot' => 'Telegram-бот', 'email' => 'e-mail', 'viber' => 'Viber', 'telegram' => 'Telegram'][$channel];
+
+    $sent = false; $tgOk = false; $mailOk = false;
+    if ($channel === 'bot') {
+        $tgOk = bm_ai_telegram_send($text);
+        $sent = $tgOk;
+    } elseif ($channel === 'email') {
+        $ORDER_EMAIL = '';
+        $local = __DIR__ . '/telegram-config.php';
+        if (is_file($local)) { require $local; }
+        $to = !empty($ORDER_EMAIL) ? $ORDER_EMAIL : ($cfg['contacts']['email'] ?: 'gazeta_media@mail.ru');
+        $headers = "From: nomo.by <noreply@nomo.by>\r\n"
+            . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
+        $subject = '=?UTF-8?B?' . base64_encode('Заявка с макетом nomo.by ' . date('d.m.Y H:i')) . '?=';
+        $mailOk = function_exists('mail') && @mail($to, $subject, chunk_split(base64_encode($text)), $headers);
+        $sent = $mailOk;
+    } else {
+        $sent = true; // отправляет сам клиент из мессенджера; здесь — только журнал
+    }
+
+    $id = false;
+    if ($name !== '' || $phone !== '') {
+        $types = ['bot' => 'telegram', 'email' => 'email', 'viber' => 'viber', 'telegram' => 'telegram'];
+        $id = bm_lead_journal_append([
+            'name' => $name, 'phone' => $phone, 'contactType' => $types[$channel],
+            'service' => $service !== '' ? $service : 'Заявка с макетом (ассистент)',
+            'message' => str_replace("\n", '; ', $message), 'sourcePage' => 'assistant.html',
+            'status' => 'new',
+        ]);
+    }
+    if (!$sent) {
+        if ($id !== false) {
+            // заявка не потеряна — она есть в журнале; сообщаем, что канал не сработал
+            bm_json_exit(['ok' => false, 'saved' => true, 'error' => 'Не удалось доставить выбранным способом, заявка сохранена в журнале. Выберите другой способ или позвоните: ' . $cfg['contacts']['phoneText']], 502);
+        }
+        bm_json_exit(['ok' => false, 'error' => 'Не удалось отправить. Выберите другой способ или позвоните: ' . $cfg['contacts']['phoneText']], 502);
+    }
+    bm_json_exit(['ok' => true, 'channel' => $channel]);
 }
 
 /* ---------- POST escalate ---------- */
