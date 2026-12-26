@@ -1,4 +1,4 @@
-﻿function getProductUrl(product) {
+function getProductUrl(product) {
   const map = {
     stamp:    'product.php?type=stamp',
     seal:     'product.php?type=seal',

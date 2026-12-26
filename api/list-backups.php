@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * api/list-backups.php
  * Список бэкапов в data/backups/ + скачивание.

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * api/_generate-index.php
  * Общая функция генерации index.html из data/products.json + data/categories.json.
@@ -13,6 +13,8 @@
  * или
  *   ['ok' => false, 'error' => 'текст']
  */
+
+require_once __DIR__ . '/_cache.php';
 
 if (!function_exists('generateIndexHtml')) {
 
@@ -65,7 +67,7 @@ function generateIndexHtml(string $root): array
             $url = _genIdx_esc(_genIdx_productUrl($p));
             $name = _genIdx_esc($p['name'] ?? 'Товар');
             $desc = _genIdx_esc($p['description'] ?? '');
-            $image = _genIdx_esc($p['image'] ?? '');
+            $image = _genIdx_esc(bm_webp($p['image'] ?? ''));
             $type = $p['productType'] ?? '';
             $basePrice = (float)($p['basePrice'] ?? 0);
             $showPrice = in_array($type, ['stamp','seal','chip','paint'], true);
@@ -74,7 +76,7 @@ function generateIndexHtml(string $root): array
                 : 'Рассчитать →';
 
             $imgHtml = $image !== ''
-                ? '<img src="' . $image . '" alt="' . $name . '">'
+                ? '<img src="' . $image . '" alt="' . $name . '" loading="lazy">'
                 : '<div class="product-img-placeholder">Нет фото</div>';
 
             return '<a class="product-card" href="' . $url . '">'

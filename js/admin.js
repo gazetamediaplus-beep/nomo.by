@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
  * admin.js — полная версия с шагом 8.1
  * (группы клише: режим «Одинаковые клише, но разная стоимость»)
  * ============================================================ */
@@ -102,75 +102,54 @@ function getAdminToken() {
   try { return localStorage.getItem('bm_admin_token') || ''; } catch (e) { return ''; }
 }
 
+function showLogin() {
+  sessionStorage.removeItem('bm_admin_auth');
+  localStorage.removeItem('bm_admin_token');
+  location.reload();
+}
+
 function apiFetch(url, options) {
   const opts = options ? { ...options } : {};
   opts.headers = opts.headers ? { ...opts.headers } : {};
   const token = getAdminToken();
   if (token) opts.headers['X-Admin-Token'] = token;
-  return fetch(url, opts);
-}
-
-async function fetchTokenFromServer() {
-  try {
-    const current = getAdminToken();
-    const res = await fetch('api/get-admin-token.php', {
-      headers: current ? { 'X-Admin-Token': current } : {}
-    });
-    if (!res.ok) {
-      console.warn('get-admin-token.php →', res.status);
-      return false;
+  return fetch(url, opts).then(res => {
+    if (res.status === 403 && sessionStorage.getItem('bm_admin_auth') === '1') {
+      alert('Сессия истекла. Войдите заново.');
+      showLogin();
     }
-    const data = await res.json();
-    if (data.ok && data.token) {
-      localStorage.setItem('bm_admin_token', data.token);
-      return true;
-    }
-    return false;
-  } catch (e) {
-    console.warn('fetchTokenFromServer error:', e.message);
-    return false;
-  }
+    return res;
+  });
 }
 
 /* ============ АВТОРИЗАЦИЯ ============ */
 function initAuth() {
   const loginScreen = document.getElementById('loginScreen');
   const adminApp = document.getElementById('adminApp');
+  const loggedIn = sessionStorage.getItem('bm_admin_auth') === '1';
 
-  if (sessionStorage.getItem('bm_admin_auth') === '1') {
-    loginScreen.style.display = 'none';
-    adminApp.style.display = 'block';
-    // Если токен не сохранён — подтянуть с сервера
-    if (!getAdminToken()) {
-      fetchTokenFromServer();
-    }
-  } else {
-    loginScreen.style.display = 'flex';
-    adminApp.style.display = 'none';
-  }
+  loginScreen.style.display = loggedIn ? 'none' : 'flex';
+  adminApp.style.display = loggedIn ? 'block' : 'none';
+  if (loggedIn) apiFetch('api/get-admin-token.php').catch(() => {});
 
   document.getElementById('loginBtn').onclick = async () => {
     const pass = document.getElementById('loginPass').value;
+    const codeInput = document.getElementById('loginCode');
     const err = document.getElementById('loginError');
     err.textContent = '';
-
     try {
       const res = await fetch('api/check-password.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass })
+        body: JSON.stringify({ password: pass, code: codeInput.value.trim() })
       });
       const data = await res.json();
-      if (data.ok) {
+      if (data.ok && data.token) {
         sessionStorage.setItem('bm_admin_auth', '1');
-        if (data.token) {
-          localStorage.setItem('bm_admin_token', data.token);
-        }
-        loginScreen.style.display = 'none';
-        adminApp.style.display = 'block';
-        err.textContent = '';
+        localStorage.setItem('bm_admin_token', data.token);
         location.reload();
       } else {
+        if (data.need2fa) { codeInput.hidden = false; codeInput.focus(); }
         err.textContent = data.error || 'Неверный пароль';
       }
     } catch (e) {
@@ -178,14 +157,14 @@ function initAuth() {
     }
   };
 
-  document.getElementById('loginPass').addEventListener('keypress', e => {
+  ['loginPass', 'loginCode'].forEach(id => document.getElementById(id).addEventListener('keypress', e => {
     if (e.key === 'Enter') document.getElementById('loginBtn').click();
-  });
+  }));
 
-  document.getElementById('logoutBtn').onclick = (e) => {
+  document.getElementById('logoutBtn').onclick = async (e) => {
     e.preventDefault();
-    sessionStorage.removeItem('bm_admin_auth');
-    location.reload();
+    try { await apiFetch('api/logout.php', { method: 'POST' }); } catch (err) {}
+    showLogin();
   };
 }
 
@@ -298,7 +277,7 @@ async function syncCategoriesToServer() {
 
 async function syncCategoriesFromServer() {
   try {
-    const res = await fetch('api/get-categories.php');
+    const res = await fetch('api/get-categories.php', { cache: 'no-cache' });
     const data = await res.json();
     if (data.ok && Array.isArray(data.categories) && data.categories.length > 0) {
       const local = localStorage.getItem('bm_categories');
@@ -314,7 +293,7 @@ async function syncCategoriesFromServer() {
 
 async function syncFromServer() {
   try {
-    const res = await fetch('api/get-products.php');
+    const res = await fetch('api/get-products.php', { cache: 'no-cache' });
     const data = await res.json();
     if (data.ok && Array.isArray(data.products) && data.products.length > 0) {
       const local = localStorage.getItem('bm_products');
@@ -349,7 +328,7 @@ function renderCategories() {
     div.className = 'cat-admin';
     div.innerHTML = `
       <div class="cat-admin-head">
-        <h3>${cat.name}</h3>
+        <h3>${esc(cat.name)}</h3>
         <div class="cat-actions">
           <button class="btn btn-small" data-act="move-cat-up" data-ci="${ci}" ${ci === 0 ? 'disabled' : ''} title="Вверх">↑</button>
           <button class="btn btn-small" data-act="move-cat-down" data-ci="${ci}" ${ci === cats.length - 1 ? 'disabled' : ''} title="Вниз">↓</button>
@@ -361,7 +340,7 @@ function renderCategories() {
       <ul class="sub-list">
                 ${cat.subcategories.map((s, si) => `
           <li>
-            <span>${s.name}</span>
+            <span>${esc(s.name)}</span>
             <span>
               <button class="btn btn-small" data-act="move-sub-prev-cat" data-ci="${ci}" data-si="${si}" ${ci === 0 ? 'disabled' : ''} title="В предыдущую категорию">←</button>
               <button class="btn btn-small" data-act="move-sub-up" data-ci="${ci}" data-si="${si}" ${si === 0 ? 'disabled' : ''} title="Вверх">↑</button>
@@ -501,7 +480,7 @@ function renderProducts() {
       <label>Категория:
         <select id="productsSortCat">
           <option value="">Все категории</option>
-          ${cats.map(c => `<option value="${c.id}" ${productsSortCat === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+          ${cats.map(c => `<option value="${esc(c.id)}" ${productsSortCat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
         </select>
       </label>
       <label>Сортировка:
@@ -539,10 +518,10 @@ function renderProducts() {
         const showPrice = p.productType === 'stamp' || p.productType === 'seal' || p.productType === 'chip' || p.productType === 'paint';
         const priceCell = showPrice && p.basePrice ? `${Number(p.basePrice).toFixed(2)} BYN` : '—';
         return `<tr>
-          <td>${p.name}</td>
-          <td>${cat ? cat.name : '—'}</td>
-          <td>${sub ? sub.name : '—'}</td>
-          <td><b>${typeLabel}</b></td>
+          <td>${esc(p.name)}</td>
+          <td>${esc(cat ? cat.name : '—')}</td>
+          <td>${esc(sub ? sub.name : '—')}</td>
+          <td><b>${esc(typeLabel)}</b></td>
           <td>${priceCell}</td>
           <td>${bodiesCount}</td>
           <td>${clichesTotal}</td>
@@ -691,16 +670,16 @@ function makeRowsEditor(rootId, arr, opts) {
   const root = document.getElementById(rootId);
   if (!root) return;
   if (!arr.length) {
-    root.innerHTML = `<p class="muted" style="font-size:13px;color:#94a3b8">${opts.emptyText}</p>`;
+    root.innerHTML = `<p class="muted" style="font-size:13px;color:#94a3b8">${esc(opts.emptyText)}</p>`;
     return;
   }
   const folder = opts.uploadFolder || 'products';
   root.innerHTML = arr.map((item, i) => `
     <div class="variant-row">
-      <input placeholder="Название" value="${item.name || ''}" data-f="name" data-i="${i}">
+      <input placeholder="Название" value="${esc(item.name || '')}" data-f="name" data-i="${i}">
       <div style="display:flex;gap:4px">
-        <input placeholder="URL картинки" value="${item.image || ''}" data-f="image" data-i="${i}" id="${opts.idPrefix}Img_${i}" style="flex:1">
-        <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="${opts.idPrefix}Img_${i}" data-upload-folder="${folder}">↑</button>
+        <input placeholder="URL картинки" value="${esc(item.image || '')}" data-f="image" data-i="${i}" id="${esc(opts.idPrefix)}Img_${i}" style="flex:1">
+        <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="${esc(opts.idPrefix)}Img_${i}" data-upload-folder="${folder}">↑</button>
       </div>
       <input type="number" step="0.01" placeholder="Цена BYN" value="${item.priceAdd || 0}" data-f="priceAdd" data-i="${i}">
       <button type="button" class="btn btn-danger btn-small" data-del="${i}">✕</button>
@@ -723,12 +702,12 @@ function makeSimpleRowsEditor(rootId, arr, opts) {
   const root = document.getElementById(rootId);
   if (!root) return;
   if (!arr.length) {
-    root.innerHTML = `<p class="muted" style="font-size:13px;color:#94a3b8">${opts.emptyText}</p>`;
+    root.innerHTML = `<p class="muted" style="font-size:13px;color:#94a3b8">${esc(opts.emptyText)}</p>`;
     return;
   }
   root.innerHTML = arr.map((item, i) => `
     <div class="variant-row" style="grid-template-columns: 1fr 120px 32px;">
-      <input placeholder="Название" value="${item.name || ''}" data-f="name" data-i="${i}">
+      <input placeholder="Название" value="${esc(item.name || '')}" data-f="name" data-i="${i}">
       <input type="number" step="0.01" placeholder="Надбавка BYN" value="${item.priceAdd || 0}" data-f="priceAdd" data-i="${i}">
       <button type="button" class="btn btn-danger btn-small" data-del="${i}">✕</button>
     </div>
@@ -777,13 +756,13 @@ function renderBodiesEditor() {
       const sameDesign = !!group.sameDesignDifferentPrice;
       groupInfoHtml = `
         <div style="background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:10px;margin-bottom:8px">
-          <div style="font-size:13px;color:#1e40af;font-weight:600">🔗 Клише объединены в группу «${group.name || b.shareClichesGroup}»</div>
+          <div style="font-size:13px;color:#1e40af;font-weight:600"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg> Клише объединены в группу «${esc(group.name || b.shareClichesGroup)}»</div>
           <div style="font-size:12px;color:#1e40af;margin-top:4px">
             Общих клише: ${groupClichesCount}.
             ${sameDesign ? 'Размер и цена клише берутся из каталога выбранной оснастки.' : 'Размер и цена — общие для всех оснасток группы.'}
           </div>
           <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="btn btn-small" data-edit-shared-group="${b.shareClichesGroup}">✎ Редактировать группу</button>
+            <button type="button" class="btn btn-small" data-edit-shared-group="${esc(b.shareClichesGroup)}">✎ Редактировать группу</button>
           </div>
         </div>
       `;
@@ -795,17 +774,17 @@ function renderBodiesEditor() {
             return `
             <div class="cliche-edit-wrap">
               <div class="variant-row" style="grid-template-columns: minmax(0,1.6fr) minmax(0,1.6fr) 90px 80px 40px;">
-                <input placeholder="Название клише" value="${c.name || ''}" data-cliche-field="name" data-bi="${i}" data-ci="${ci}">
+                <input placeholder="Название клише" value="${esc(c.name || '')}" data-cliche-field="name" data-bi="${i}" data-ci="${ci}">
                 <div style="display:flex;gap:4px">
-                  <input placeholder="URL картинки" value="${c.image || ''}" data-cliche-field="image" data-bi="${i}" data-ci="${ci}" id="${inputId}" data-preview-for="${inputId}" style="flex:1">
+                  <input placeholder="URL картинки" value="${esc(c.image || '')}" data-cliche-field="image" data-bi="${i}" data-ci="${ci}" id="${inputId}" data-preview-for="${inputId}" style="flex:1">
                   <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="${inputId}" data-upload-folder="cliches">↑</button>
                 </div>
                 <input type="number" step="0.01" placeholder="Цена BYN" value="${c.price != null ? c.price : (c.priceAdd || 0)}" data-cliche-field="price" data-bi="${i}" data-ci="${ci}">
-                <input placeholder="Размер" value="${c.size || ''}" data-cliche-field="size" data-bi="${i}" data-ci="${ci}">
+                <input placeholder="Размер" value="${esc(c.size || '')}" data-cliche-field="size" data-bi="${i}" data-ci="${ci}">
                 <button type="button" class="btn btn-danger btn-small" data-del-cliche="${ci}" data-bi="${i}">✕</button>
               </div>
               <div class="img-preview cliche-preview" id="clichePreview_${inputId}" style="${c.image ? '' : 'display:none'}">
-                <img alt="Превью" src="${c.image || ''}">
+                <img alt="Превью" src="${esc(c.image || '')}">
               </div>
             </div>`;
           }).join('')
@@ -816,8 +795,8 @@ function renderBodiesEditor() {
       <div class="body-with-cliches" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px">
         <div class="catalog-body-row" style="background:#fff">
           <div>
-            <div class="cb-name">${b.name || 'Оснастка'}</div>
-            <div class="cb-meta">${b.brandName || ''} · ${b.shapeName || ''} · ${b.size || ''}${b.sizeCliche ? ' · клише ' + b.sizeCliche : ''}</div>
+            <div class="cb-name">${esc(b.name || 'Оснастка')}</div>
+            <div class="cb-meta">${esc(b.brandName || '')} · ${esc(b.shapeName || '')} · ${esc(b.size || '')}${esc(b.sizeCliche ? ' · клише ' + b.sizeCliche : '')}</div>
             <div class="cb-meta">Клише: ${b.shareClichesGroup ? '(группа)' : b.cliches.length} · Подушка: ${(b.pad && (b.pad.price || b.pad.image)) ? ((b.pad.price || 0).toFixed(2) + ' BYN') : '—'}</div>
           </div>
           <div class="cb-price">Готовый: <b>${(b.priceKit || 0).toFixed(2)}</b></div>
@@ -912,11 +891,11 @@ function renderCardVariantsEditor() {
   root.innerHTML = modalCardVariants.map((v, i) => `
     <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px">
       <summary style="cursor:pointer;font-weight:600;color:#0f172a">
-        ${v.name || 'Без названия'} · ${v.paper || '—'} ${v.density || ''} · ${v.sides === 2 ? '2 стороны' : '1 сторона'}
+        ${esc(v.name || 'Без названия')} · ${esc(v.paper || '—')} ${esc(v.density || '')} · ${v.sides === 2 ? '2 стороны' : '1 сторона'}
       </summary>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
         <label style="font-size:12px;color:#475569">Название
-          <input value="${v.name || ''}" data-ci="${i}" data-f="name">
+          <input value="${esc(v.name || '')}" data-ci="${i}" data-f="name">
         </label>
         <div style="display:grid;grid-template-columns: 1fr 1fr 1fr;gap:8px">
           <label style="font-size:12px;color:#475569">Бумага
@@ -927,7 +906,7 @@ function renderCardVariantsEditor() {
             </select>
           </label>
           <label style="font-size:12px;color:#475569">Плотность, г/м²
-            <input type="number" step="1" value="${v.density || ''}" data-ci="${i}" data-f="density">
+            <input type="number" step="1" value="${esc(v.density || '')}" data-ci="${i}" data-f="density">
           </label>
           <label style="font-size:12px;color:#475569">Стороны
             <select data-ci="${i}" data-f="sides">
@@ -938,7 +917,7 @@ function renderCardVariantsEditor() {
         </div>
         <label style="font-size:12px;color:#475569">URL картинки
           <div style="display:flex;gap:4px">
-            <input value="${v.image || ''}" data-ci="${i}" data-f="image" id="cardImg_${i}" style="flex:1">
+            <input value="${esc(v.image || '')}" data-ci="${i}" data-f="image" id="cardImg_${i}" style="flex:1">
             <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="cardImg_${i}" data-upload-folder="cards">↑</button>
           </div>
         </label>
@@ -1056,7 +1035,7 @@ function renderSharedBodiesList() {
     return `
       <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer">
         <input type="checkbox" data-share-body-i="${i}" ${checked ? 'checked' : ''} style="width:auto">
-        <span style="font-size:13px"><b>${b.name || 'Оснастка'}</b> · ${b.size || ''}${b.sizeCliche ? ' · клише ' + b.sizeCliche : ''}${b.brandName ? ' · ' + b.brandName : ''}${b.shapeName ? ' · ' + b.shapeName : ''}</span>
+        <span style="font-size:13px"><b>${esc(b.name || 'Оснастка')}</b> · ${esc(b.size || '')}${esc(b.sizeCliche ? ' · клише ' + b.sizeCliche : '')}${esc(b.brandName ? ' · ' + b.brandName : '')}${esc(b.shapeName ? ' · ' + b.shapeName : '')}</span>
       </label>
     `;
   }).join('') || '<p class="muted" style="font-size:13px">В товаре нет оснасток.</p>';
@@ -1083,23 +1062,23 @@ function renderSharedClichesEditor() {
     const inputId = `sharedClicheImg_${ci}`;
     const priceSizeFields = sameDesign ? '' : `
           <input type="number" step="0.01" placeholder="Цена BYN" value="${c.price != null ? c.price : 0}" data-shared-cliche-field="price" data-ci="${ci}">
-          <input placeholder="Размер" value="${c.size || ''}" data-shared-cliche-field="size" data-ci="${ci}">`;
+          <input placeholder="Размер" value="${esc(c.size || '')}" data-shared-cliche-field="size" data-ci="${ci}">`;
     const cols = sameDesign
       ? 'grid-template-columns: minmax(0,1.6fr) minmax(0,1.6fr) 40px;'
       : 'grid-template-columns: minmax(0,1.6fr) minmax(0,1.6fr) 90px 80px 40px;';
     return `
       <div class="cliche-edit-wrap">
         <div class="variant-row" style="${cols}">
-          <input placeholder="Название клише" value="${c.name || ''}" data-shared-cliche-field="name" data-ci="${ci}">
+          <input placeholder="Название клише" value="${esc(c.name || '')}" data-shared-cliche-field="name" data-ci="${ci}">
           <div style="display:flex;gap:4px">
-            <input placeholder="URL картинки" value="${c.image || ''}" data-shared-cliche-field="image" data-ci="${ci}" id="${inputId}" style="flex:1">
+            <input placeholder="URL картинки" value="${esc(c.image || '')}" data-shared-cliche-field="image" data-ci="${ci}" id="${inputId}" style="flex:1">
             <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="${inputId}" data-upload-folder="cliches">↑</button>
           </div>
           ${priceSizeFields}
           <button type="button" class="btn btn-danger btn-small" data-del-shared-cliche="${ci}">✕</button>
         </div>
         <div class="img-preview cliche-preview" id="clichePreview_${inputId}" style="${c.image ? '' : 'display:none'}">
-          <img alt="Превью" src="${c.image || ''}">
+          <img alt="Превью" src="${esc(c.image || '')}">
         </div>
       </div>
     `;
@@ -1269,14 +1248,14 @@ function openProductModal(index) {
   initProdImagePreview();
 
   const catSelect = document.getElementById('prodCategory');
-  catSelect.innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  catSelect.innerHTML = cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
   catSelect.onchange = () => fillSubcategories();
 
   function fillSubcategories(selected) {
     const cid = catSelect.value;
     const cat = cats.find(c => c.id === cid);
     const subSel = document.getElementById('prodSubcategory');
-    subSel.innerHTML = (cat ? cat.subcategories : []).map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    subSel.innerHTML = (cat ? cat.subcategories : []).map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
     if (selected) subSel.value = selected;
   }
 
@@ -1457,8 +1436,8 @@ function openCatalogPicker() {
   const brandsRoot = document.getElementById('pickerBrands');
   brandsRoot.innerHTML = catalog.brands.map(b => `
     <label style="display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;cursor:pointer;font-size:14px">
-      <input type="checkbox" data-picker-brand="${b.id}" style="width:auto">
-      ${b.name}
+      <input type="checkbox" data-picker-brand="${esc(b.id)}" style="width:auto">
+      ${esc(b.name)}
     </label>
   `).join('');
   brandsRoot.querySelectorAll('[data-picker-brand]').forEach(cb => {
@@ -1476,7 +1455,7 @@ function openCatalogPicker() {
   shapesRoot.innerHTML = `
     <button type="button" class="shape-icon-btn" data-picker-shape="" title="Все формы">${SHAPE_ICONS.all}</button>
     ${catalog.shapes.map(s => `
-      <button type="button" class="shape-icon-btn" data-picker-shape="${s.id}" title="${s.name}">${SHAPE_ICONS[s.id] || SHAPE_ICONS.rect}</button>
+      <button type="button" class="shape-icon-btn" data-picker-shape="${esc(s.id)}" title="${esc(s.name)}">${SHAPE_ICONS[s.id] || SHAPE_ICONS.rect}</button>
     `).join('')}
   `;
   shapesRoot.querySelectorAll('[data-picker-shape]').forEach(btn => {
@@ -1523,10 +1502,10 @@ function renderPickerItems() {
     const checked = pickerItemsSelected.includes(item.id);
     return `
       <div class="catalog-picker-item">
-        <input type="checkbox" data-picker-item="${item.id}" ${checked ? 'checked' : ''} style="width:auto">
+        <input type="checkbox" data-picker-item="${esc(item.id)}" ${checked ? 'checked' : ''} style="width:auto">
         <div>
-          <div class="cp-name">${item.name}</div>
-          <div class="cp-meta">${brand ? brand.name : ''} · ${shape ? shape.name : ''} · ${item.size || ''} · клише ${item.sizeCliche || '—'}</div>
+          <div class="cp-name">${esc(item.name)}</div>
+          <div class="cp-meta">${esc(brand ? brand.name : '')} · ${esc(shape ? shape.name : '')} · ${esc(item.size || '')} · клише ${esc(item.sizeCliche || '—')}</div>
         </div>
         <div style="text-align:right;font-size:12px;color:#334155">Готовый: <b>${(item.priceKit || 0).toFixed(2)}</b></div>
         <div style="text-align:right;font-size:12px;color:#334155">Клише: <b>${(item.priceCliche || 0).toFixed(2)}</b></div>
@@ -1702,7 +1681,7 @@ document.getElementById('savePricesBtn').onclick = () => {
   CALC_CONFIG.foldCost = parseFloat(document.getElementById('pFoldCost').value) || 0;
   CALC_CONFIG.stapleCost = parseFloat(document.getElementById('pStapleCost').value) || 0;
   saveCalcConfig();
-  alert('Цены сохранены ✅');
+  alert('Цены сохранены');
 };
 
 /* ============ UPLOAD ============ */
@@ -1813,7 +1792,7 @@ async function refreshFilesList() {
     const res = await apiFetch('api/list-files.php?folder=' + encodeURIComponent(folder));
     const data = await res.json();
     if (!data.ok) {
-      root.innerHTML = '<p class="muted">Ошибка: ' + (data.error || '') + '</p>';
+      root.innerHTML = '<p class="muted">Ошибка: ' + (esc(data.error || '')) + '</p>';
       return;
     }
     const files = data.files || [];
@@ -1823,11 +1802,11 @@ async function refreshFilesList() {
     }
     root.innerHTML = files.map(f => `
       <div class="upload-file-row">
-        <img src="${f.url}" alt="${f.name}" class="upload-thumb" onerror="this.style.display='none'">
-        <span>${f.name}</span>
-        <code>${f.url}</code>
-        <button class="btn btn-small btn-outline" data-copy="${f.url}">Копировать URL</button>
-        <button class="btn btn-danger btn-small" data-del-file="${folder}" data-name="${f.name}">✕</button>
+        <img src="${esc(f.url)}" alt="${esc(f.name)}" class="upload-thumb">
+        <span>${esc(f.name)}</span>
+        <code>${esc(f.url)}</code>
+        <button class="btn btn-small btn-outline" data-copy="${esc(f.url)}">Копировать URL</button>
+        <button class="btn btn-danger btn-small" data-del-file="${folder}" data-name="${esc(f.name)}">✕</button>
       </div>
     `).join('');
     root.querySelectorAll('[data-copy]').forEach(btn => {
@@ -1848,7 +1827,7 @@ async function refreshFilesList() {
       };
     });
   } catch (e) {
-    root.innerHTML = '<p class="muted">Ошибка сети: ' + e.message + '</p>';
+    root.innerHTML = '<p class="muted">Ошибка сети: ' + esc(e.message) + '</p>';
   }
 }
 
@@ -1881,12 +1860,12 @@ async function fillPickerFiles() {
     const res = await apiFetch('api/list-files.php?folder=' + encodeURIComponent(folder));
     const data = await res.json();
     if (!data.ok) {
-      fileSel.innerHTML = '<option value="">Ошибка: ' + (data.error || '') + '</option>';
+      fileSel.innerHTML = '<option value="">Ошибка: ' + (esc(data.error || '')) + '</option>';
       return;
     }
     const files = data.files || [];
     fileSel.innerHTML = files.length
-      ? files.map(f => `<option value="${f.url}">${f.name}</option>`).join('')
+      ? files.map(f => `<option value="${esc(f.url)}">${esc(f.name)}</option>`).join('')
       : '<option value="">— файлов нет —</option>';
   } catch (e) {
     fileSel.innerHTML = '<option value="">Ошибка сети</option>';
@@ -1921,14 +1900,14 @@ if (saveSettingsBtn) saveSettingsBtn.onclick = () => {
     email: document.getElementById('setEmail').value.trim(),
     viberPhone: document.getElementById('setViber').value.trim()
   });
-  alert('Настройки сохранены ✅');
+  alert('Настройки сохранены');
 };
 
 const changePassBtn = document.getElementById('changePassBtn');
 if (changePassBtn) changePassBtn.onclick = async () => {
   const p1 = document.getElementById('newPass').value;
   const p2 = document.getElementById('newPass2').value;
-  if (p1.length < 4) { alert('Пароль слишком короткий (мин. 4 символа)'); return; }
+  if (p1.length < 8) { alert('Пароль слишком короткий (мин. 8 символов)'); return; }
   if (p1 !== p2) { alert('Пароли не совпадают'); return; }
 
   try {
@@ -1939,7 +1918,7 @@ if (changePassBtn) changePassBtn.onclick = async () => {
     });
     const data = await res.json();
     if (data.ok) {
-      alert('Пароль изменён ✅ Работает на всех устройствах.');
+      alert('Пароль изменён Работает на всех устройствах.');
       document.getElementById('newPass').value = '';
       document.getElementById('newPass2').value = '';
     } else {
@@ -1986,7 +1965,7 @@ async function refreshServerBackups() {
     const res = await apiFetch('api/list-backups.php');
     const data = await res.json();
     if (!data.ok) {
-      root.innerHTML = '<p class="muted" style="color:#dc2626">Ошибка: ' + (data.error || 'неизвестно') + '</p>';
+      root.innerHTML = '<p class="muted" style="color:#dc2626">Ошибка: ' + (esc(data.error || 'неизвестно')) + '</p>';
       return;
     }
     const list = data.backups || [];
@@ -2007,9 +1986,9 @@ async function refreshServerBackups() {
           const files = (b.files || []).join(', ');
           const size = b.size ? (b.size / 1024).toFixed(1) + ' КБ' : '—';
           return `<tr>
-            <td>${date}</td>
-            <td>${reason}</td>
-            <td><code style="font-size:11px">${files || '—'}</code></td>
+            <td>${esc(date)}</td>
+            <td>${esc(reason)}</td>
+            <td><code style="font-size:11px">${esc(files || '—')}</code></td>
             <td>${size}</td>
             <td style="white-space:nowrap">
               <a class="btn btn-small btn-outline" href="api/list-backups.php?download=${encodeURIComponent(b.folder)}&token=${encodeURIComponent(getAdminToken())}" download>Скачать</a>
@@ -2037,7 +2016,7 @@ async function refreshServerBackups() {
           });
           const data2 = await res2.json();
           if (data2.ok) {
-            alert('Восстановлено ✅ Страница будет перезагружена.');
+            alert('Восстановлено Страница будет перезагружена.');
             location.reload();
           } else {
             alert('Ошибка: ' + (data2.error || 'неизвестно'));
@@ -2052,7 +2031,7 @@ async function refreshServerBackups() {
       };
     });
   } catch (e) {
-    root.innerHTML = '<p class="muted" style="color:#dc2626">Ошибка сети: ' + e.message + '</p>';
+    root.innerHTML = '<p class="muted" style="color:#dc2626">Ошибка сети: ' + esc(e.message) + '</p>';
   }
 }
 
@@ -2110,7 +2089,7 @@ function initCatalog() {
   const catalog = DB.getStampCatalog();
 
   brandSel.innerHTML = '<option value="">Все бренды</option>' +
-    catalog.brands.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+    catalog.brands.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
 
   brandSel.onchange = () => { catalogBrandFilter = brandSel.value; renderStampCatalog(); };
 
@@ -2118,7 +2097,7 @@ function initCatalog() {
     shapeIconsRoot.innerHTML = `
       <button type="button" class="shape-icon-btn ${catalogShapeFilter === '' ? 'active' : ''}" data-shape="" title="Все формы">${SHAPE_ICONS.all}</button>
       ${catalog.shapes.map(s => `
-        <button type="button" class="shape-icon-btn ${catalogShapeFilter === s.id ? 'active' : ''}" data-shape="${s.id}" title="${s.name}">${SHAPE_ICONS[s.id] || SHAPE_ICONS.rect}</button>
+        <button type="button" class="shape-icon-btn ${catalogShapeFilter === s.id ? 'active' : ''}" data-shape="${esc(s.id)}" title="${esc(s.name)}">${SHAPE_ICONS[s.id] || SHAPE_ICONS.rect}</button>
       `).join('')}
     `;
     shapeIconsRoot.querySelectorAll('.shape-icon-btn').forEach(btn => {
@@ -2269,7 +2248,7 @@ function renderStampCatalog() {
 
   root.innerHTML = Object.keys(grouped).map(groupName => `
     <div style="margin-bottom:16px">
-      <h3 style="margin:0 0 8px 0;font-size:16px">${groupName}</h3>
+      <h3 style="margin:0 0 8px 0;font-size:16px">${esc(groupName)}</h3>
       <table class="products-table">
         <thead><tr>
           <th>Бренд</th><th>Форма</th><th>Цвета</th><th>Название</th><th>Размер</th><th>Размер клише</th>
@@ -2282,34 +2261,34 @@ function renderStampCatalog() {
           const icon = SHAPE_ICONS[item.shapeId] || SHAPE_ICONS.rect;
           const title = shapeObj ? shapeObj.name : 'Форма';
           const colorPills = colors.map(c =>
-            `<span class="color-swatch" style="background:${c.hex};border:1px solid #cbd5e1;display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:3px" title="${c.name}"></span>`
+            `<span class="color-swatch" style="background:${esc(c.hex)};border:1px solid #cbd5e1;display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:3px" title="${esc(c.name)}"></span>`
           ).join('');
           const pads = Array.isArray(item.pads) ? item.pads : [];
           const padsTotal = pads.length || colors.length;
           const padsAvailable = pads.filter(p => p.available !== false).length;
           return `
-          <tr data-cat-row="${item.id}">
+          <tr data-cat-row="${esc(item.id)}">
             <td>
-              <select data-field="brandId" data-cat-id="${item.id}" class="cat-inline">
-                ${catalog.brands.map(b => `<option value="${b.id}" ${item.brandId === b.id ? 'selected' : ''}>${b.name}</option>`).join('')}
+              <select data-field="brandId" data-cat-id="${esc(item.id)}" class="cat-inline">
+                ${catalog.brands.map(b => `<option value="${esc(b.id)}" ${item.brandId === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}
               </select>
             </td>
             <td style="text-align:center">
-              <button type="button" class="shape-icon-cell" data-shape-toggle="${item.id}" title="${title} (клик — сменить форму)">${icon}</button>
+              <button type="button" class="shape-icon-cell" data-shape-toggle="${esc(item.id)}" title="${esc(title)} (клик — сменить форму)">${icon}</button>
             </td>
             <td style="white-space:nowrap">${colorPills}</td>
-            <td><input data-field="name" data-cat-id="${item.id}" class="cat-inline" value="${item.name || ''}"></td>
-            <td><input data-field="size" data-cat-id="${item.id}" class="cat-inline" value="${item.size || ''}" style="width:80px"></td>
-            <td><input data-field="sizeCliche" data-cat-id="${item.id}" class="cat-inline" value="${item.sizeCliche || ''}" style="width:90px" placeholder="57 × 21"></td>
-            <td><input type="number" step="0.01" data-field="priceKit" data-cat-id="${item.id}" class="cat-inline" value="${item.priceKit || 0}" style="width:70px"></td>
-            <td><input type="number" step="0.01" data-field="priceBody" data-cat-id="${item.id}" class="cat-inline" value="${item.priceBody || 0}" style="width:70px"></td>
-            <td><input type="number" step="0.01" data-field="priceCliche" data-cat-id="${item.id}" class="cat-inline" value="${item.priceCliche || 0}" style="width:70px"></td>
+            <td><input data-field="name" data-cat-id="${esc(item.id)}" class="cat-inline" value="${esc(item.name || '')}"></td>
+            <td><input data-field="size" data-cat-id="${esc(item.id)}" class="cat-inline" value="${esc(item.size || '')}" style="width:80px"></td>
+            <td><input data-field="sizeCliche" data-cat-id="${esc(item.id)}" class="cat-inline" value="${esc(item.sizeCliche || '')}" style="width:90px" placeholder="57 × 21"></td>
+            <td><input type="number" step="0.01" data-field="priceKit" data-cat-id="${esc(item.id)}" class="cat-inline" value="${item.priceKit || 0}" style="width:70px"></td>
+            <td><input type="number" step="0.01" data-field="priceBody" data-cat-id="${esc(item.id)}" class="cat-inline" value="${item.priceBody || 0}" style="width:70px"></td>
+            <td><input type="number" step="0.01" data-field="priceCliche" data-cat-id="${esc(item.id)}" class="cat-inline" value="${item.priceCliche || 0}" style="width:70px"></td>
             <td>
-              <button class="btn btn-small" title="Картинки и подушки по цветам" data-cat-pads="${item.id}">🛏 ${padsAvailable}/${padsTotal}</button>
+              <button class="btn btn-small" title="Картинки и подушки по цветам" data-cat-pads="${esc(item.id)}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M6 8V5h12v3"/></svg> ${padsAvailable}/${padsTotal}</button>
             </td>
-            <td style="text-align:center"><input type="checkbox" data-field="hasCliche" data-cat-id="${item.id}" ${item.hasCliche ? 'checked' : ''}></td>
+            <td style="text-align:center"><input type="checkbox" data-field="hasCliche" data-cat-id="${esc(item.id)}" ${item.hasCliche ? 'checked' : ''}></td>
             <td>
-              <button class="btn btn-danger btn-small" data-cat-del="${item.id}">✕</button>
+              <button class="btn btn-danger btn-small" data-cat-del="${esc(item.id)}">✕</button>
             </td>
           </tr>`;
         }).join('')}
@@ -2330,7 +2309,7 @@ function renderStampCatalog() {
       if (field === 'size') {
         const autoCliche = sizeClicheFromSize(item.size || '');
         item.sizeCliche = autoCliche;
-        const clicheInput = root.querySelector(`input[data-field="sizeCliche"][data-cat-id="${item.id}"]`);
+        const clicheInput = root.querySelector(`input[data-field="sizeCliche"][data-cat-id="${esc(item.id)}"]`);
         if (clicheInput) clicheInput.value = autoCliche;
       }
       DB.setStampCatalog(catalog);
@@ -2389,11 +2368,11 @@ function openCatalogPadsModal(id) {
     return `
       <div style="display:grid;grid-template-columns:160px 1fr 42px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #e2e8f0">
         <div style="display:flex;align-items:center;gap:8px">
-          <span class="color-swatch" style="background:${c.hex};border:1px solid #cbd5e1;display:inline-block;width:18px;height:18px;border-radius:4px"></span>
-          <span style="font-size:13px;color:#475569">${c.name}</span>
+          <span class="color-swatch" style="background:${esc(c.hex)};border:1px solid #cbd5e1;display:inline-block;width:18px;height:18px;border-radius:4px"></span>
+          <span style="font-size:13px;color:#475569">${esc(c.name)}</span>
         </div>
-        <input placeholder="URL картинки оснастки" value="${url}" id="${inputId}" data-cat-img-field="${c.id}" style="width:100%">
-        <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="${inputId}" data-upload-folder="${folderPath}/images">↑</button>
+        <input placeholder="URL картинки оснастки" value="${esc(url)}" id="${inputId}" data-cat-img-field="${esc(c.id)}" style="width:100%">
+        <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="${inputId}" data-upload-folder="${esc(folderPath)}/images">↑</button>
       </div>
     `;
   }).join('');
@@ -2409,15 +2388,15 @@ function openCatalogPadsModal(id) {
     const available = existing ? existing.available !== false : true;
     const inputId = `catPadImg_${c.id}`;
     return `
-      <div class="pad-row" data-pad-id="${padId}" data-color-id="${c.id}"
+      <div class="pad-row" data-pad-id="${esc(padId)}" data-color-id="${esc(c.id)}"
            style="display:grid;grid-template-columns:160px 90px 1fr 42px 130px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #e2e8f0">
         <div style="display:flex;align-items:center;gap:8px">
-          <span class="color-swatch" style="background:${c.hex};border:1px solid #cbd5e1;display:inline-block;width:18px;height:18px;border-radius:4px"></span>
-          <span style="font-size:13px;color:#475569">${colorName}</span>
+          <span class="color-swatch" style="background:${esc(c.hex)};border:1px solid #cbd5e1;display:inline-block;width:18px;height:18px;border-radius:4px"></span>
+          <span style="font-size:13px;color:#475569">${esc(colorName)}</span>
         </div>
         <input type="number" step="0.01" placeholder="Цена" value="${price}" data-pad-field="price" style="width:100%">
-        <input placeholder="URL картинки" value="${image}" id="${inputId}" data-pad-field="image" style="width:100%">
-        <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="${inputId}" data-upload-folder="${folderPath}/pads">↑</button>
+        <input placeholder="URL картинки" value="${esc(image)}" id="${inputId}" data-pad-field="image" style="width:100%">
+        <button type="button" class="btn btn-small btn-outline" title="Загрузить" data-upload-target="${inputId}" data-upload-folder="${esc(folderPath)}/pads">↑</button>
         <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#475569;white-space:nowrap">
           <input type="checkbox" data-pad-field="available" ${available ? 'checked' : ''} style="width:auto"> в наличии
         </label>
@@ -2548,7 +2527,7 @@ async function saveStampCatalogToServer() {
 
 async function loadStampCatalogFromServer() {
   try {
-    const res = await fetch('api/get-stamp-catalog.php');
+    const res = await fetch('api/get-stamp-catalog.php', { cache: 'no-cache' });
     const data = await res.json();
     if (data.ok && data.catalog && Array.isArray(data.catalog.items)) {
       const local = localStorage.getItem('bm_stamp_catalog');
@@ -2630,7 +2609,7 @@ if (exportYandexBtn) {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      if (status) { status.textContent = 'Файл скачан ✅'; status.style.color = '#16a34a'; }
+      if (status) { status.textContent = 'Файл скачан'; status.style.color = '#16a34a'; }
     } catch (e) {
       if (status) { status.textContent = 'Ошибка: ' + e.message; status.style.color = '#dc2626'; }
     }

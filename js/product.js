@@ -1,4 +1,4 @@
-﻿document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(location.search);
   const prodId = params.get('prod');
   const prods = DB.getProducts();
@@ -18,8 +18,8 @@
 
   document.getElementById('breadcrumbs').innerHTML =
     `<a href="index.html">Главная</a> /
-     ${cat ? `<a href="category.html?cat=${cat.id}">${cat.name}</a> /` : ''}
-     <span>${p.name}</span>`;
+     ${cat ? `<a href="category.html?cat=${esc(cat.id)}">${esc(cat.name)}</a> /` : ''}
+     <span>${esc(p.name)}</span>`;
 
   document.getElementById('prodTitle').textContent = p.name;
   document.getElementById('prodDesc').textContent = p.description || '';
@@ -62,13 +62,13 @@
   if (bodies.length) {
     state.bodyId = bodies[0].id;
     bodiesRoot.innerHTML = bodies.map(b => `
-      <div class="variant-card ${b.id === state.bodyId ? 'selected' : ''}" data-id="${b.id}">
+      <div class="variant-card ${b.id === state.bodyId ? 'selected' : ''}" data-id="${esc(b.id)}">
         <div class="variant-thumb">
           ${b.image
-            ? `<img src="${b.image}" alt="${b.name}">`
+            ? `<img src="${esc(b.image)}" alt="${esc(b.name)}">`
             : '<div class="variant-placeholder">—</div>'}
         </div>
-        <div class="variant-name">${b.name}</div>
+        <div class="variant-name">${esc(b.name)}</div>
       </div>
     `).join('');
 
@@ -92,13 +92,13 @@
   if (cliches.length) {
     state.clicheId = cliches[0].id;
     clicheRoot.innerHTML = cliches.map(c => `
-      <div class="variant-card ${c.id === state.clicheId ? 'selected' : ''}" data-id="${c.id}">
+      <div class="variant-card ${c.id === state.clicheId ? 'selected' : ''}" data-id="${esc(c.id)}">
         <div class="variant-thumb">
           ${c.image
-            ? `<img src="${c.image}" alt="${c.name}">`
+            ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">`
             : '<div class="variant-placeholder">—</div>'}
         </div>
-        <div class="variant-name">${c.name}</div>
+        <div class="variant-name">${esc(c.name)}</div>
       </div>
     `).join('');
 
@@ -264,7 +264,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chat_id: s.telegramChatId, text: buildOrderText() })
       });
-      if (res.ok) { status.textContent = 'Заявка отправлена в Telegram ✅'; registerSubmit(); }
+      if (res.ok) { status.textContent = 'Заявка отправлена в Telegram'; registerSubmit(); }
       else status.textContent = 'Ошибка Telegram';
     } catch { status.textContent = 'Сеть недоступна'; }
   };

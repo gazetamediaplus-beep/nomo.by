@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cat = cats.find(c => c.id === p.categoryId);
   document.getElementById('breadcrumbs').innerHTML =
-    `<a href="index.html">Главная</a> / ${cat ? `<a href="category.html?cat=${cat.id}">${cat.name}</a> /` : ''}<span>${p.name}</span>`;
+    `<a href="index.html">Главная</a> / ${cat ? `<a href="category.html?cat=${esc(cat.id)}">${esc(cat.name)}</a> /` : ''}<span>${esc(p.name)}</span>`;
   document.getElementById('prodTitle').textContent = p.name;
   document.getElementById('prodDesc').textContent = p.description || '';
   document.title = p.name + ' — Бренд Медиа плюс';
@@ -96,9 +96,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const groups = groupByPaper(variants);
     varRoot.innerHTML = groups.map(g => `
       <div class="variant-group">
-        <div class="variant-group-title">${g.paper || ''} ${g.density ? g.density + ' г/м²' : ''}</div>
+        <div class="variant-group-title">${esc(g.paper || '')} ${esc(g.density ? g.density + ' г/м²' : '')}</div>
         <div class="variant-group-items">
-          ${g.items.map(v => `<div class="variant-chip ${v.id === state.variantId ? 'selected' : ''}" data-id="${v.id}"><div class="variant-chip-name">${v.name}</div></div>`).join('')}
+          ${g.items.map(v => `<div class="variant-chip ${v.id === state.variantId ? 'selected' : ''}" data-id="${esc(v.id)}"><div class="variant-chip-name">${esc(v.name)}</div></div>`).join('')}
         </div>
       </div>
     `).join('');
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMainBadge(r.price);
 
     calcResult.innerHTML = `
-      <p><b>Вариант:</b> ${v.name}</p>
+      <p><b>Вариант:</b> ${esc(v.name)}</p>
       <p><b>Тираж:</b> ${state.qty} шт</p>
       <p class="total">Итого: ${r.price.toFixed(2)} BYN${r.hasDiscount ? ' <span style="color:#16a34a;font-weight:600">(с учетом скидки!)</span>' : ''}</p>
     `;

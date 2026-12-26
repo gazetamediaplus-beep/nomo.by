@@ -45,8 +45,8 @@ function renderCatalog(force) {
     const card = document.createElement('a');
     card.href = `category.html?cat=${encodeURIComponent(cat.id)}`;
     card.className = 'cat-card';
-    card.innerHTML = `<h3>${cat.name}</h3>
-      <ul>${cat.subcategories.map(s => `<li>${s.name}</li>`).join('')}</ul>
+    card.innerHTML = `<h3>${esc(cat.name)}</h3>
+      <ul>${cat.subcategories.map(s => `<li>${esc(s.name)}</li>`).join('')}</ul>
       <span class="cat-link">Смотреть →</span>`;
     root.appendChild(card);
   });
@@ -108,7 +108,7 @@ function renderHomeCatChips(cats) {
   root.innerHTML = `
     <button type="button" class="home-cat-chip ${homeSelectedCat === '' ? 'active' : ''}" data-cat="">Все</button>
     ${cats.map(c => `
-      <button type="button" class="home-cat-chip ${homeSelectedCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.name}</button>
+      <button type="button" class="home-cat-chip ${homeSelectedCat === c.id ? 'active' : ''}" data-cat="${esc(c.id)}">${esc(c.name)}</button>
     `).join('')}
   `;
   root.querySelectorAll('.home-cat-chip').forEach(btn => {
@@ -142,7 +142,7 @@ function renderHomeSubcatChips(cats) {
   root.innerHTML = `
     <button type="button" class="home-subcat-chip ${homeSelectedSubcat === '' ? 'active' : ''}" data-sub="">Все</button>
     ${cat.subcategories.map(s => `
-      <button type="button" class="home-subcat-chip ${homeSelectedSubcat === s.id ? 'active' : ''}" data-sub="${s.id}">${s.name}</button>
+      <button type="button" class="home-subcat-chip ${homeSelectedSubcat === s.id ? 'active' : ''}" data-sub="${esc(s.id)}">${esc(s.name)}</button>
     `).join('')}
   `;
   root.querySelectorAll('.home-subcat-chip').forEach(btn => {
@@ -183,18 +183,18 @@ function renderHomeProductCard(p) {
     ? `от ${(Number(p.basePrice) || 0).toFixed(2)} BYN`
     : 'Рассчитать →';
   return `
-    <a class="product-card" href="${url}">
+    <a class="product-card" href="${esc(url)}">
       <div class="product-img">
   ${p.image
     ? `<picture>
-         <source srcset="${p.image.replace(/\.(jpe?g|png)$/i, '.webp')}" type="image/webp">
-         <img src="${p.image}" alt="${p.name}" loading="lazy">
+         <source srcset="${esc(p.image.replace(/\.(jpe?g|png)$/i, '.webp'))}" type="image/webp">
+         <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
        </picture>`
     : `<div class="product-img-placeholder">Нет фото</div>`}
 </div>
       <div class="product-body">
-        <h3>${p.name}</h3>
-        <p>${p.description || ''}</p>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.description || '')}</p>
         <span class="product-price">${priceLabel}</span>
       </div>
     </a>
@@ -343,7 +343,7 @@ function initOrder() {
         hp: document.getElementById('hpField').value,
         text
       });
-      if (ok) { status.textContent = 'Заявка отправлена в Telegram ✅'; registerSubmit(); }
+      if (ok) { status.textContent = 'Заявка отправлена в Telegram'; registerSubmit(); }
       else status.textContent = 'Ошибка: ' + ((data && data.error) || 'не удалось отправить');
     } catch (e) {
       status.textContent = 'Сеть недоступна';
@@ -365,7 +365,7 @@ function initOrder() {
       `Имя: ${name}\nТелефон: ${phone}\nФормат: ${p.format}\nТираж: ${p.qty}\nПечать: ${p.isColor ? 'Цвет' : 'Ч/Б'}\nБумага: ${p.paperDensity}\nИтого: ${r.total} BYN`
     );
     window.location.href = `mailto:${s.email}?subject=${subject}&body=${body}`;
-    status.textContent = 'Открыт почтовый клиент ✉️';
+    status.textContent = 'Открыт почтовый клиент';
     registerSubmit();
   });
 

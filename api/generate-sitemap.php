@@ -8,9 +8,7 @@ require_once __DIR__ . '/_js-to-json.php';
 header('Content-Type: application/json; charset=utf-8');
 
 // ===== Определяем базовый URL =====
-$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-$host   = $_SERVER['HTTP_HOST'] ?? 'nomo.by';
-$baseUrl = $scheme . '://' . $host;
+$baseUrl = 'https://nomo.by';
 
 // ===== Читаем товары =====
 $dataDir = realpath(__DIR__ . '/..') . '/data';
@@ -40,7 +38,7 @@ if (!$products) {
 $urls = [];
 
 // Главная
-$urls[] = ['loc' => $baseUrl . '/index.html', 'priority' => '1.0', 'changefreq' => 'weekly'];
+$urls[] = ['loc' => $baseUrl . '/', 'priority' => '1.0', 'changefreq' => 'weekly'];
 
 // Контакты
 $urls[] = ['loc' => $baseUrl . '/contacts.html', 'priority' => '0.8', 'changefreq' => 'monthly'];
@@ -50,7 +48,10 @@ $urls[] = ['loc' => $baseUrl . '/promo.html', 'priority' => '0.8', 'changefreq' 
 $urls[] = ['loc' => $baseUrl . '/promo-article.html', 'priority' => '0.6', 'changefreq' => 'monthly'];
 
 // Категории (4 шт.)
-$cats = ['cat-1', 'cat-2', 'cat-3', 'cat-4'];
+$cats = array_column(json_decode((string)@file_get_contents($dataDir . '/categories.json'), true) ?: [], 'id');
+foreach (['pechati-bereza.php', 'vizitki-bereza.php', 'chip-domofona-bereza.php', 'info.html'] as $page) {
+    $urls[] = ['loc' => $baseUrl . '/' . $page, 'priority' => '0.9', 'changefreq' => 'monthly'];
+}
 foreach ($cats as $cat) {
     $urls[] = ['loc' => $baseUrl . '/category.html?cat=' . urlencode($cat), 'priority' => '0.7', 'changefreq' => 'weekly'];
 }
@@ -58,7 +59,7 @@ foreach ($cats as $cat) {
 // Товары
 $typeMap = [
     'stamp' => 'stamp', 'seal' => 'seal', 'card' => 'card', 'print' => 'print',
-    'booklet' => 'booklet', 'brochure' => 'brochure', 'chip' => 'chip', 'photo' => 'photo', 'flyer' => 'flyer'
+    'booklet' => 'booklet', 'brochure' => 'brochure', 'chip' => 'chip', 'photo' => 'photo', 'flyer' => 'flyer', 'paint' => 'paint'
 ];
 
 foreach ($products as $p) {

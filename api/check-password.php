@@ -1,65 +1,38 @@
 <?php
 /**
- * api/check-password.php
- * Проверяет пароль администратора на сервере.
- * POST body: {"password": "..."}
- * Ответ: {ok: true, token: "..."} или {ok: false, error: "Неверный пароль"}
+ * Вход в админку. POST {"password":"...", "code":"123456"}
+ * Ответ: {ok, token} | {ok:false, need2fa:true}
  */
-
 require __DIR__ . '/_init.php';
+require __DIR__ . '/_security.php';
 
-header('Content-Type: application/json; charset=utf-8');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') bm_json_exit(['ok' => false, 'error' => 'Метод не разрешён'], 405);
 
-function fail($msg, $code = 400) {
-    http_response_code($code);
-    echo json_encode(['ok' => false, 'error' => $msg], JSON_UNESCAPED_UNICODE);
-    exit;
+$data = json_decode(file_get_contents('php://input'), true);
+$password = isset($data['password']) && is_string($data['password']) ? $data['password'] : '';
+if ($password === '' || strlen($password) > 200) bm_json_exit(['ok' => false, 'error' => 'Не передан пароль'], 400);
+
+$bucket = 'login:' . bm_client_ip();
+if (!bm_rate_limit($bucket, 5, 900, false) || !bm_rate_limit('login:all', 100, 900, false)) {
+    bm_json_exit(['ok' => false, 'error' => 'Слишком много попыток. Подождите 15 минут.'], 429);
+}
+function bm_login_fail($msg, $bucket, $extra = []) {
+    bm_rate_limit($bucket, 1000, 900);
+    bm_rate_limit('login:all', 1000, 900);
+    usleep(400000);
+    bm_json_exit(['ok' => false, 'error' => $msg] + $extra, 403);
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    fail('Метод не разрешён', 405);
+if (!bm_password_verify($password)) bm_login_fail('Неверный пароль', $bucket);
+
+$totp = bm_read_json('totp.json');
+if (!empty($totp['enabled'])) {
+    $code = (string)($data['code'] ?? '');
+    if ($code === '') bm_json_exit(['ok' => false, 'need2fa' => true, 'error' => 'Введите код из приложения-аутентификатора'], 401);
+    $slot = bm_totp_match($totp['secret'], $code);
+    if (!$slot || $slot <= (int)($totp['lastSlot'] ?? 0)) bm_login_fail('Неверный или уже использованный код', $bucket, ['need2fa' => true]);
+    $totp['lastSlot'] = $slot;
+    bm_write_json('totp.json', $totp);
 }
 
-$raw = file_get_contents('php://input');
-$data = json_decode($raw, true);
-if (!$data || !isset($data['password']) || !is_string($data['password'])) {
-    fail('Не передан пароль');
-}
-
-$password = $data['password'];
-if (strlen($password) < 1) fail('Пустой пароль');
-
-$root = realpath(__DIR__ . '/..');
-if ($root === false) fail('Не удалось определить корень сайта', 500);
-
-$dataDir = $root . '/data';
-$passwordFile = $dataDir . '/admin-password.txt';
-
-$DEFAULT_PASSWORD = 'brend2026';
-
-if (!file_exists($passwordFile)) {
-    if (!is_dir($dataDir)) {
-        if (!@mkdir($dataDir, 0755, true)) fail('Не удалось создать папку data/', 500);
-    }
-    $defaultHash = hash('sha256', $DEFAULT_PASSWORD);
-    @file_put_contents($passwordFile, $defaultHash);
-}
-
-$storedHash = trim(@file_get_contents($passwordFile));
-if ($storedHash === '') fail('Ошибка чтения файла пароля', 500);
-
-$inputHash = hash('sha256', $password);
-if (!hash_equals($storedHash, $inputHash)) {
-    fail('Неверный пароль', 403);
-}
-
-$tokenFile = $dataDir . '/admin-token.txt';
-$token = '';
-if (file_exists($tokenFile)) {
-    $token = trim(@file_get_contents($tokenFile));
-}
-
-echo json_encode([
-    'ok' => true,
-    'token' => $token
-], JSON_UNESCAPED_UNICODE);
+bm_json_exit(['ok' => true, 'token' => bm_session_create()]);

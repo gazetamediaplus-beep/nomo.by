@@ -1,4 +1,4 @@
-﻿﻿document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
   const pad = document.getElementById('promoPad');
   const caption = document.getElementById('promoPrint');
   const drops = document.getElementById('promoDrops');

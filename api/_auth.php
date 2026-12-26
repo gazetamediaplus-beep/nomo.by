@@ -1,41 +1,20 @@
 <?php
 /**
- * Общая проверка админского токена для api/*.php.
- * Подключать в начале каждого защищённого эндпоинта:
- *   require __DIR__ . '/_auth.php';
- *   require_admin();
+ * Проверка админской сессии для api/*.php.
+ * Принимаются только временные токены, выданные после входа по паролю (и 2FA).
+ * Старый постоянный токен из data/admin-token.txt больше НЕ действует.
  */
+require_once __DIR__ . '/_security.php';
 
-function admin_token_expected() {
-    $path = __DIR__ . '/../data/admin-token.txt';
-    if (!is_file($path)) return '';
-    $raw = @file_get_contents($path);
-    if ($raw === false) return '';
-    return trim($raw);
+function admin_token_provided() {
+    foreach ([$_SERVER['HTTP_X_ADMIN_TOKEN'] ?? null, $_POST['admin_token'] ?? null, $_GET['token'] ?? null] as $t) {
+        if (is_string($t) && trim($t) !== '') return trim($t);
+    }
+    return '';
 }
 
 function require_admin() {
-    $expected = admin_token_expected();
-    if ($expected === '') {
-        http_response_code(500);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['ok' => false, 'error' => 'Сервер не настроен: нет data/admin-token.txt'], JSON_UNESCAPED_UNICODE);
-        exit;
-    }
-
-        $provided = '';
-    if (isset($_SERVER['HTTP_X_ADMIN_TOKEN'])) {
-        $provided = trim($_SERVER['HTTP_X_ADMIN_TOKEN']);
-    } elseif (isset($_POST['admin_token'])) {
-        $provided = trim($_POST['admin_token']);
-    } elseif (isset($_GET['token'])) {
-        $provided = trim($_GET['token']);
-    }
-
-    if ($provided === '' || !hash_equals($expected, $provided)) {
-        http_response_code(403);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['ok' => false, 'error' => 'Доступ запрещён'], JSON_UNESCAPED_UNICODE);
-        exit;
+    if (!bm_session_valid(admin_token_provided())) {
+        bm_json_exit(['ok' => false, 'error' => 'Доступ запрещён. Войдите в админку заново.'], 403);
     }
 }

@@ -1,4 +1,4 @@
-﻿﻿const DEFAULT_CALC_CONFIG = {
+﻿const DEFAULT_CALC_CONFIG = {
   priceBlackA4Single: 0.45,
   blackFormatMultipliers: { 'A4': 1.0, 'A3': 2.0, 'SRA3': 2.0, 'A5': 0.5, 'A6': 0.3 },
 

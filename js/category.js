@@ -20,8 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  crumbs.innerHTML = `<a href="index.html">Главная</a> / <span>${cat.name}</span>`;
-  titleEl.textContent = cat.name;
+  crumbs.innerHTML = `<a href="index.html">Главная</a> / <span>${esc(cat.name)}</span>`;
+  if (titleEl.textContent.indexOf('Загрузка') === 0) titleEl.textContent = cat.name;
 
   const SHAPE_ICONS = {
     all: `<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg>`,
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   chips.innerHTML = `
     <button class="chip active" data-sub="">Все</button>
     ${cat.subcategories.map(s =>
-      `<button class="chip" data-sub="${s.id}">${s.name}</button>`
+      `<button class="chip" data-sub="${esc(s.id)}">${esc(s.name)}</button>`
     ).join('')}
   `;
   chips.querySelectorAll('.chip').forEach(ch => {
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     shapeIconsRoot.innerHTML = `
       <button type="button" class="shape-icon-btn ${state.shape === '' ? 'active' : ''}" data-shape="" title="Все формы">${SHAPE_ICONS.all}</button>
       ${visibleShapes.map(s => `
-        <button type="button" class="shape-icon-btn ${state.shape === s.id ? 'active' : ''}" data-shape="${s.id}" title="${s.name}">${SHAPE_ICONS[s.id] || SHAPE_ICONS.rect}</button>
+        <button type="button" class="shape-icon-btn ${state.shape === s.id ? 'active' : ''}" data-shape="${esc(s.id)}" title="${esc(s.name)}">${SHAPE_ICONS[s.id] || SHAPE_ICONS.rect}</button>
       `).join('')}
     `;
     shapeIconsRoot.querySelectorAll('.shape-icon-btn').forEach(btn => {
@@ -134,18 +134,18 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `от ${(Number(p.basePrice) || 0).toFixed(2)} BYN`
         : 'Рассчитать →';
       return `
-        <a class="product-card" href="${url}">
+        <a class="product-card" href="${esc(url)}">
           <div class="product-img">
   ${p.image
     ? `<picture>
-         <source srcset="${p.image.replace(/\.(jpe?g|png)$/i, '.webp')}" type="image/webp">
-         <img src="${p.image}" alt="${p.name}" loading="lazy">
+         <source srcset="${esc(p.image.replace(/\.(jpe?g|png)$/i, '.webp'))}" type="image/webp">
+         <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
        </picture>`
     : `<div class="product-img-placeholder">Нет фото</div>`}
 </div>
           <div class="product-body">
-            <h3>${p.name}</h3>
-            <p>${p.description || ''}</p>
+            <h3>${esc(p.name)}</h3>
+            <p>${esc(p.description || '')}</p>
             <span class="product-price">${priceLabel}</span>
           </div>
         </a>

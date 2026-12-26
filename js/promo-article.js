@@ -1,4 +1,4 @@
-﻿﻿document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
   const steps = document.querySelectorAll('#promoSteps .promo-step');
   const indicator = document.getElementById('stepIndicator');
   const prevBtn = document.getElementById('stepPrev');

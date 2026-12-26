@@ -66,9 +66,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderInfo() {
     const c = cats.find(x => x.id === current.categoryId);
     if (c) {
-      document.getElementById('breadcrumbs').innerHTML = `<a href="index.html">Главная</a> / <a href="category.html?cat=${c.id}">${c.name}</a> / <span>${current.name}</span>`;
+      document.getElementById('breadcrumbs').innerHTML = `<a href="index.html">Главная</a> / <a href="category.html?cat=${esc(c.id)}">${esc(c.name)}</a> / <span>${esc(current.name)}</span>`;
     } else {
-      document.getElementById('breadcrumbs').innerHTML = `<a href="index.html">Главная</a> / <span>${current.name}</span>`;
+      document.getElementById('breadcrumbs').innerHTML = `<a href="index.html">Главная</a> / <span>${esc(current.name)}</span>`;
     }
     titleEl.textContent = current.name;
     descEl.textContent = current.description || '';
@@ -78,9 +78,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderChips() {
     chipRoot.innerHTML = siblings.map(x => `
-      <div class="variant-card ${x.id === current.id ? 'selected' : ''}" data-id="${x.id}">
-        <div class="variant-thumb">${x.image ? `<img src="${x.image}" alt="${x.name}">` : '<div class="variant-placeholder">—</div>'}</div>
-        <div class="variant-name">${x.name}<br><b>${(Number(x.basePrice) || 0).toFixed(2)} BYN</b></div>
+      <div class="variant-card ${x.id === current.id ? 'selected' : ''}" data-id="${esc(x.id)}">
+        <div class="variant-thumb">${x.image ? `<img src="${esc(x.image)}" alt="${esc(x.name)}">` : '<div class="variant-placeholder">—</div>'}</div>
+        <div class="variant-name">${esc(x.name)}<br><b>${(Number(x.basePrice) || 0).toFixed(2)} BYN</b></div>
       </div>
     `).join('');
     chipRoot.querySelectorAll('.variant-card').forEach(card => {
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMainBadge(total);
 
     calcResult.innerHTML = `
-      <p><b>Чип:</b> ${current.name}</p>
+      <p><b>Чип:</b> ${esc(current.name)}</p>
       <p>Цена за 1 шт: <b>${unit.toFixed(2)} BYN</b></p>
       <p class="total">Итого: ${total.toFixed(2)} BYN</p>
     `;

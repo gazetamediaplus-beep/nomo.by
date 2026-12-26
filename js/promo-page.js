@@ -1,4 +1,4 @@
-﻿﻿document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
   // Данные по размерам и ценам.
   // Новая подушка — ориентировочная цена новой сменной подушки.
   // Восстановление = новая × 0.7 (скидка 30%), округлено вниз до 0.5.

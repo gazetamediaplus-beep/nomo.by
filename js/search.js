@@ -117,9 +117,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     results.innerHTML = items.map((item, i) => {
-      const icon = item.type === 'category' ? '📁'
-                 : item.type === 'info'     ? '📘'
-                 : '📦';
+      const icon = item.type === 'category' ? '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></svg>'
+                 : item.type === 'info'     ? '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H7a2 2 0 0 1-2-2zM5 17a2 2 0 0 1 2-2h12"/></svg>'
+                 : '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg>';
       return `
       <a href="${escapeHtml(item.url)}" class="search-result" data-index="${i}">
         <span class="search-result-icon">${icon}</span>

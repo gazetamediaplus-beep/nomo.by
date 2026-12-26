@@ -143,6 +143,7 @@ if (function_exists('imagewebp') && $webpPath !== $fullPath) {
         imagedestroy($image);
     }
 }
+if (is_file($webpPath) && filesize($webpPath) > 0 && filesize($webpPath) <= filesize($fullPath)) $safeName = basename($webpPath);
 echo json_encode([
     'ok' => true,
     'url' => 'images/' . $folder . '/' . $safeName,

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * api/_js-to-json.php
  * Конвертирует JS-объект (из data.js) в валидный JSON.

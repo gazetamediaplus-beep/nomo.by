@@ -35,8 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const cat = cats.find(c => c.id === p.categoryId);
   document.getElementById('breadcrumbs').innerHTML =
     `<a href="index.html">Главная</a> /
-     ${cat ? `<a href="category.html?cat=${cat.id}">${cat.name}</a> /` : ''}
-     <span>${p.name}</span>`;
+     ${cat ? `<a href="category.html?cat=${esc(cat.id)}">${esc(cat.name)}</a> /` : ''}
+     <span>${esc(p.name)}</span>`;
   document.getElementById('prodTitle').textContent = p.name;
   document.getElementById('prodDesc').textContent = p.description || '';
   document.title = p.name + ' — Бренд Медиа плюс';
@@ -355,8 +355,8 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
   const kitRoot = document.getElementById('kitVariants');
   kitRoot.innerHTML = kits.map(k => `
-    <div class="variant-card ${k.id === state.kit ? 'selected' : ''}" data-id="${k.id}">
-      <div class="variant-name" style="padding:8px 4px;font-size:12px">${k.name}</div>
+    <div class="variant-card ${k.id === state.kit ? 'selected' : ''}" data-id="${esc(k.id)}">
+      <div class="variant-name" style="padding:8px 4px;font-size:12px">${esc(k.name)}</div>
     </div>
   `).join('');
 
@@ -423,11 +423,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const cls = hasImage
           ? `color-pick-btn ${isSelected ? 'selected' : ''}`
           : 'color-pick-btn color-pick-btn--disabled';
-        const title = hasImage ? '' : ` title="Цвет «${c.name}» недоступен для этой оснастки"`;
+        const title = hasImage ? '' : ` title="Цвет «${esc(c.name)}» недоступен для этой оснастки"`;
         return `
-          <button type="button" class="${cls}" data-color-id="${c.id}" ${hasImage ? '' : 'disabled'}${title}>
-            <span class="color-pick-dot" style="background:${c.hex}"></span>
-            ${c.name}
+          <button type="button" class="${cls}" data-color-id="${esc(c.id)}" ${hasImage ? '' : 'disabled'}${esc(title)}>
+            <span class="color-pick-dot" style="background:${esc(c.hex)}"></span>
+            ${esc(c.name)}
           </button>
         `;
       }).join('')}
@@ -480,15 +480,15 @@ document.addEventListener('DOMContentLoaded', () => {
         : '';
       const sizeSuffix = b.size ? ' (' + b.size + (b.size.includes('мм') ? '' : ' мм') + ')' : '';
       const brandLine = (b.brandName || b.shapeName)
-        ? `<br><span style="font-size:10px;color:#64748b">${b.brandName || ''}${b.shapeName ? ' · ' + b.shapeName : ''}</span>`
+        ? `<br><span style="font-size:10px;color:#64748b">${esc(b.brandName || '')}${esc(b.shapeName ? ' · ' + b.shapeName : '')}</span>`
         : '';
       return `
         <div class="variant-card ${isCurrentBody ? 'selected' : ''}" data-id="${bodyId}">
           <div class="variant-thumb">
             ${badgeHtml}
-            ${src ? `<img src="${src}" alt="${b.name}">` : '<div class="variant-placeholder">—</div>'}
+            ${src ? `<img src="${src}" alt="${esc(b.name)}">` : '<div class="variant-placeholder">—</div>'}
           </div>
-          <div class="variant-name">${b.name}${sizeSuffix}${brandLine}${groupTag}</div>
+          <div class="variant-name">${esc(b.name)}${sizeSuffix}${brandLine}${groupTag}</div>
         </div>
       `;
     }).join('');
@@ -555,11 +555,11 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `<span class="variant-price-badge" style="background:${badgeColor}">${price.toFixed(2)} BYN</span>`
         : '';
       return `
-        <div class="variant-card ${pd.id === state.padId ? 'selected' : ''}" data-id="${pd.id}">
+        <div class="variant-card ${pd.id === state.padId ? 'selected' : ''}" data-id="${esc(pd.id)}">
           <div class="variant-thumb">
             ${badgeHtml}
             ${pd.image
-              ? `<img src="${pd.image}" alt="${pd.colorName}">`
+              ? `<img src="${esc(pd.image)}" alt="${pd.colorName}">`
               : '<div class="variant-placeholder">—</div>'}
           </div>
           <div class="variant-name">
@@ -594,10 +594,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const sizeLabel = sizeText ? `Размер клише ${sizeText}${sizeText.includes('мм') ? '' : ' мм'}` : '';
     const sizeHtml = sizeLabel ? `<br><span style="font-size:10px;color:#64748b">${sizeLabel}</span>` : '';
     return `
-      <div class="variant-card ${selected ? 'selected' : ''}" data-id="${c.id}">
+      <div class="variant-card ${selected ? 'selected' : ''}" data-id="${esc(c.id)}">
         <div class="variant-thumb">
           ${badgeHtml}
-          ${c.image ? `<img src="${c.image}" alt="${c.name}">` : '<div class="variant-placeholder">—</div>'}
+          ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">` : '<div class="variant-placeholder">—</div>'}
         </div>
         <div class="variant-name">
           ${sizeHtml}
@@ -671,14 +671,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const sizeLabel = sizeText ? `Размер клише ${sizeText}${sizeText.includes('мм') ? '' : ' мм'}` : '';
       const sizeHtml = sizeLabel ? `<span style="font-size:10px;color:#64748b">${sizeLabel}</span>` : '';
       return `
-        <div class="variant-card ${c.id === state.clicheId ? 'selected' : ''}" data-id="${c.id}">
+        <div class="variant-card ${c.id === state.clicheId ? 'selected' : ''}" data-id="${esc(c.id)}">
           <div class="variant-thumb">
             ${badgeHtml}
-            ${c.image ? `<img src="${c.image}" alt="${c.name}">` : '<div class="variant-placeholder">—</div>'}
+            ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}">` : '<div class="variant-placeholder">—</div>'}
           </div>
           <div class="variant-name">
             ${sizeHtml}
-            ${b ? `<br><span style="font-size:10px;color:#94a3b8">Оснастка: ${b.name}</span>` : ''}
+            ${b ? `<br><span style="font-size:10px;color:#94a3b8">Оснастка: ${esc(b.name)}</span>` : ''}
           </div>
         </div>
       `;
@@ -739,7 +739,7 @@ document.addEventListener('DOMContentLoaded', () => {
         unit = bKit;
         kitLabel = LABEL_FULL + ' (оснастка + клише)';
         if (body) {
-          rows.push(`Оснастка: <b>${body.name}</b>${body.size ? ' · ' + body.size : ''}${colorName ? ' · ' + colorName : ''}`);
+          rows.push(`Оснастка: <b>${esc(body.name)}</b>${esc(body.size ? ' · ' + body.size : '')}${esc(colorName ? ' · ' + colorName : '')}`);
         }
         if (cliche) {
           rows.push(`Клише: <b>${clicheLabel}</b>${cPrice > 0 ? ' · ' + cPrice.toFixed(2) + ' BYN' : ''}`);
@@ -750,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
         unit = bPrice;
         kitLabel = 'Только оснастка (с подушкой)';
         if (body) {
-          rows.push(`Оснастка: <b>${body.name}</b>${body.size ? ' · ' + body.size : ''}${colorName ? ' · ' + colorName : ''}`);
+          rows.push(`Оснастка: <b>${esc(body.name)}</b>${esc(body.size ? ' · ' + body.size : '')}${esc(colorName ? ' · ' + colorName : '')}`);
         }
         rows.push(`Цена оснастки (с подушкой): <b>${bPrice.toFixed(2)} BYN</b>`);
         break;
@@ -758,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
         unit = pPrice;
         kitLabel = 'Сменная подушка';
         if (pad) {
-          rows.push(`Подушка: <b>${pad.colorName || ''}</b>${body && body.size ? ' · ' + body.size : ''} · ${pPrice.toFixed(2)} BYN`);
+          rows.push(`Подушка: <b>${pad.colorName || ''}</b>${esc(body && body.size ? ' · ' + body.size : '')} · ${pPrice.toFixed(2)} BYN`);
         } else {
           rows.push('Подушка не выбрана или недоступна.');
         }
@@ -781,7 +781,7 @@ document.addEventListener('DOMContentLoaded', () => {
           rows.push('Клише не выбрано.');
         }
         if (pad) {
-          rows.push(`Подушка: <b>${pad.colorName || ''}</b>${body && body.size ? ' · ' + body.size : ''} · ${pPrice.toFixed(2)} BYN`);
+          rows.push(`Подушка: <b>${pad.colorName || ''}</b>${esc(body && body.size ? ' · ' + body.size : '')} · ${pPrice.toFixed(2)} BYN`);
         } else {
           rows.push('Подушка не выбрана или недоступна.');
         }

@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cat = cats.find(c => c.id === p.categoryId);
   document.getElementById('breadcrumbs').innerHTML =
-    `<a href="index.html">Главная</a> / ${cat ? `<a href="category.html?cat=${cat.id}">${cat.name}</a> /` : ''}<span>${p.name}</span>`;
+    `<a href="index.html">Главная</a> / ${cat ? `<a href="category.html?cat=${esc(cat.id)}">${esc(cat.name)}</a> /` : ''}<span>${esc(p.name)}</span>`;
   document.getElementById('prodTitle').textContent = p.name;
   document.getElementById('prodDesc').textContent = p.description || '';
   document.title = p.name + ' — Бренд Медиа плюс';
@@ -89,9 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const varRoot = document.getElementById('photoVariants');
   function renderVariants() {
     varRoot.innerHTML = variants.map(v => `
-      <div class="variant-card ${v.id === state.variantId ? 'selected' : ''}" data-id="${v.id}">
-        <div class="variant-thumb">${v.image ? `<img src="${v.image}" alt="${v.name}">` : '<div class="variant-placeholder">—</div>'}</div>
-        <div class="variant-name">${v.name}<br><b>${(Number(v.priceAdd) || 0).toFixed(2)} BYN</b></div>
+      <div class="variant-card ${v.id === state.variantId ? 'selected' : ''}" data-id="${esc(v.id)}">
+        <div class="variant-thumb">${v.image ? `<img src="${esc(v.image)}" alt="${esc(v.name)}">` : '<div class="variant-placeholder">—</div>'}</div>
+        <div class="variant-name">${esc(v.name)}<br><b>${(Number(v.priceAdd) || 0).toFixed(2)} BYN</b></div>
       </div>
     `).join('');
     varRoot.querySelectorAll('.variant-card').forEach(card => {
@@ -103,10 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const finishSel = document.getElementById('photoFinish');
 
   paperSel.innerHTML = papers.length
-    ? papers.map(v => `<option value="${v.id}">${v.name}${Number(v.priceAdd) > 0 ? ' (+' + Number(v.priceAdd).toFixed(2) + ' BYN)' : ''}</option>`).join('')
+    ? papers.map(v => `<option value="${esc(v.id)}">${esc(v.name)}${Number(v.priceAdd) > 0 ? ' (+' + Number(v.priceAdd).toFixed(2) + ' BYN)' : ''}</option>`).join('')
     : '<option value="">— нет —</option>';
   finishSel.innerHTML = finishes.length
-    ? finishes.map(v => `<option value="${v.id}">${v.name}${Number(v.priceAdd) > 0 ? ' (+' + Number(v.priceAdd).toFixed(2) + ' BYN)' : ''}</option>`).join('')
+    ? finishes.map(v => `<option value="${esc(v.id)}">${esc(v.name)}${Number(v.priceAdd) > 0 ? ' (+' + Number(v.priceAdd).toFixed(2) + ' BYN)' : ''}</option>`).join('')
     : '<option value="">— нет —</option>';
 
   paperSel.onchange  = () => { state.paperId  = paperSel.value || null;  doCalc(); };
@@ -160,9 +160,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const discountBadge = hasDiscount ? ` <span style="color:#16a34a;font-weight:600">(с учетом скидки!)</span>` : '';
     calcResult.innerHTML = `
-      <p><b>Тип:</b> ${v ? v.name : '—'}</p>
-      <p><b>Плотность:</b> ${paper ? paper.name : '—'}</p>
-      <p><b>Бумага:</b> ${finish ? finish.name : '—'}</p>
+      <p><b>Тип:</b> ${esc(v ? v.name : '—')}</p>
+      <p><b>Плотность:</b> ${esc(paper ? paper.name : '—')}</p>
+      <p><b>Бумага:</b> ${esc(finish ? finish.name : '—')}</p>
       <p><b>Количество:</b> ${state.qty} шт</p>
       <p class="total">Итого: ${r.total.toFixed(2)} BYN${discountBadge}</p>
     `;

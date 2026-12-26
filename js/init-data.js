@@ -28,10 +28,12 @@
 
   /* ===== Массив промисов ===== */
   const tasks = [];
+  // админка всегда перепроверяет данные; посетители используют кэш 60 с + ETag
+  const fetchOpts = isAdminPage ? { cache: 'no-cache' } : {};
 
   /* ===== products (тянем всегда — нужен для поиска, каталога) ===== */
   tasks.push(
-    fetch('api/get-products.php', { cache: 'no-store' })
+    fetch('api/get-products.php', fetchOpts)
       .then(r => r.json())
       .then(data => {
         if (!data || data.ok !== true) return; // ошибка — не трогаем
@@ -53,7 +55,7 @@
   /* ===== stamp-catalog (НЕ тянем на главной — там не нужен) ===== */
   if (!isHomePage || isAdminPage) {
     tasks.push(
-      fetch('api/get-stamp-catalog.php', { cache: 'no-store' })
+      fetch('api/get-stamp-catalog.php', fetchOpts)
         .then(r => r.json())
         .then(data => {
           if (!data || data.ok !== true) return;
@@ -78,7 +80,7 @@
 
   /* ===== categories (тянем всегда — нужен для чипсов) ===== */
   tasks.push(
-    fetch('api/get-categories.php', { cache: 'no-store' })
+    fetch('api/get-categories.php', fetchOpts)
       .then(r => r.json())
       .then(data => {
         if (!data || data.ok !== true) return;

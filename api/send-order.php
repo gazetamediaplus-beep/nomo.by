@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/_init.php';
+require __DIR__ . '/_security.php';
 header('Content-Type: application/json; charset=utf-8');
 
 // ===== Конфиг =====
@@ -23,10 +24,15 @@ if (file_exists($configLocal)) {
 //   $TELEGRAM_CHAT_ID = '...';
 //   $TURNSTILE_SECRET = '...';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') bm_json_exit(['ok' => false, 'error' => 'Метод не разрешён'], 405);
+if (!bm_rate_limit('order:' . bm_client_ip(), 8, 600)) {
+    bm_json_exit(['ok' => false, 'error' => 'Слишком много заявок. Позвоните нам: +375 (29) 224-32-43'], 429);
+}
+
 // ===== Читаем JSON =====
-$raw = file_get_contents('php://input');
+$raw = file_get_contents('php://input', false, null, 0, 32768);
 $data = json_decode($raw, true);
-if (!$data) {
+if (!is_array($data)) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Невалидный JSON']);
     exit;
@@ -78,9 +84,12 @@ if (!empty($data['text']) && is_string($data['text'])) {
 }
 
 // Всегда добавляем имя, телефон и комментарий в конец
-$name = trim($data['name'] ?? '');
-$phone = trim($data['phone'] ?? '');
-$comment = trim($data['comment'] ?? '');
+$field = function ($key, $max) use ($data) {
+    return isset($data[$key]) && is_string($data[$key]) ? mb_substr(trim($data[$key]), 0, $max) : '';
+};
+$name = $field('name', 100);
+$phone = $field('phone', 40);
+$comment = $field('comment', 1000);
 if ($name || $phone || $comment) {
     $text .= "\n\n— — —\n";
     if ($name) $text .= "Имя: $name\n";
@@ -110,10 +119,19 @@ $tgResult = curl_exec($ch);
 curl_close($ch);
 
 $tgData = json_decode($tgResult, true);
-if (empty($tgData['ok'])) {
-    http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'Ошибка отправки в Telegram']);
-    exit;
+$tgOk = !empty($tgData['ok']);
+
+// ===== Копия на e-mail =====
+$to = !empty($ORDER_EMAIL) ? $ORDER_EMAIL : 'gazeta_media@mail.ru';
+$headers = "From: nomo.by <noreply@nomo.by>\r\n"
+    . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
+$subject = '=?UTF-8?B?' . base64_encode('Заявка с сайта nomo.by ' . date('d.m.Y H:i')) . '?=';
+$mailBody = $text . ($tgOk ? '' : "\n\n(!) В Telegram эта заявка НЕ доставлена.");
+$mailOk = function_exists('mail') && @mail($to, $subject, chunk_split(base64_encode($mailBody)), $headers);
+
+if (!$tgOk && !$mailOk) {
+    bm_json_exit(['ok' => false, 'error' => 'Не удалось отправить заявку. Позвоните нам: +375 (29) 224-32-43'], 500);
 }
+if (!$tgOk) error_log('send-order: Telegram failed, sent by e-mail only');
 
 echo json_encode(['ok' => true]);

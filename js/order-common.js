@@ -116,7 +116,7 @@
             hp: (document.getElementById('hpField') || {}).value || '',
             text: text
           });
-          if (ok) { setStatus('Отправлено ✅'); registerSubmit(); afterSubmit(); }
+          if (ok) { setStatus('Отправлено'); registerSubmit(); afterSubmit(); }
           else setStatus('Ошибка: ' + ((data && data.error) || 'не удалось отправить'));
         } catch (e) {
           setStatus('Сеть недоступна');

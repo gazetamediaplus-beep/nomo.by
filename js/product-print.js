@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cat = cats.find(c => c.id === p.categoryId);
   document.getElementById('breadcrumbs').innerHTML =
-    `<a href="index.html">Главная</a> / ${cat ? `<a href="category.html?cat=${cat.id}">${cat.name}</a> /` : ''}<span>${p.name}</span>`;
+    `<a href="index.html">Главная</a> / ${cat ? `<a href="category.html?cat=${esc(cat.id)}">${esc(cat.name)}</a> /` : ''}<span>${esc(p.name)}</span>`;
   document.getElementById('prodTitle').textContent = p.name;
   document.getElementById('prodDesc').textContent = p.description || '';
     // WebP для главной картинки (если есть)

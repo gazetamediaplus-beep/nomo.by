@@ -1,4 +1,4 @@
-﻿﻿(function () {
+(function () {
   'use strict';
 
   function ensureMeta(attr, name, content) {
@@ -7,9 +7,9 @@
     if (!el) {
       el = document.createElement('meta');
       el.setAttribute(attr, name);
+      el.setAttribute('content', content);
       document.head.appendChild(el);
     }
-    el.setAttribute('content', content);
   }
 
   function ensureLink(rel, href) {
@@ -18,9 +18,9 @@
     if (!el) {
       el = document.createElement('link');
       el.setAttribute('rel', rel);
+      el.setAttribute('href', href);
       document.head.appendChild(el);
     }
-    el.setAttribute('href', href);
   }
 
   function applySEO() {
@@ -44,7 +44,7 @@
     const imageMeta = document.querySelector('meta[property="og:image"]');
     const image = imageMeta ? imageMeta.getAttribute('content') : '';
 
-    ensureLink('canonical', url.split('?')[0]);
+    ensureLink('canonical', location.origin + location.pathname.replace(/index\.html$/, ''));
 
     ensureMeta('property', 'og:title', title);
     ensureMeta('property', 'og:description', description);

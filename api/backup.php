@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * api/backup.php
  * Создаёт бэкап data/products.json, data/categories.json, data/stamp-catalog.json
