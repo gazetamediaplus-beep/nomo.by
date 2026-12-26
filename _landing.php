@@ -154,6 +154,6 @@ $ld = [
 <script src="js/data.js?v=3"></script>
 <script src="js/product-router.js?v=3"></script>
 <script src="js/search.js?v=3"></script>
-<script src="js/assistant-widget.js?v=5" defer></script>
+<script src="js/assistant-widget.js?v=6" defer></script>
 </body>
 </html>

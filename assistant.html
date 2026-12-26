@@ -52,6 +52,20 @@
   .as-order { margin-top:14px; display:flex; flex-direction:column; gap:8px; }
   .as-order input { padding:11px 13px; border:1px solid #e2e8f0; border-radius:10px; font-size:14px; font-family:inherit; width:100%; }
   .as-order button { padding:12px; border-radius:12px; border:none; background:#2563eb; color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; }
+  .as-ch { display:none; flex-direction:column; gap:8px; border:1px solid #bfdbfe; background:#eff6ff; border-radius:14px; padding:12px; }
+  .as-ch.on { display:flex; }
+  .as-ch > b { font-size:13.5px; color:#1e3a8a; }
+  .as-ch > small { font-size:11.5px; color:#475569; line-height:1.45; }
+  .as-ch .ch-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .as-order .ch-grid button { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:10px 12px; border-radius:11px; border:1px solid #c7d2fe; background:#fff; color:#0f172a; font-weight:700; font-size:13.5px; text-align:left; }
+  .as-order .ch-grid button small { font-weight:500; font-size:11px; color:#64748b; line-height:1.3; }
+  .as-order .ch-grid button:hover { border-color:#2563eb; background:#f8fbff; }
+  .as-order .ch-grid button[disabled] { opacity:.55; cursor:wait; }
+  .as-copy { display:none; flex-direction:column; gap:6px; border:1px dashed #94a3b8; border-radius:12px; padding:10px; background:#fff; font-size:12px; color:#475569; }
+  .as-copy.on { display:flex; }
+  .as-copy textarea { width:100%; height:110px; border:1px solid #e2e8f0; border-radius:8px; padding:8px; resize:vertical; font-family:inherit; }
+  .as-order .as-copy button { padding:8px; font-size:12.5px; background:#0f172a; }
+  @media (max-width:420px) { .as-ch .ch-grid { grid-template-columns:1fr; } }
   .as-links { display:flex; gap:8px; margin-top:8px; }
   .as-links a { flex:1; text-align:center; padding:9px 4px; border-radius:10px; border:1px solid #e2e8f0; font-size:12.5px; font-weight:700; text-decoration:none; color:#0f172a; background:#fff; }
   .as-empty { color:#94a3b8; font-size:13px; text-align:center; padding:24px 6px; line-height:1.5; }
@@ -766,11 +780,33 @@ var CFG = {
       '<div class="as-order"><input id="ordName" type="text" placeholder="Ваше имя">' +
       '<input id="ordPhone" type="tel" placeholder="Телефон *">' +
       '<p style="font-size:11.5px;color:#64748b;margin:0">Фото свидетельства и юридический адрес можно прислать позже — в Telegram или на e-mail. Данные внесём в эскиз сами.</p>' +
-      '<button type="button" id="ordBtn">Отправить заявку с макетом</button>' +
-      '<div class="as-links"><a href="tel:' + CFG.phone + '">Позвонить</a><a href="' + CFG.viber + '">Viber</a>' +
-      '<a href="' + CFG.telegram + '" target="_blank" rel="noopener">Telegram</a><a href="mailto:' + CFG.email + '">E-mail</a></div>' +
+      '<button type="button" id="ordBtn" aria-expanded="false">Отправить заявку с макетом</button>' +
+      '<div class="as-ch" id="ordCh"><b>Куда отправить заявку?</b>' +
+      '<small>Всё, что мы подобрали (тип, размер, цвет, цена, текст макета, ваши данные), перенесётся в сообщение.</small>' +
+      '<div class="ch-grid">' +
+      '<button type="button" data-ch="viber">Viber<small>откроем чат, текст подставим сами</small></button>' +
+      '<button type="button" data-ch="telegram">Telegram<small>откроем чат, текст подставим сами</small></button>' +
+      '<button type="button" data-ch="bot">Telegram-бот<small>отправим менеджеру сразу, нужен телефон</small></button>' +
+      '<button type="button" data-ch="email">На почту<small>письмо в мастерскую, нужен телефон</small></button>' +
+      '</div></div>' +
+      '<div class="as-copy" id="ordCopy"><span id="ordCopyNote"></span><textarea id="ordCopyText" readonly></textarea>' +
+      '<button type="button" id="ordCopyBtn">Скопировать текст заявки</button></div>' +
+      '<div class="as-links"><a href="tel:' + CFG.phone + '">Позвонить</a></div>' +
       '<p style="font-size:11px;color:#94a3b8;margin:0;text-align:center">' + CFG.address + '</p></div>';
-    document.getElementById('ordBtn').onclick = submitOrder;
+    var chEl = document.getElementById('ordCh');
+    document.getElementById('ordBtn').onclick = function () {
+      var on = !chEl.classList.contains('on');
+      chEl.classList.toggle('on', on);
+      this.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    Array.prototype.forEach.call(chEl.querySelectorAll('[data-ch]'), function (b) {
+      b.onclick = function () { submitOrder(b.getAttribute('data-ch'), b); };
+    });
+    document.getElementById('ordCopyBtn').onclick = function () {
+      var ta = document.getElementById('ordCopyText');
+      copyText(ta.value, function (ok) { this.textContent = ok ? 'Скопировано ✓' : 'Выделите текст и скопируйте вручную'; }.bind(this));
+      ta.focus(); ta.select();
+    };
   }
 
   function solutionText() {
@@ -791,24 +827,96 @@ var CFG = {
     return parts.join('\n');
   }
 
-  function submitOrder() {
+  /* Полный текст заявки: подбор + имя и телефон — он же уходит в Viber / Telegram / бот / почту */
+  function orderMessage(nm, phone) {
+    var parts = ['Здравствуйте! Заявка с сайта nomo.by (ИИ-ассистент).', '', solutionText()];
+    if (nm || phone) parts.push('', 'Контакты клиента:' + (nm ? ' ' + nm : '') + (phone ? ', тел. ' + phone : ''));
+    return parts.join('\n');
+  }
+
+  function copyText(text, cb) {
+    function legacy() {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      cb(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { cb(true); }, legacy);
+    } else legacy();
+  }
+
+  function openExternal(url, sameTab) {
+    if (sameTab) {
+      // viber:// открывается во внешнем приложении; из iframe-окна ассистента — через верхнее окно
+      try { (window.top || window).location.href = url; } catch (e) { window.location.href = url; }
+    } else {
+      var w = window.open(url, '_blank', 'noopener');
+      if (!w) { try { (window.top || window).location.href = url; } catch (e) { window.location.href = url; } }
+    }
+  }
+
+  function logChannelLead(channel, nm, phone, msg) {
+    if (!nm && !phone) return;
+    try {
+      fetch(CFG.ai, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ action: 'order', channel: channel, name: nm, phone: phone, message: msg,
+          service: 'Подбор оснастки: ' + solution.kindLabel + ' ' + (solution.size || '') })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function submitOrder(channel, btn) {
+    if (!solution) { say('Сначала подберём решение — тогда будет что отправлять.'); return; }
     var phone = document.getElementById('ordPhone').value.trim();
     var nm = document.getElementById('ordName').value.trim();
-    if (!phone) { say('Оставьте телефон — иначе не сможем связаться по заказу.'); return; }
-    fetch(CFG.leads, {
+    var msg = orderMessage(nm, phone);
+    var copyBox = document.getElementById('ordCopy');
+
+    /* Viber / Telegram: открываем чат, текст заявки подставляем в сообщение (и копируем в буфер) */
+    if (channel === 'viber' || channel === 'telegram') {
+      var enc = encodeURIComponent(msg);
+      copyText(msg, function (ok) {
+        document.getElementById('ordCopyText').value = msg;
+        document.getElementById('ordCopyNote').textContent = ok
+          ? 'Текст заявки скопирован. Если он не появился в окне чата сам — вставьте его (Ctrl+V / «Вставить») и отправьте.'
+          : 'Если текст не появился в окне чата сам — скопируйте его отсюда и отправьте в чат.';
+        document.getElementById('ordCopyBtn').textContent = 'Скопировать текст заявки';
+        copyBox.classList.add('on');
+      });
+      if (channel === 'viber') openExternal(CFG.viber + '&draft=' + enc, true);
+      else openExternal(CFG.telegram + (CFG.telegram.indexOf('?') === -1 ? '?' : '&') + 'text=' + enc, false);
+      logChannelLead(channel, nm, phone, msg);
+      toParent('order');
+      say('Открываю ' + (channel === 'viber' ? 'Viber' : 'Telegram') + ': заявка с макетом подставлена в сообщение — осталось нажать «Отправить». Если чат не открылся, текст заявки — под кнопками, его можно скопировать.');
+      return;
+    }
+
+    /* Telegram-бот сайта / e-mail: отправляем с нашей стороны */
+    if (!phone) { say('Оставьте телефон — иначе не сможем связаться по заказу.'); document.getElementById('ordPhone').focus(); return; }
+    var all = document.querySelectorAll('#ordCh [data-ch]');
+    Array.prototype.forEach.call(all, function (x) { x.disabled = true; });
+    fetch(CFG.ai, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: nm, phone: phone, contactType: 'form',
-        service: 'Подбор оснастки: ' + solution.kindLabel + ' ' + solution.size,
-        message: solutionText(), sourcePage: 'assistant.html'
-      })
+      body: JSON.stringify({ action: 'order', channel: channel, name: nm, phone: phone, message: solutionText(),
+        service: 'Подбор оснастки: ' + solution.kindLabel + ' ' + (solution.size || '') })
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.ok) {
         toParent('order');
-        say('Заявка принята. Свяжемся, попросим документы, подготовим эскиз на согласование — и только после вашего согласия изготовим. Быстрее будет, если сразу пришлёте фото свидетельства в Telegram.');
-      } else throw new Error('bad');
+        copyBox.classList.remove('on');
+        document.getElementById('ordCh').classList.remove('on');
+        say('Заявка отправлена ' + (channel === 'bot' ? 'менеджеру в Telegram' : 'на почту') + '. Свяжемся, попросим документы, подготовим эскиз на согласование — и только после вашего согласия изготовим. Быстрее будет, если сразу пришлёте фото свидетельства в Telegram.');
+      } else {
+        say((d && d.error) || ('Не удалось отправить. Выберите другой способ или позвоните: ' + CFG.phoneLabel));
+      }
     }).catch(function () {
-      say('Не удалось отправить автоматически. Позвоните: ' + CFG.phoneLabel + ' или напишите в Viber/Telegram, приложив описание макета.');
+      say('Не удалось отправить автоматически. Выберите другой способ (Viber / Telegram / почта) или позвоните: ' + CFG.phoneLabel + '.');
+    }).then(function () {
+      Array.prototype.forEach.call(all, function (x) { x.disabled = false; });
     });
   }
 
@@ -1063,9 +1171,23 @@ var CFG = {
 
   fetch(CFG.ai + '?action=status').then(function (r) { return r.json(); }).then(function (d) {
     aiReady = !!(d && d.ai);
+    if (d && d.widget === false) { disableAgentPage(d.contacts); return; }
     var b = document.getElementById('aiBadge');
     if (b && aiReady) b.hidden = false;
   }).catch(function () { aiReady = false; });
+
+  /* ИИ-агент отключён владельцем в админке: страница не работает как чат */
+  function disableAgentPage(c) {
+    c = c || {};
+    var w = document.querySelector('.as-wrap');
+    if (!w) return;
+    w.innerHTML = '<h1 style="margin:4px 0 8px;font-size:22px">Подбор онлайн временно недоступен</h1>' +
+      '<p style="color:#475569;font-size:14px;line-height:1.6">Подберём печать, штамп или оснастку лично: ' +
+      '<a href="tel:' + xml(c.phone || CFG.phone) + '" style="color:#2563eb;font-weight:700">' + xml(c.phoneText || CFG.phoneLabel) + '</a> ' +
+      '(Viber, Telegram), ' + xml(c.address || CFG.address) + '.</p>' +
+      '<p><a href="index.html" target="_top" style="color:#2563eb;font-weight:700">← На главную</a></p>';
+    toParent('close');
+  }
 
   start();
   toParent('ready');

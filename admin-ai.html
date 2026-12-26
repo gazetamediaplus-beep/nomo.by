@@ -50,6 +50,11 @@
   .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
   .toast { position:fixed; right:16px; bottom:16px; background:#0f172a; color:#fff; padding:11px 16px; border-radius:10px; font-size:13.5px; font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50; }
   .toast.on { opacity:1; }
+  .wcard { display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .wcard.on { border-color:#bbf7d0; background:#f0fdf4; } .wcard.off { border-color:#fecaca; background:#fef2f2; }
+  .wbtn { padding:10px 18px; font-size:14px; }
+  .wbtn.turnoff { background:#dc2626; border-color:#dc2626; color:#fff; } .wbtn.turnoff:hover { background:#b91c1c; }
+  .wbtn.turnon { background:#16a34a; border-color:#16a34a; color:#fff; } .wbtn.turnon:hover { background:#15803d; }
   .un { border-top:1px solid var(--bd); padding:8px 0; font-size:13px; } .un small { color:var(--mut); display:block; }
 </style>
 </head>
@@ -65,6 +70,15 @@
   </div>
 
   <div id="app" hidden>
+    <!-- ИИ-агент на сайте: быстрый переключатель -->
+    <div class="card wcard on" id="wCard">
+      <div>
+        <h2 style="margin-bottom:2px">ИИ-агент на сайте: <span id="wState">…</span></h2>
+        <p class="sub" style="margin:0">Иконка агента внизу справа, его окно и ссылки «Подобрать печать» на всех страницах. Если отключить — посетители агента не увидят (настройки, ключ и знания сохранятся).</p>
+      </div>
+      <button type="button" class="wbtn" id="wBtn">…</button>
+    </div>
+
     <!-- Статус -->
     <div class="card">
       <div class="status">
@@ -243,6 +257,11 @@ function fmtDate(s) { try { return new Date(s).toLocaleString('ru-RU'); } catch 
 
 function applyState(st) {
   STATE = st; var c = st.config;
+  var wOn = c.widgetEnabled !== false;
+  $('wCard').className = 'card wcard ' + (wOn ? 'on' : 'off');
+  $('wState').textContent = wOn ? 'показывается' : 'ОТКЛЮЧЁН';
+  $('wBtn').textContent = wOn ? 'Отключить ИИ-агента на сайте' : 'Включить ИИ-агента на сайте';
+  $('wBtn').className = 'wbtn ' + (wOn ? 'turnoff' : 'turnon');
   $('provider').value = c.provider; $('model').value = c.model || ''; $('baseUrl').value = c.baseUrl || '';
   $('enabled').checked = !!c.enabled; $('notifyTelegram').checked = !!c.notifyTelegram;
   $('temperature').value = c.temperature; $('maxTokens').value = c.maxTokens; $('dailyLimit').value = c.dailyLimit;
@@ -289,6 +308,17 @@ function collect(extra) {
   for (var k in (extra || {})) body[k] = extra[k];
   return body;
 }
+
+$('wBtn').onclick = function () {
+  var want = !(STATE && STATE.config.widgetEnabled !== false), btn = this;
+  busy(btn, true, 'Сохраняю…');
+  call('POST', { action: 'set_widget', enabled: want }).then(function (st) {
+    busy(btn, false);
+    if (!st.ok) { toast(st.error || 'Не удалось сохранить'); return; }
+    applyState(st);
+    toast(want ? 'ИИ-агент снова показывается на сайте' : 'ИИ-агент отключён и скрыт на сайте');
+  }).catch(function () { busy(btn, false); toast('Нет связи с сервером'); });
+};
 
 function load() {
   if (!TOKEN) { $('login').hidden = false; $('app').hidden = true; return; }
