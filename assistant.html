@@ -59,6 +59,34 @@
   .as-field label { display:block; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#94a3b8; margin-bottom:3px; }
   .as-field input { width:100%; padding:9px 11px; border:1px solid #e2e8f0; border-radius:9px; font-size:14px; font-family:inherit; }
 
+
+  /* ИИ-ассистент: бейдж, индикатор набора, карточки предложений, вопрос менеджеру */
+  .as-ai { display:inline-block; font-size:10px; font-weight:800; background:#dcfce7; color:#15803d; border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:middle; }
+  .as-ai[hidden] { display:none; }
+  .as-typing { display:flex; gap:4px; padding:14px 16px; }
+  .as-typing i { width:7px; height:7px; border-radius:50%; background:#94a3b8; animation:asb 1s infinite ease-in-out; }
+  .as-typing i:nth-child(2) { animation-delay:.15s; } .as-typing i:nth-child(3) { animation-delay:.3s; }
+  @keyframes asb { 0%,80%,100% { opacity:.3; transform:translateY(0); } 40% { opacity:1; transform:translateY(-3px); } }
+  .as-offers { align-self:stretch; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:12px; font-size:13px; color:#334155; }
+  .as-oh { font-weight:800; color:#0f172a; margin:0 0 8px; }
+  .as-paints { display:grid; grid-template-columns:repeat(auto-fill,minmax(105px,1fr)); gap:8px; }
+  .as-paint { display:flex; flex-direction:column; gap:2px; text-decoration:none; color:#0f172a; border:1px solid #e2e8f0; border-radius:12px; padding:6px; background:#fff; text-align:center; }
+  .as-paint:hover { border-color:#93c5fd; }
+  .as-paint img { width:100%; height:84px; object-fit:contain; }
+  .as-paint b { font-size:12px; } .as-paint span { font-size:13px; font-weight:800; color:#1d4ed8; }
+  .as-svc { margin-top:8px; border:1px solid #bbf7d0; background:#f0fdf4; color:#14532d; border-radius:12px; padding:9px 11px; line-height:1.5; }
+  .as-svc.b { border-color:#bfdbfe; background:#eff6ff; color:#1e3a8a; }
+  .as-svc div { font-size:12.5px; margin-top:2px; opacity:.92; }
+  .as-pads summary { cursor:pointer; font-weight:700; color:#2563eb; margin-top:10px; }
+  .as-pads table { width:100%; border-collapse:collapse; margin-top:6px; font-size:12px; }
+  .as-pads td, .as-pads th { border-bottom:1px solid #f1f5f9; padding:4px 6px; text-align:left; }
+  .as-pads p { margin:6px 0 0; font-size:12px; color:#64748b; }
+  .as-mgr { align-self:stretch; background:#fffbeb; border:1px solid #fde68a; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:7px; font-size:13px; color:#78350f; }
+  .as-mgr p { margin:0; line-height:1.5; }
+  .as-mgr input { padding:9px 11px; border:1px solid #e2e8f0; border-radius:9px; font-size:14px; font-family:inherit; width:100%; }
+  .as-mgr .m-send { padding:10px; border:0; border-radius:10px; background:#2563eb; color:#fff; font-weight:700; cursor:pointer; font-family:inherit; }
+  .as-mgr .m-send[disabled] { opacity:.6; }
+
   /* Режим встраивания (assistant.html?embed=1 — открывается в модалке виджета) */
   html.as-embed body { background:#fff; }
   html.as-embed .as-wrap { max-width:none; padding:8px 10px 14px; }
@@ -85,7 +113,7 @@
   <div class="as-grid">
     <div class="as-card">
       <div class="as-head">
-        <b>Диалог подбора</b>
+        <b>Диалог подбора <span class="as-ai" id="aiBadge" hidden title="Ответы даёт нейросеть по данным сайта">ИИ</span></b>
         <button type="button" class="as-btn" id="restartBtn" style="padding:7px 12px;font-size:12px">Начать заново</button>
       </div>
       <div class="as-chat" id="chat"></div>
@@ -118,12 +146,14 @@
  * образцы эскизов берутся из images/escizy/escizy.json, заявка уходит
  * в api/leads.php (файл из пакета обновления).
  *
- * Опционально: если у вас поднята ИИ-панель с DeepSeek/Qwen, впишите её
- * адрес в AI_ENDPOINT — ассистент начнёт понимать сложные формулировки.
+ * ИИ: ключ DeepSeek/Qwen вписывается в админке (вкладка «ИИ-ассистент»).
+ * Страница обращается к api/ai-assistant.php: если ИИ подключён — нейросеть
+ * отвечает на вопросы по данным сайта, понимает свободную речь и заполняет
+ * ответы шаблона; если нет (или сервер ИИ недоступен) — работает встроенный разбор.
  *
  * ⚙️ ЦВЕТА И ЦЕНЫ — в объекте CFG ниже. Меняйте под свой прайс.
  */
-var AI_ENDPOINT = '';
+var AI_ENDPOINT = 'api/ai-assistant.php';
 
 var CFG = {
   phone: '+375292243243',
@@ -133,12 +163,13 @@ var CFG = {
   email: 'gazeta_media@mail.ru',
   address: 'Берёза, ул. В. Ленина, 66, ТЦ «7Небо», оф. 334',
   leads: 'api/leads.php',
+  ai: 'api/ai-assistant.php',
   samples: 'images/escizy/escizy.json',
   inkSurcharge: 15,
   prices: {
     seal: 'от 85 BYN', kopia: 'от 40 BYN',
     stamps: { '38×14 мм': '35 BYN', '47×18 мм': '40 BYN', '59×23 мм': '45 BYN', '60×40 мм': '72 BYN', '75×37 мм': '75 BYN' },
-    clishe: 'от 25 BYN', tooling: 'от 20 BYN', pad: 'от 15 BYN', ink: 'от 15 BYN',
+    clishe: 'от 25 BYN', tooling: 'от 20 BYN', pad: 'от 15 BYN', ink: '5 BYN (заправка)',
     poly: { card: 'от 23 BYN', flyer: 'от 5 BYN', booklet: 'от 5 BYN', photo: 'от 0.50 BYN/шт', print: 'от 0.20 BYN/стр.' }
   },
   inks: [
@@ -162,6 +193,7 @@ var CFG = {
       inksEl = document.getElementById('inks'), samplesEl = document.getElementById('samples');
 
   var answers = {}, solution = null, edit = null, inkId = 'blue', samples = [], applied = null, busy = false;
+  var history = [], aiReady = null, offersShown = false, offersCache = null, typingEl = null;
 
   /* --- режим встраивания и связь с assistant-widget.js --- */
   if (/[?&]embed=1/.test(location.search)) {
@@ -180,9 +212,7 @@ var CFG = {
     text = String(text || '').trim();
     if (!text || busy) return;
     say(text, 'user');
-    var step = nextStep();
-    if (step && !step.o) { answers[step.id] = text; advance(); return; }
-    applyFree(text);
+    processText(text);
   }
   window.addEventListener('message', function (e) {
     var d = e.data;
@@ -285,6 +315,12 @@ var CFG = {
       b.onclick = function () { choose(opt[0], opt[1]); };
       chipsEl.appendChild(b);
     });
+    if ((answers.intent === 'ink' || answers.intent === 'pad') && step.id !== 'intent') {
+      var fin = document.createElement('button');
+      fin.type = 'button'; fin.className = 'as-chip'; fin.innerHTML = 'Показать решение сейчас<small>без лишних вопросов</small>';
+      fin.onclick = function () { say('Показать решение сейчас', 'user'); chipsEl.innerHTML = ''; renderSolution(); };
+      chipsEl.appendChild(fin);
+    }
     if (step.inp === 'optional') {
       var sk = document.createElement('button');
       sk.type = 'button'; sk.className = 'as-chip'; sk.textContent = 'Пропустить';
@@ -310,6 +346,7 @@ var CFG = {
     say(label, 'user');
     answers[step.id] = value;
     if (step.id === 'inkColor') inkId = value;
+    if (step.id === 'intent' && (value === 'ink' || value === 'pad') && !offersShown) { introduceOffers(); return; }
     advance();
   }
 
@@ -484,9 +521,11 @@ var CFG = {
       if (sur) wy.push('Цвет «' + c.label.toLowerCase() + '» — ' + CFG.inkSurcharge + ' BYN сверх цены: меняем краску и подушку.');
       wr.push('Пришлите фото оснастки и текущего оттиска в Telegram ' + '@brendmedia или принесите к нам — точно определим размер, крепление и тип краски.');
       wr.push(CFG.disclaimer);
-      return { intent: intent, kindLabel: (KL[kind] || 'Изделие') + ' — ' + (intent === 'clishe' ? 'клише' : intent === 'tooling' ? 'оснастка' : intent === 'pad' ? 'подушка' : 'краска'),
+      var unknownKind = (intent === 'ink' || intent === 'pad') && (!answers.kind || answers.kind === 'help');
+      return { intent: intent, kindLabel: unknownKind ? (intent === 'ink' ? 'Заправка подушки оригинальной краской' : 'Подушка: замена или восстановление')
+          : (KL[kind] || 'Изделие') + ' — ' + (intent === 'clishe' ? 'клише' : intent === 'tooling' ? 'оснастка' : intent === 'pad' ? 'подушка' : 'краска'),
         shape: sm ? sm.shape : (kind === 'seal' || kind === 'doctor' ? 'round' : 'rect'),
-        size: sm ? sm.size : (kind === 'seal' ? 'Ø40 мм' : '47×18 мм'), tooling: toolingText(intent),
+        size: unknownKind ? '' : (sm ? sm.size : (kind === 'seal' ? 'Ø40 мм' : '47×18 мм')), tooling: toolingText(intent),
         price: withInk(base), priceBase: base, priceNote: 'без НДС, точно — по фото оснастки и размеру',
         inkLabel: c.label, sur: sur, timeline: timeline(intent === 'ink' || intent === 'pad' ? 'в офисе 20–40 минут' : ''),
         lines: sm ? sm.lines : [], top: sm ? sm.topArc : '', bot: sm ? sm.bottomArc : '', center: sm ? sm.centerLines : [],
@@ -579,6 +618,9 @@ var CFG = {
     say('Готово. Справа — **предварительный макет** и ближайший образец эскиза; там же цена, срок, цвет и список документов.');
     say('Обратите внимание: **макет предварительный**. Когда вы принесёте документы или пришлёте их в Telegram / на e-mail, мы подготовим эскиз по точным данным и пришлём его на согласование. Изготавливаем только после вашего согласия.');
     renderChips(null);
+    if (answers.intent === 'ink' || answers.intent === 'pad') {
+      loadOffers().then(function (o) { if (o) renderOffers(o, true); });
+    }
   }
 
   function renderInks() {
@@ -712,7 +754,7 @@ var CFG = {
     solutionEl.innerHTML =
       '<h2 style="margin-top:18px">Подобранное решение</h2>' +
       '<p style="margin:0;font-size:11px;font-weight:800;text-transform:uppercase;color:#94a3b8">' + xml(IL[solution.intent] || '') + '</p>' +
-      '<p style="margin:4px 0 0;font-weight:800;font-size:15px">' + xml(solution.kindLabel) + ', клише ' + xml(solution.size) + '</p>' +
+      '<p style="margin:4px 0 0;font-weight:800;font-size:15px">' + xml(solution.kindLabel) + (solution.size ? ', клише ' + xml(solution.size) : '') + '</p>' +
       '<p style="margin:4px 0 0;color:#475569;font-size:13px">' + xml(solution.tooling) + '</p>' +
       '<div class="as-row"><div class="as-stat"><small>Цена</small><b>' + xml(price) + '</b><div style="font-size:11px;color:#64748b">' + xml(solution.priceNote) + '</div></div>' +
       '<div class="as-stat g"><small>Срок</small><b style="font-size:12.5px">' + xml(solution.timeline) + '</b></div></div>' +
@@ -734,7 +776,7 @@ var CFG = {
   function solutionText() {
     var s = solution, c = ink();
     var parts = ['Подбор на сайте (ассистент):', 'Назначение: ' + (IL[s.intent] || ''),
-      'Что подобрано: ' + s.kindLabel + ', клише ' + s.size, 'Оснастка: ' + s.tooling,
+      'Что подобрано: ' + s.kindLabel + (s.size ? ', клише ' + s.size : ''), 'Оснастка: ' + s.tooling,
       'Цвет: ' + c.label + (c.sur ? ' (+' + CFG.inkSurcharge + ' BYN)' : ' (синий, входит в цену)'),
       'Цена ориентировочно: ' + (c.sur ? s.priceBase + ' + ' + CFG.inkSurcharge + ' BYN за цвет' : s.priceBase),
       'Срок: ' + s.timeline];
@@ -777,7 +819,83 @@ var CFG = {
     if (p.heard.length) say('Понял: ' + p.heard.join(', ') + '.');
     var step = nextStep();
     if (step && !step.o && !answers[step.id]) answers[step.id] = text;
+    if ((answers.intent === 'ink' || answers.intent === 'pad') && !offersShown) { introduceOffers(); return; }
     advance();
+  }
+
+  /* ================= ИИ-ассистент: DeepSeek / Qwen через api/ai-assistant.php ================= */
+
+  function isQuestion(t) {
+    t = String(t).trim().toLowerCase();
+    return t.indexOf('?') !== -1 ||
+      /^(а\s+)?(как|какой|какая|какие|какое|каком|сколько|почему|зачем|можно|можете|можно ли|есть ли|есть|нужно ли|нужна ли|обязательно|что такое|что|чем|когда|где|подскажите|расскажите|объясните|скажите)(\s|$)/.test(t);
+  }
+
+  function showTyping() {
+    hideTyping();
+    typingEl = document.createElement('div');
+    typingEl.className = 'as-msg bot as-typing';
+    typingEl.innerHTML = '<i></i><i></i><i></i>';
+    chatEl.appendChild(typingEl);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+  function hideTyping() { if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; }
+
+  function askAI(text, onDone) {
+    var step = nextStep();
+    busy = true; showTyping();
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 50000);
+    fetch(AI_ENDPOINT, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
+      body: JSON.stringify({ action: 'chat', message: text, history: history.slice(-8), answers: answers, step: step ? step.q : '' })
+    }).then(function (r) { return r.json(); })
+      .then(function (d) { clearTimeout(timer); busy = false; hideTyping(); onDone(d); })
+      .catch(function () { clearTimeout(timer); busy = false; hideTyping(); onDone(null); });
+  }
+
+  /* Ввод клиента: ИИ (если подключён) или встроенный разбор */
+  function processText(text) {
+    var step = nextStep();
+    var textStep = step && !step.o;
+    if (!AI_ENDPOINT || aiReady === false || (textStep && !isQuestion(text))) { localFlow(text, step); return; }
+    askAI(text, function (d) {
+      if (!d || d.mode !== 'ai') {
+        if (d && d.reason === 'disabled') aiReady = false;
+        localFlow(text, step); return;
+      }
+      aiReady = true;
+      applyAI(d, text);
+    });
+  }
+
+  function localFlow(text, step) {
+    if (step && !step.o && !isQuestion(text)) { answers[step.id] = text; advance(); return; }
+    var p = parseFree(text);
+    var onlyCity = Object.keys(p.out).every(function (k) { return k === 'city' || k === 'urgency'; });
+    if ((!p.heard.length || (isQuestion(text) && onlyCity)) && (isQuestion(text) || !step)) {
+      say('На такой вопрос я не хочу отвечать наугад — точный ответ лучше уточнить у менеджера. Оставьте телефон, и вопрос придёт к нам в Telegram.');
+      showManagerBox(text);
+      if (step) renderChips(step);
+      return;
+    }
+    applyFree(text);
+  }
+
+  function applyAI(d, text) {
+    history.push({ role: 'user', content: text }, { role: 'assistant', content: d.reply || '' });
+    if (history.length > 16) history = history.slice(-16);
+    say(d.reply || 'Принял.');
+    var changed = false, got = d.answers || {};
+    for (var k in got) {
+      if (got.hasOwnProperty(k) && got[k] !== answers[k]) { answers[k] = got[k]; changed = true; if (k === 'inkColor') inkId = got[k]; }
+    }
+    if (d.offers && !Array.isArray(d.offers) && Object.keys(d.offers).length) renderOffers(d.offers);
+    if (d.needManager) showManagerBox(d.managerQuestion || text);
+    var now = nextStep();
+    if (!now) { if (!solution || changed) renderSolution(); return; }
+    if (changed) { advance(); }
+    else { say('Продолжим: ' + now.q); renderChips(now); inEl.placeholder = now.ph || 'Напишите или надиктуйте своими словами…'; }
   }
 
   function handleText() {
@@ -785,34 +903,121 @@ var CFG = {
     if (!text || busy) return;
     inEl.value = '';
     say(text, 'user');
-    var step = nextStep();
+    processText(text);
+  }
 
-    if (AI_ENDPOINT) {
-      busy = true;
-      fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'extract', text: text }) })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          busy = false;
-          if (d && d.answers && Object.keys(d.answers).length) {
-            for (var k in d.answers) answers[k] = d.answers[k];
-            if (d.understood && d.understood.length) say('Понял: ' + d.understood.join(', ') + '.');
-            if (step && !step.o && !answers[step.id]) answers[step.id] = text;
-            advance();
-          } else applyFree(text);
-        })
-        .catch(function () { busy = false; applyFree(text); });
-      return;
+  /* ---- карточки: краска с ценами, заправка, восстановление подушки ---- */
+  function loadOffers() {
+    if (offersCache) return Promise.resolve(offersCache);
+    return fetch(CFG.ai + '?action=offers&topics=paint,refill,restore,pads')
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.ok && d.offers) { offersCache = d.offers; return offersCache; } throw new Error('x'); })
+      .catch(function () {
+        // запасной путь: файл знаний, который сайт хранит в папке с образцами эскизов
+        return fetch('images/escizy/site-knowledge.json').then(function (r) { return r.json(); }).then(function (k) {
+          var sv = k.services || [], o = {};
+          o.paints = (k.paints || []).map(function (p) { return { name: p.name, price: p.priceText, image: p.image, url: p.url }; });
+          o.refill = sv.filter(function (x) { return x.kind === 'refill'; })[0];
+          o.restore = sv.filter(function (x) { return x.kind === 'restore'; });
+          offersCache = o; return o;
+        }).catch(function () { return null; });
+      });
+  }
+
+  function introduceOffers() {
+    offersShown = true;
+    chipsEl.innerHTML = '';
+    say('Вот что есть на сайте по краске, заправке и подушкам:');
+    loadOffers().then(function (o) {
+      if (o) renderOffers(o); else say('Цены на краску и заправку уточним у менеджера — позвоните или напишите нам.');
+      advance();
+    });
+  }
+
+  function contactLinks() {
+    return '<div class="as-links"><a href="tel:' + CFG.phone + '">Позвонить</a><a href="' + CFG.viber + '">Viber</a>' +
+      '<a href="' + CFG.telegram + '" target="_blank" rel="noopener">Telegram</a></div>';
+  }
+
+  function renderOffers(o, compact) {
+    offersShown = true;
+    var h = '';
+    if (o.paints && o.paints.length) {
+      h += '<div class="as-oh">🎨 Штемпельная краска на сайте</div><div class="as-paints">' +
+        o.paints.map(function (p) {
+          return '<a class="as-paint" href="' + xml(p.url) + '" target="_blank" rel="noopener">' +
+            (p.image ? '<img src="' + xml(p.image) + '" alt="' + xml(p.name) + '" loading="lazy">' : '') +
+            '<b>' + xml(p.name) + '</b><span>' + xml(p.price) + '</span></a>';
+        }).join('') + '</div>';
     }
+    if (o.refill) {
+      h += '<div class="as-svc"><b>🛠 ' + xml(o.refill.title) + ' — ' + xml(o.refill.price) + '</b>' +
+        (o.refill.note ? '<div>' + xml(o.refill.note) + '</div>' : '') + '</div>';
+    }
+    [].concat(o.restore || []).forEach(function (r) {
+      h += '<div class="as-svc b"><b>♻️ ' + xml(r.title) + ' — ' + xml(r.price) + '</b>' +
+        (r.note ? '<div>' + xml(r.note) + '</div>' : '') + '</div>';
+    });
+    if (!compact && o.pads && o.pads.length) {
+      h += '<details class="as-pads"><summary>Размеры оснасток и цены подушек (' + o.pads.length + ')</summary><table>' +
+        '<tr><th>Размер, мм</th><th>Модели</th><th>Новая подушка</th></tr>' +
+        o.pads.map(function (p) {
+          return '<tr><td>' + xml(p.size) + '</td><td>' + xml(p.models) + '</td><td>' + (p.newPad ? xml(p.newPad) : 'уточним') + '</td></tr>';
+        }).join('') + '</table><p>Старую подушку нужного размера можно восстановить (цена выше) — или заменить на новую. Принесите оснастку, подскажем на месте.</p></details>';
+    }
+    if (!h) return;
+    h += contactLinks();
+    var d = document.createElement('div');
+    d.className = 'as-offers';
+    d.innerHTML = h;
+    chatEl.appendChild(d);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
 
-    if (step && !step.o) { answers[step.id] = text; advance(); return; }
-    applyFree(text);
+  /* ---- вопрос без ответа в базе → менеджеру в Telegram ---- */
+  function answersContext() {
+    var lines = [];
+    for (var k in answers) {
+      if (!answers.hasOwnProperty(k) || !String(answers[k] || '').trim()) continue;
+      var v = k === 'intent' ? (IL[answers[k]] || answers[k]) : answers[k];
+      lines.push(k + ': ' + String(v).trim());
+    }
+    return lines.join('\n');
+  }
+
+  function showManagerBox(question) {
+    var d = document.createElement('div');
+    d.className = 'as-mgr';
+    d.innerHTML = '<b>Уточним у менеджера</b>' +
+      '<p>В базе сайта точного ответа нет. Оставьте телефон — менеджер получит ваш вопрос в Telegram и ответит в Telegram/Viber или перезвонит.</p>' +
+      '<input type="text" class="m-name" placeholder="Ваше имя"><input type="tel" class="m-phone" placeholder="Телефон *">' +
+      '<button type="button" class="m-send">Передать вопрос менеджеру</button>' + contactLinks();
+    chatEl.appendChild(d);
+    chatEl.scrollTop = chatEl.scrollHeight;
+    var btn = d.querySelector('.m-send');
+    btn.onclick = function () {
+      var phone = d.querySelector('.m-phone').value.trim();
+      if (!phone) { say('Оставьте телефон — иначе менеджеру некуда ответить.'); return; }
+      btn.disabled = true;
+      fetch(CFG.ai, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'escalate', question: question, phone: phone, name: d.querySelector('.m-name').value.trim(), context: answersContext() })
+      }).then(function (r) { return r.json(); }).then(function (r) {
+        if (r && r.ok) {
+          toParent('order');
+          d.innerHTML = '<b>✓ Вопрос передан менеджеру</b><p>Ответим в Telegram/Viber или перезвоним в рабочее время (' + xml('Пн–Пт 9:00–17:30') + ').</p>' + contactLinks();
+        } else throw new Error((r && r.error) || 'bad');
+      }).catch(function (e) {
+        btn.disabled = false;
+        say('Не удалось передать автоматически. Позвоните ' + CFG.phoneLabel + ' или напишите в Viber/Telegram.');
+      });
+    };
   }
 
   document.getElementById('sendBtn').onclick = handleText;
   inEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') handleText(); });
   document.getElementById('restartBtn').onclick = function () {
-    answers = {}; solution = null; edit = null; applied = null; inkId = 'blue';
+    answers = {}; solution = null; edit = null; applied = null; inkId = 'blue'; history = []; offersShown = false;
     chatEl.innerHTML = ''; chipsEl.innerHTML = ''; fieldsEl.innerHTML = ''; solutionEl.innerHTML = ''; samplesEl.innerHTML = '';
     previewEl.innerHTML = '<div class="as-empty">Здесь появится макет,<br>когда определимся с задачей</div>';
     start();
@@ -855,6 +1060,12 @@ var CFG = {
   }).catch(function () {
     samplesEl.innerHTML = '<p style="font-size:12px;color:#94a3b8">Не удалось загрузить images/escizy/escizy.json — проверьте путь к папке образцов</p>';
   });
+
+  fetch(CFG.ai + '?action=status').then(function (r) { return r.json(); }).then(function (d) {
+    aiReady = !!(d && d.ai);
+    var b = document.getElementById('aiBadge');
+    if (b && aiReady) b.hidden = false;
+  }).catch(function () { aiReady = false; });
 
   start();
   toParent('ready');

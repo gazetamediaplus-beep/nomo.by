@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ИИ-ассистент — админка nomo.by</title>
+<style>
+  :root { --bd:#e2e8f0; --txt:#0f172a; --mut:#64748b; --acc:#2563eb; --ok:#16a34a; --bad:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:#fff; font-size:14px; }
+  .wrap { padding: 4px 2px 60px; max-width: 980px; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  .sub { color: var(--mut); font-size: 13px; margin: 0 0 14px; line-height:1.5; }
+  .sub a, .help a { color: var(--acc); font-weight:600; }
+  button, input, select, textarea { font: inherit; }
+  button { padding:8px 13px; border:1px solid var(--bd); border-radius:8px; background:#fff; cursor:pointer; font-weight:600; }
+  button.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
+  button.dan { color:var(--bad); border-color:#fecaca; }
+  button:hover { background:#f1f5f9; } button.pri:hover { background:#1d4ed8; }
+  button[disabled] { opacity:.6; cursor:default; }
+  .card { border:1px solid var(--bd); border-radius:12px; padding:16px; margin-bottom:14px; background:#fff; }
+  .login { background:#f8fafc; border:1px solid var(--bd); border-radius:12px; padding:24px; text-align:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px; }
+  .fld { display:flex; flex-direction:column; gap:4px; }
+  .fld.full { grid-column:1/-1; }
+  label { font-size:12px; font-weight:600; color:var(--mut); }
+  input[type=text], input[type=password], input[type=number], select, textarea { padding:9px 10px; border:1px solid var(--bd); border-radius:8px; width:100%; background:#fff; }
+  textarea { resize:vertical; min-height:90px; line-height:1.45; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .chk { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--txt); font-weight:600; }
+  .chk input { width:18px; height:18px; margin:0; }
+  .pill { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; }
+  .pill.ok { background:#dcfce7; color:#15803d; } .pill.off { background:#f1f5f9; color:var(--mut); } .pill.bad { background:#fee2e2; color:#b91c1c; } .pill.warn { background:#fef3c7; color:#92400e; }
+  .status { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .help { font-size:13px; color:#334155; line-height:1.55; background:#f8fafc; border:1px solid var(--bd); border-radius:10px; padding:10px 14px; margin-top:10px; }
+  .help ol { margin:6px 0 0; padding-left:20px; } .help code { background:#e2e8f0; padding:1px 5px; border-radius:4px; font-size:12px; }
+  details summary { cursor:pointer; font-weight:700; color:var(--acc); margin-top:10px; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+  th { text-align:left; font-size:11.5px; color:var(--mut); padding:4px 6px; }
+  td { padding:4px 4px; vertical-align:top; }
+  td input, td select, td textarea { padding:7px 8px; }
+  td textarea { min-height:52px; }
+  .kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-top:10px; }
+  .kv div { background:#f8fafc; border:1px solid var(--bd); border-radius:10px; padding:8px 10px; }
+  .kv b { display:block; font-size:20px; } .kv span { font-size:11.5px; color:var(--mut); }
+  .out { white-space:pre-wrap; background:#0b1220; color:#e2e8f0; border-radius:10px; padding:12px; font-size:12.5px; margin-top:10px; line-height:1.5; max-height:340px; overflow:auto; }
+  .msg { font-size:13px; margin-top:8px; font-weight:600; }
+  .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  .toast { position:fixed; right:16px; bottom:16px; background:#0f172a; color:#fff; padding:11px 16px; border-radius:10px; font-size:13.5px; font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; z-index:50; }
+  .toast.on { opacity:1; }
+  .un { border-top:1px solid var(--bd); padding:8px 0; font-size:13px; } .un small { color:var(--mut); display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ИИ-ассистент (DeepSeek / Qwen)</h1>
+  <p class="sub">Подключите нейросеть к окну «ИИ-агент» на сайте: она отвечает клиентам по данным вашего сайта (товары, цены, оснастки, краски, заправка подушек), ведёт диалог по шаблону подбора и, если ответа нет в базе, передаёт вопрос вам в Telegram.</p>
+
+  <div id="login" class="login" hidden>
+    <b>Нужен вход в админку</b>
+    <p class="sub">Войдите в <a href="admin.html" target="_top">admin.html</a> и вернитесь на вкладку «ИИ-ассистент».</p>
+    <button type="button" id="retryBtn">Проверить снова</button>
+  </div>
+
+  <div id="app" hidden>
+    <!-- Статус -->
+    <div class="card">
+      <div class="status">
+        <b style="font-size:15px">Состояние:</b>
+        <span id="stState" class="pill off">—</span>
+        <span id="stInfo" style="color:var(--mut);font-size:13px"></span>
+      </div>
+      <div id="stErr" class="msg bad" hidden></div>
+    </div>
+
+    <!-- 1. Подключение -->
+    <div class="card">
+      <h2>1. Подключение нейросети</h2>
+      <p class="sub" style="margin-bottom:0">Ключ хранится только на вашем сервере в файле <code>data/ai-config.php</code> (в браузер он не отдаётся и в GitHub попадать не должен).</p>
+      <div class="grid">
+        <div class="fld"><label>Провайдер</label>
+          <select id="provider">
+            <option value="deepseek">DeepSeek (deepseek-chat) — рекомендуем</option>
+            <option value="qwen">Qwen — Alibaba Cloud (qwen-plus, международный)</option>
+            <option value="custom">Другая OpenAI-совместимая модель</option>
+          </select></div>
+        <div class="fld"><label>Ключ API <span id="keyHint" style="font-weight:500"></span></label>
+          <input type="password" id="apiKey" autocomplete="new-password" placeholder="sk-…  (вставьте ключ целиком)"></div>
+        <div class="fld"><label>Модель (необязательно)</label><input type="text" id="model" placeholder="deepseek-chat"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label class="chk"><input type="checkbox" id="enabled"> Включить ИИ в окне ассистента на сайте</label>
+        <label class="chk"><input type="checkbox" id="notifyTelegram"> Присылать мне в Telegram вопросы, на которые нет ответа</label>
+      </div>
+      <details>
+        <summary>Расширенные настройки</summary>
+        <div class="grid">
+          <div class="fld"><label>Адрес API (только для «другой модели» или прокси)</label><input type="text" id="baseUrl" placeholder="https://…/v1/chat/completions"></div>
+          <div class="fld"><label>Креативность ответа (0–1.2)</label><input type="number" id="temperature" step="0.1" min="0" max="1.2"></div>
+          <div class="fld"><label>Макс. длина ответа (токенов)</label><input type="number" id="maxTokens" min="200" max="3000"></div>
+          <div class="fld"><label>Лимит ответов ИИ в сутки (0 — без лимита)</label><input type="number" id="dailyLimit" min="0"></div>
+        </div>
+      </details>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="pri" id="saveBtn">Сохранить всё</button>
+        <button type="button" id="testBtn">Проверить подключение</button>
+        <button type="button" class="dan" id="clearKeyBtn">Удалить ключ</button>
+      </div>
+      <div id="testMsg" class="msg" hidden></div>
+
+      <details>
+        <summary>Где взять ключ (бесплатно / дёшево, из Беларуси)</summary>
+        <div class="help">
+          <b>DeepSeek</b> — сервис глобальный, из Беларуси доступен:
+          <ol>
+            <li>Откройте <a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a> и зарегистрируйтесь (e-mail).</li>
+            <li>Раздел <b>API keys → Create new API key</b>, скопируйте ключ (показывается один раз).</li>
+            <li>Для работы нужен небольшой положительный баланс (Top up): ответ ассистента стоит доли копейки.</li>
+            <li>Вставьте ключ выше, выберите «DeepSeek», нажмите «Проверить подключение», затем «Сохранить».</li>
+          </ol>
+          <b style="display:block;margin-top:10px">Qwen (запасной вариант)</b>
+          <ol>
+            <li><a href="https://www.alibabacloud.com/product/modelstudio" target="_blank" rel="noopener">Alibaba Cloud Model Studio</a> → берите <b>международный регион (Singapore / intl)</b>, не китайский.</li>
+            <li>API-KEY → создать ключ; вставьте сюда, провайдер «Qwen».</li>
+          </ol>
+          <p style="margin:10px 0 0">Ключ можно задать и без админки — переменной окружения сервера <code>DEEPSEEK_API_KEY</code> или <code>DASHSCOPE_API_KEY</code>.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- 2. Анализ сайта -->
+    <div class="card">
+      <h2>2. Анализ сайта и база знаний</h2>
+      <p class="sub" style="margin-bottom:0">Ассистент изучает ваш сайт: товары и цены, каталог оснасток, краски, примеры работ и сроки, образцы эскизов, страницы «Полезно» и «Контакты». Результат сохраняется в папке с образцами — <code>images/escizy/site-knowledge.json</code>. Запускайте после изменения товаров и цен (при сохранении настроек обновляется само).</p>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="pri" id="analyzeBtn">Проанализировать сайт</button>
+        <a id="kLink" href="images/escizy/site-knowledge.json" target="_blank" rel="noopener" style="font-size:13px;color:var(--acc);font-weight:600" hidden>Открыть файл знаний</a>
+        <span id="kMeta" style="color:var(--mut);font-size:13px"></span>
+      </div>
+      <div class="kv" id="kStats"></div>
+      <div id="kWarn" class="msg bad" hidden></div>
+    </div>
+
+    <!-- 3. Услуги -->
+    <div class="card">
+      <h2>3. Услуги, цены и дополнительные сведения</h2>
+      <p class="sub">Это то, что ассистент знает «от вас лично». Типы: <b>Заправка</b> — услуга заправки подушки (показывается карточкой вместе с красками); <b>Восстановление</b> — восстановление старой подушки (можно добавить несколько строк по размерам); <b>Справка</b> — прочие цены и условия.</p>
+      <table>
+        <thead><tr><th style="width:130px">Тип</th><th>Название услуги</th><th style="width:130px">Цена</th><th>Пояснение</th><th style="width:36px"></th></tr></thead>
+        <tbody id="svcBody"></tbody>
+      </table>
+      <div class="row" style="margin-top:10px"><button type="button" id="addSvcBtn">+ Добавить строку</button></div>
+      <div class="grid">
+        <div class="fld full"><label>Дополнительные сведения для ассистента (акции, правила, ответы на частые вопросы) — они важнее остальной базы</label>
+          <textarea id="notes" placeholder="Например: Заправку подушек делаем в день обращения. Скидка 10% постоянным клиентам. Доставка по Берёзе бесплатно от 50 BYN."></textarea></div>
+      </div>
+      <details>
+        <summary>Контакты, которые ассистент называет клиентам</summary>
+        <div class="grid" id="contactsGrid"></div>
+      </details>
+    </div>
+
+    <!-- 4. Пробный вопрос -->
+    <div class="card">
+      <h2>4. Пробный вопрос ассистенту</h2>
+      <div class="row" style="margin-top:8px">
+        <input type="text" id="askText" style="flex:1;min-width:220px" placeholder="Например: подушка плохо печатает, сколько стоит заправить?">
+        <button type="button" class="pri" id="askBtn">Спросить</button>
+      </div>
+      <div id="askOut" class="out" hidden></div>
+      <p class="sub" style="margin:8px 0 0">Сначала сохраните настройки. Ответ приходит так же, как клиенту в окне ассистента.</p>
+    </div>
+
+    <!-- 5. Журнал -->
+    <div class="card">
+      <h2>5. Вопросы без ответа</h2>
+      <p class="sub" style="margin-bottom:0">Сюда попадают вопросы клиентов, на которые ИИ не нашёл ответа в базе. Добавьте ответ в «Дополнительные сведения» выше — и ассистент научится.</p>
+      <div id="unList"></div>
+      <div class="row" style="margin-top:8px"><button type="button" id="clearUnBtn">Очистить журнал</button></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var TOKEN = '';
+try { TOKEN = localStorage.getItem('bm_admin_token') || ''; } catch (e) { TOKEN = ''; }
+var STATE = null, SERVICES = [], CONTACTS = {};
+var $ = function (id) { return document.getElementById(id); };
+
+function esc(s) { var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
+function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 2400); }
+function call(method, body) {
+  return fetch('api/ai-admin.php', {
+    method: method, headers: { 'X-Admin-Token': TOKEN, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
+}
+function busy(btn, on, txt) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = txt; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; }
+
+var KIND_LABELS = { refill: 'Заправка', restore: 'Восстановление', info: 'Справка' };
+var CONTACT_LABELS = { phoneText: 'Телефон (как показывать)', phone: 'Телефон для набора (+375…)', telegram: 'Ссылка Telegram', viber: 'Ссылка Viber', email: 'E-mail', address: 'Адрес', hours: 'Режим работы' };
+
+function renderServices() {
+  var h = '';
+  SERVICES.forEach(function (s, i) {
+    h += '<tr data-i="' + i + '">' +
+      '<td><select data-f="kind">' + Object.keys(KIND_LABELS).map(function (k) { return '<option value="' + k + '"' + (s.kind === k ? ' selected' : '') + '>' + KIND_LABELS[k] + '</option>'; }).join('') + '</select></td>' +
+      '<td><input type="text" data-f="title" value="' + esc(s.title) + '"></td>' +
+      '<td><input type="text" data-f="price" value="' + esc(s.price) + '" placeholder="5 BYN"></td>' +
+      '<td><textarea data-f="note">' + esc(s.note) + '</textarea></td>' +
+      '<td><button type="button" class="dan" data-del="' + i + '" title="Удалить" style="padding:6px 9px">×</button></td></tr>';
+  });
+  $('svcBody').innerHTML = h || '<tr><td colspan="5" style="color:var(--mut);padding:14px">Нет строк. Добавьте услугу.</td></tr>';
+}
+function readServices() {
+  var rows = $('svcBody').querySelectorAll('tr[data-i]');
+  Array.prototype.forEach.call(rows, function (tr) {
+    var i = +tr.getAttribute('data-i');
+    Array.prototype.forEach.call(tr.querySelectorAll('[data-f]'), function (el) { SERVICES[i][el.getAttribute('data-f')] = el.value; });
+  });
+}
+$('svcBody').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-del]'); if (!b) return;
+  readServices(); SERVICES.splice(+b.getAttribute('data-del'), 1); renderServices();
+});
+$('addSvcBtn').onclick = function () { readServices(); SERVICES.push({ id: '', kind: 'info', title: '', price: '', note: '' }); renderServices(); };
+
+function renderContacts() {
+  var h = '';
+  Object.keys(CONTACT_LABELS).forEach(function (k) {
+    h += '<div class="fld"><label>' + CONTACT_LABELS[k] + '</label><input type="text" data-c="' + k + '" value="' + esc(CONTACTS[k] || '') + '"></div>';
+  });
+  $('contactsGrid').innerHTML = h;
+}
+function readContacts() {
+  Array.prototype.forEach.call($('contactsGrid').querySelectorAll('[data-c]'), function (el) { CONTACTS[el.getAttribute('data-c')] = el.value; });
+}
+
+function fmtDate(s) { try { return new Date(s).toLocaleString('ru-RU'); } catch (e) { return s; } }
+
+function applyState(st) {
+  STATE = st; var c = st.config;
+  $('provider').value = c.provider; $('model').value = c.model || ''; $('baseUrl').value = c.baseUrl || '';
+  $('enabled').checked = !!c.enabled; $('notifyTelegram').checked = !!c.notifyTelegram;
+  $('temperature').value = c.temperature; $('maxTokens').value = c.maxTokens; $('dailyLimit').value = c.dailyLimit;
+  $('notes').value = c.notes || ''; $('apiKey').value = '';
+  $('keyHint').textContent = c.hasKey ? '(сохранён: ' + c.apiKeyMasked + (c._keyFromEnv ? ', из переменной окружения' : '') + '; оставьте пустым, чтобы не менять)' : '(не задан)';
+  $('model').placeholder = (st.providers[c.provider] && st.providers[c.provider].model) || 'название модели';
+  SERVICES = (c.services || []).map(function (s) { return Object.assign({}, s); }); renderServices();
+  CONTACTS = Object.assign({}, c.contacts || {}); renderContacts();
+
+  var pill = $('stState'), info = $('stInfo');
+  if (st.ready) { pill.className = 'pill ok'; pill.textContent = 'ИИ подключён'; }
+  else if (c.hasKey && !c.enabled) { pill.className = 'pill warn'; pill.textContent = 'Ключ есть, но ИИ выключен'; }
+  else { pill.className = 'pill off'; pill.textContent = 'ИИ не подключён — работает встроенный разбор'; }
+  var lt = c.lastTest, parts = [];
+  parts.push(st.effective.label + ' · ' + st.effective.model);
+  if (lt) parts.push('проверка ' + fmtDate(lt.at) + ': ' + (lt.ok ? 'успешно, ' + lt.ms + ' мс' : 'ошибка'));
+  parts.push('сегодня ответов ИИ: ' + (st.usage.count || 0) + (c.dailyLimit ? ' из ' + c.dailyLimit : ''));
+  info.textContent = parts.join(' · ');
+  var er = $('stErr');
+  if (st.lastError && st.lastError.error) { er.hidden = false; er.textContent = 'Последняя ошибка при ответе клиенту (' + fmtDate(st.lastError.at) + '): ' + st.lastError.error; } else er.hidden = true;
+
+  var k = st.knowledge;
+  if (k) {
+    $('kLink').hidden = false; $('kLink').href = k.path;
+    $('kMeta').textContent = 'Обновлено ' + fmtDate(k.generatedAt) + ' · ' + k.path + ' · ' + Math.round(k.bytes / 1024) + ' КБ';
+    var L = { products: 'товаров', paints: 'красок', catalog: 'оснасток в каталоге', pads: 'размеров подушек', works: 'примеров работ', samples: 'образцов эскизов', pages: 'страниц', faq: 'вопросов-ответов' };
+    $('kStats').innerHTML = Object.keys(L).map(function (x) { return '<div><b>' + ((k.stats || {})[x] || 0) + '</b><span>' + L[x] + '</span></div>'; }).join('');
+    var w = $('kWarn');
+    if (k.path.indexOf('images/escizy') !== 0) { w.hidden = false; w.textContent = 'Папка images/escizy недоступна для записи — файл знаний сохранён в ' + k.path + '. Дайте папке права 775.'; } else w.hidden = true;
+  } else { $('kMeta').textContent = 'Анализ ещё не выполнялся — нажмите кнопку.'; $('kStats').innerHTML = ''; }
+
+  var un = st.unanswered || [];
+  $('unList').innerHTML = un.length ? un.map(function (u) { return '<div class="un">' + esc(u.question) + '<small>' + fmtDate(u.at) + '</small></div>'; }).join('') : '<p class="sub" style="margin:10px 0 0">Пока пусто.</p>';
+}
+
+function collect(extra) {
+  readServices(); readContacts();
+  var body = {
+    action: 'save', provider: $('provider').value, apiKey: $('apiKey').value.trim(), model: $('model').value.trim(),
+    baseUrl: $('baseUrl').value.trim(), enabled: $('enabled').checked, notifyTelegram: $('notifyTelegram').checked,
+    temperature: parseFloat($('temperature').value) || 0.3, maxTokens: parseInt($('maxTokens').value, 10) || 900,
+    dailyLimit: parseInt($('dailyLimit').value, 10) || 0, notes: $('notes').value, services: SERVICES, contacts: CONTACTS
+  };
+  for (var k in (extra || {})) body[k] = extra[k];
+  return body;
+}
+
+function load() {
+  if (!TOKEN) { $('login').hidden = false; $('app').hidden = true; return; }
+  call('GET').then(function (st) {
+    if (!st.ok) { $('login').hidden = false; $('app').hidden = true; return; }
+    $('login').hidden = true; $('app').hidden = false; applyState(st);
+  }).catch(function () { $('login').hidden = false; });
+}
+
+$('retryBtn').onclick = function () { try { TOKEN = localStorage.getItem('bm_admin_token') || ''; } catch (e) {} load(); };
+$('provider').onchange = function () { var p = STATE && STATE.providers[this.value]; $('model').placeholder = (p && p.model) || 'название модели'; };
+
+$('saveBtn').onclick = function () {
+  var b = this; busy(b, true, 'Сохраняю…');
+  call('POST', collect()).then(function (st) {
+    busy(b, false);
+    if (!st.ok) { toast(st.error || 'Ошибка сохранения'); return; }
+    applyState(st); toast('Сохранено. Знания о сайте обновлены.');
+  }).catch(function () { busy(b, false); toast('Нет связи с сервером'); });
+};
+
+$('testBtn').onclick = function () {
+  var b = this, m = $('testMsg'); busy(b, true, 'Проверяю…'); m.hidden = true;
+  call('POST', { action: 'test', provider: $('provider').value, apiKey: $('apiKey').value.trim(), model: $('model').value.trim(), baseUrl: $('baseUrl').value.trim() })
+    .then(function (r) {
+      busy(b, false); m.hidden = false;
+      if (r.test) {
+        m.className = 'msg ' + (r.test.ok ? 'ok' : 'bad');
+        m.textContent = r.test.ok ? '✓ Подключение работает: ' + r.test.provider + ', модель ' + r.test.model + ', ответ за ' + r.test.ms + ' мс. Теперь включите ИИ и нажмите «Сохранить всё».' : '✗ ' + r.test.error;
+      } else { m.className = 'msg bad'; m.textContent = '✗ ' + (r.error || 'Ошибка'); }
+    }).catch(function () { busy(b, false); m.hidden = false; m.className = 'msg bad'; m.textContent = '✗ Нет связи с сервером'; });
+};
+
+$('clearKeyBtn').onclick = function () {
+  if (!confirm('Удалить сохранённый ключ API? ИИ будет выключен.')) return;
+  call('POST', collect({ clearKey: true, enabled: false })).then(function (st) { if (st.ok) { applyState(st); toast('Ключ удалён'); } else toast(st.error || 'Ошибка'); });
+};
+
+$('analyzeBtn').onclick = function () {
+  var b = this; busy(b, true, 'Анализирую сайт…');
+  call('POST', { action: 'analyze' }).then(function (st) {
+    busy(b, false);
+    if (!st.ok) { toast(st.error || 'Ошибка анализа'); return; }
+    applyState(st); toast('Анализ завершён, файл знаний обновлён');
+  }).catch(function () { busy(b, false); toast('Нет связи с сервером'); });
+};
+
+$('askBtn').onclick = function () {
+  var q = $('askText').value.trim(); if (!q) return;
+  var b = this, out = $('askOut'); busy(b, true, 'Думает…'); out.hidden = true;
+  call('POST', { action: 'ask', message: q }).then(function (r) {
+    busy(b, false); out.hidden = false;
+    if (!r.ok) { out.textContent = 'Ошибка: ' + (r.error || ''); return; }
+    var x = r.result, t = x.reply + '\n\n— — —\nответ за ' + x.ms + ' мс';
+    if (x.topics && x.topics.length) t += ' · показали бы: ' + x.topics.join(', ');
+    if (x.offers && x.offers.paints) t += '\nкраски: ' + x.offers.paints.map(function (p) { return p.name + ' ' + p.price; }).join('; ');
+    if (x.need_manager) t += '\n⚠ нет ответа в базе → вопрос ушёл бы менеджеру: ' + x.manager_question;
+    var a = x.answers || {}; if (Object.keys(a).length) t += '\nпонял из речи: ' + JSON.stringify(a);
+    out.textContent = t;
+  }).catch(function () { busy(b, false); out.hidden = false; out.textContent = 'Нет связи с сервером'; });
+};
+$('askText').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('askBtn').click(); });
+
+$('clearUnBtn').onclick = function () { call('POST', { action: 'clear_unanswered' }).then(function (st) { if (st.ok) applyState(st); }); };
+
+load();
+</script>
+</body>
+</html>
