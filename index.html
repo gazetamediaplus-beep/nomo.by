@@ -2,24 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114196323', 'ym');
-
-    ym(114196323, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114196323" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://challenges.cloudflare.com https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Печати и штампы в Берёзе — за 1 день | Бренд Медиа</title>
+<link rel="canonical" href="https://nomo.by/">
 <meta name="description" content="Изготовление печатей, штампов и визиток в Берёзе. Расчёт стоимости онлайн, заявка через Telegram или Viber. Работаем без НДС.">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/promo.css">
+<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/promo.css?v=3">
 <link rel="icon" href="/favicon.ico">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script type="application/ld+json">
@@ -35,7 +24,7 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Бренд Медиа плюс",
-  "image": "https://nomo.by/favicon.ico",
+  "image": "https://nomo.by/images/og-cover.jpg",
   "url": "https://nomo.by",
   "telephone": "+375 (1643) 3-46-45",
   "email": "gazeta_media@mail.ru",
@@ -66,51 +55,61 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="css/modern.css?v=3">
+<script src="js/common.js?v=3"></script>
+<script src="js/metrika.js?v=3" async></script>
 </head>
 <body>
 <header class="header">
   <div class="container header-inner">
-    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span></a>
-    <nav class="nav">
-      <a href="index.html#catalog">Каталог</a>
-      <a href="index.html#calc">Расчёт</a>
-      <a href="info.html">Полезно</a>
-      <a href="contacts.html">Контакты</a>
-    </nav>
+    <a href="index.html" class="logo"><i class="logo-mark" aria-hidden="true">БМ</i>Бренд <span>Медиа плюс</span></a>
     <div class="site-search">
-      <input type="text" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off">
+      <input type="search" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off" aria-label="Поиск по товарам">
       <div id="siteSearchResults" class="site-search-results"></div>
     </div>
     <div class="header-contacts">
-      <div class="hc-item"><span class="hc-label">Тел./факс</span><a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a></div>
-      <div class="hc-item"><span class="hc-label">Мобильный</span><a href="tel:+375292243243" class="hc-value">+375 (29) 224-32-43</a></div>
-      <div class="hc-item"><span class="hc-label">Email</span><a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a></div>
+      <div class="hc-item"><a href="tel:+375292243243" class="hc-value hc-main">+375 (29) 224-32-43</a></div>
+      <div class="hc-item"><a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a></div>
+      <div class="hc-item"><span class="hc-label">Пн–Пт 9:00–17:30</span></div>
+      <div class="hc-item hc-mail"><a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a></div>
     </div>
-    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    </button>
+    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></button>
   </div>
+  <nav class="nav" aria-label="Основное меню"><div class="container">
+    <a href="index.html#catalog">Каталог</a>
+    <a href="pechati-bereza.php">Печати и штампы</a>
+    <a href="vizitki-bereza.php">Визитки</a>
+    <a href="chip-domofona-bereza.php">Чипы для домофона</a>
+    <a href="index.html#calc">Расчёт</a>
+    <a href="info.html">Полезно</a>
+    <a href="contacts.html">Контакты</a>
+  </div></nav>
 </header>
 
-<script>
-  (function () {
-    var btn = document.getElementById('headerContactsToggle');
-    var hdr = document.querySelector('.header');
-    if (!btn || !hdr) return;
-    btn.addEventListener('click', function () {
-      var open = hdr.classList.toggle('contacts-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  })();
-</script>
 
 <main>
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <p class="hero-kicker">Берёза · ТЦ «7Небо», офис 334</p>
+      <h1>Печати, штампы и&nbsp;полиграфия в&nbsp;Берёзе</h1>
+      <p class="hero-lead">Печать для ИП или организации обычно за 1 день, визитки, буклеты, фото и копии домофонных ключей. Цену видно онлайн.</p>
+      <div class="hero-actions"><a href="#catalog" class="btn btn-large">Выбрать услугу</a><a href="tel:+375292243243" class="btn btn-outline btn-large"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Позвонить</a></div>
+      <ul class="hero-facts"><li>Без НДС</li><li>Нал и безнал</li><li>Заявка за 2 минуты</li></ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="images/bodies/Colop-Printer-R40.webp" alt="" width="260" height="260">
+      <img src="images/products/vizitki.webp" alt="" width="200" height="200">
+      <img src="images/products/11-1.webp" alt="" width="200" height="200">
+    </div>
+  </div>
+</section>
 <!-- ===== PROMO HERO ===== -->
 <section class="promo-hero" id="promoHero">
   <div class="container promo-hero-inner">
     <div class="promo-hero-text">
       <div class="promo-badge">Акция −30%</div>
-      <h1>Восстановим вашу<br><span>штемпельную подушку</span></h1>
+      <h2>Восстановим вашу<br><span>штемпельную подушку</span></h2>
       <p class="promo-lead">
         Заменим штемпельный материал на новый и заправим оригинальной краской.
         Подушка снова как новая — а цена на <b>30% ниже</b> стоимости новой.
@@ -128,21 +127,21 @@
 
       <div class="promo-stats">
         <div class="promo-stat">
-          <div class="promo-stat-icon">⏱</div>
+          <div class="promo-stat-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
           <div class="promo-stat-body">
             <b>5–10 мин</b>
             <span>заправка краской</span>
           </div>
         </div>
         <div class="promo-stat">
-          <div class="promo-stat-icon">🔄</div>
+          <div class="promo-stat-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16m0 5v-5h5M3 12A9 9 0 0 1 18.5 5.8L21 8m0-5v5h-5"/></svg></div>
           <div class="promo-stat-body">
             <b>3–4 раза</b>
             <span>ресурс подушки</span>
           </div>
         </div>
         <div class="promo-stat">
-          <div class="promo-stat-icon">💰</div>
+          <div class="promo-stat-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.700 0-3 .8-3 2s1.300 1.700 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.5-3-1.500M12 6v2m0 8v2"/></svg></div>
           <div class="promo-stat-body">
             <b>−30%</b>
             <span>от цены новой</span>
@@ -300,8 +299,8 @@
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAFid9RplIBNsAPt8" data-theme="light"></div>
 
       <div class="order-actions">
-        <button class="btn btn-primary" id="sendTelegram">📨 Отправить в Telegram</button>
-        <button class="btn btn-outline" id="sendEmail">✉️ Email</button>
+        <button class="btn btn-primary" id="sendTelegram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z M22 2 11 13"/></svg> Отправить в Telegram</button>
+        <button class="btn btn-outline" id="sendEmail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email</button>
         <button class="btn btn-outline btn-sm" id="sendViber">Viber</button>
       </div>
       <p class="order-status" id="orderStatus"></p>
@@ -321,9 +320,27 @@
   </div>
   <div id="homeCatChips" class="home-cat-chips"></div>
   <div id="homeSubcatChips" class="home-subcat-chips"></div>
-  <div id="homeProductsRoot" class="products-grid"><a class="product-card" href="product.php?type=stamp&amp;prod=prod-1"><div class="product-img"><img src="images/products/11-1.webp" alt="Штамп &quot;Копия верна&quot; на автоматической оснастке"></div><div class="product-body"><h3>Штамп &quot;Копия верна&quot; на автоматической оснастке</h3><p>Оснастка пластиковая, подушка сменная</p><span class="product-price">от 40.00 BYN</span></div></a><a class="product-card" href="product.php?type=card&amp;prod=prod-3"><div class="product-img"><img src="images/products/vizitki.webp" alt="Визитки 90×50 мм"></div><div class="product-body"><h3>Визитки 90×50 мм</h3><p>Печать визиток. Выберите бумагу, стороны и тираж.</p><span class="product-price">Рассчитать →</span></div></a><a class="product-card" href="product.php?type=chip&amp;prod=chip-1"><div class="product-img"><img src="images/chips/youzhuk.webp" alt="Чип для домофона Южук"></div><div class="product-body"><h3>Чип для домофона Южук</h3><p>Двух контактная, кодируемая таблетка ЮЖУК.</p><span class="product-price">от 15.00 BYN</span></div></a><a class="product-card" href="product.php?type=photo&amp;prod=photo-1"><div class="product-img"><img src="images/products/05.webp" alt="Печать фотографий A6 (10×15 см)"></div><div class="product-body"><h3>Печать фотографий A6 (10×15 см)</h3><p>ДЛЯ АЛЬБОМНОГО ХРАНЕНИЯ. 6 цветная струйная печать, яркая цветопередача, плотная глянцевая бумага 230 г/м²</p><span class="product-price">Рассчитать →</span></div></a><a class="product-card" href="product.php?type=seal&amp;prod=prod-2"><div class="product-img"><img src="images/bodies/Colop-Printer-R40.webp" alt="Печать круглая для фирмы"></div><div class="product-body"><h3>Печать круглая для фирмы</h3><p>Круглая печать организации. Основной оттиск компании, содержащий полное наименование и местонахождение до города или района. Используется для заверения договоров, финансовых документов, актов и другой официальной документации, придавая им юридическую силу. Изготавливается в строгом соответствии с требованиями законодательства.</p><span class="product-price">от 85.00 BYN</span></div></a><a class="product-card" href="product.php?type=booklet&amp;prod=prod-5"><div class="product-img"><img src="images/products/buklet-1big-1.webp" alt="Буклет, Евробуклет, биговка по центру"></div><div class="product-body"><h3>Буклет, Евробуклет, биговка по центру</h3><p>Буклет в развернутом состоянии может имеет формат А6, А5 или А4, цветность печати 4+4. Количество сгибов может быть 1 или 2.</p><span class="product-price">Рассчитать →</span></div></a><a class="product-card" href="product.php?type=chip&amp;prod=chip-2"><div class="product-img"><img src="images/chips/1990.webp" alt="Чип для домофона 1990"></div><div class="product-body"><h3>Чип для домофона 1990</h3><p>Контактная - кодируемая таблетка RW1990 Даллас. Многократная, аналог TM08v2 для копирования Dallas, простых вариантов Метаком и Цифрал.</p><span class="product-price">от 10.00 BYN</span></div></a><a class="product-card" href="product.php?type=stamp&amp;prod=prod-1792929439447"><div class="product-img"><img src="images/products/Trodat-44055.webp" alt="Штамп для документов"></div><div class="product-body"><h3>Штамп для документов</h3><p>Штамп для документов. Используется для проставления реквизитов организации на договорах, накладных, счетах и другой деловой документации. Обеспечивает быстрое и аккуратное нанесение информации о компании. Доступен в различных размерах: стандартный 60×40 мм или компактный 58×22 мм.</p><span class="product-price">от 85.00 BYN</span></div></a></div>
+  <div id="homeProductsRoot" class="products-grid"><a class="product-card" href="product.php?type=stamp&amp;prod=prod-1"><div class="product-img"><img src="images/products/11-1.webp" alt="Штамп &quot;Копия верна&quot; на автоматической оснастке" loading="lazy"></div><div class="product-body"><h3>Штамп &quot;Копия верна&quot; на автоматической оснастке</h3><p>Оснастка пластиковая, подушка сменная</p><span class="product-price">от 40.00 BYN</span></div></a><a class="product-card" href="product.php?type=card&amp;prod=prod-3"><div class="product-img"><img src="images/products/vizitki.webp" alt="Визитки 90×50 мм" loading="lazy"></div><div class="product-body"><h3>Визитки 90×50 мм</h3><p>Печать визиток. Выберите бумагу, стороны и тираж.</p><span class="product-price">Рассчитать →</span></div></a><a class="product-card" href="product.php?type=chip&amp;prod=chip-1"><div class="product-img"><img src="images/chips/youzhuk.webp" alt="Чип для домофона Южук" loading="lazy"></div><div class="product-body"><h3>Чип для домофона Южук</h3><p>Двух контактная, кодируемая таблетка ЮЖУК.</p><span class="product-price">от 15.00 BYN</span></div></a><a class="product-card" href="product.php?type=photo&amp;prod=photo-1"><div class="product-img"><img src="images/products/05.webp" alt="Печать фотографий A6 (10×15 см)" loading="lazy"></div><div class="product-body"><h3>Печать фотографий A6 (10×15 см)</h3><p>ДЛЯ АЛЬБОМНОГО ХРАНЕНИЯ. 6 цветная струйная печать, яркая цветопередача, плотная глянцевая бумага 230 г/м²</p><span class="product-price">Рассчитать →</span></div></a><a class="product-card" href="product.php?type=seal&amp;prod=prod-2"><div class="product-img"><img src="images/bodies/Colop-Printer-R40.webp" alt="Печать круглая для фирмы" loading="lazy"></div><div class="product-body"><h3>Печать круглая для фирмы</h3><p>Круглая печать организации. Основной оттиск компании, содержащий полное наименование и местонахождение до города или района. Используется для заверения договоров, финансовых документов, актов и другой официальной документации, придавая им юридическую силу. Изготавливается в строгом соответствии с требованиями законодательства.</p><span class="product-price">от 85.00 BYN</span></div></a><a class="product-card" href="product.php?type=booklet&amp;prod=prod-5"><div class="product-img"><img src="images/products/buklet-1big-1.webp" alt="Буклет, Евробуклет, биговка по центру" loading="lazy"></div><div class="product-body"><h3>Буклет, Евробуклет, биговка по центру</h3><p>Буклет в развернутом состоянии может имеет формат А6, А5 или А4, цветность печати 4+4. Количество сгибов может быть 1 или 2.</p><span class="product-price">Рассчитать →</span></div></a><a class="product-card" href="product.php?type=chip&amp;prod=chip-2"><div class="product-img"><img src="images/chips/1990.webp" alt="Чип для домофона 1990" loading="lazy"></div><div class="product-body"><h3>Чип для домофона 1990</h3><p>Контактная - кодируемая таблетка RW1990 Даллас. Многократная, аналог TM08v2 для копирования Dallas, простых вариантов Метаком и Цифрал.</p><span class="product-price">от 10.00 BYN</span></div></a><a class="product-card" href="product.php?type=stamp&amp;prod=prod-1792929439447"><div class="product-img"><img src="images/products/Trodat-44055.webp" alt="Штамп для документов" loading="lazy"></div><div class="product-body"><h3>Штамп для документов</h3><p>Штамп для документов. Используется для проставления реквизитов организации на договорах, накладных, счетах и другой деловой документации. Обеспечивает быстрое и аккуратное нанесение информации о компании. Доступен в различных размерах: стандартный 60×40 мм или компактный 58×22 мм.</p><span class="product-price">от 85.00 BYN</span></div></a></div>
 </section>
 
+<section id="how" class="container section">
+  <h2>Как заказать</h2>
+  <ol class="steps">
+    <li><b>Выберите услугу</b><p>Найдите товар в каталоге, задайте параметры и посмотрите цену.</p></li>
+    <li><b>Отправьте заявку</b><p>Через форму на сайте, по телефону, в Viber или Telegram.</p></li>
+    <li><b>Согласуем макет</b><p>Уточним детали и покажем эскиз перед изготовлением.</p></li>
+    <li><b>Заберите заказ</b><p>ул. В. Ленина, 66, ТЦ «7Небо», офис 334. Наличный или безналичный расчёт.</p></li>
+  </ol>
+</section>
+<section id="officePhotos" class="container section" hidden><h2>Наш офис и производство</h2><div class="gallery"></div></section>
+<section id="reviews" class="container section">
+  <h2>Отзывы</h2>
+  <div id="reviewsList" class="reviews"></div>
+  <div class="review-cta">
+    <p>Уже заказывали у нас? Расскажите, как всё прошло: это помогает другим клиентам.</p>
+    <a class="btn btn-outline" href="https://yandex.by/maps/?text=%D0%91%D1%80%D0%B5%D0%BD%D0%B4+%D0%9C%D0%B5%D0%B4%D0%B8%D0%B0+%D0%BF%D0%BB%D1%8E%D1%81+%D0%91%D0%B5%D1%80%D1%91%D0%B7%D0%B0" target="_blank" rel="noopener">Оставить отзыв на Яндекс Картах</a>
+  </div>
+</section>
 <section id="contacts" class="container section">
   <h2>Контакты</h2>
   <p>Бренд Медиа плюс — оперативная полиграфия</p>
@@ -336,15 +353,28 @@
 </main>
 
 <footer class="footer">
-  <div class="container">© Бренд Медиа плюс, 2026</div>
+  <div class="container footer-grid">
+    <div><div class="footer-logo">Бренд Медиа плюс</div><p>Печати, штампы и оперативная полиграфия в Берёзе. Работаем без НДС.</p></div>
+    <div><b>Услуги</b><a href="pechati-bereza.php">Печати в Берёзе</a><a href="vizitki-bereza.php">Визитки в Берёзе</a><a href="chip-domofona-bereza.php">Чип для домофона</a><a href="promo.html">Восстановление подушек</a></div>
+    <div><b>Клиентам</b><a href="index.html#how">Как заказать</a><a href="info.html">Полезная информация</a><a href="contacts.html">Контакты и реквизиты</a><a href="privacy.html">Политика конфиденциальности</a></div>
+    <div><b>Контакты</b><a href="tel:+375292243243">+375 (29) 224-32-43</a><a href="tel:+375164334645">+375 (1643) 3-46-45</a><a href="mailto:gazeta_media@mail.ru">gazeta_media@mail.ru</a><span>Берёза, ул. В. Ленина, 66, ТЦ «7Небо», оф. 334</span></div>
+  </div>
+  <div class="container footer-bottom">© Бренд Медиа плюс, 2026 · ООО «Бренд Медиа плюс», УНП 291480273</div>
 </footer>
-<script src="js/init-data.js"></script>
-<script src="js/data.js"></script>
-<script src="js/calc.js"></script>
-<script src="js/product-router.js"></script>
-<script src="js/search.js"></script>
-<script src="js/catalog.js"></script>
-<script src="js/promo-home.js"></script>
-<script src="js/seo.js"></script>
+<nav class="mbar" aria-label="Быстрая связь">
+  <a href="tel:+375292243243"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Позвонить</span></a>
+  <a href="viber://chat?number=%2B375292243243" class="mbar-viber"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a3 3 0 0 1 3-2h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-4 4v-4H7a3 3 0 0 1-3-3z"/><path d="M9 7.5c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.4-2-1.500-2.500-2.500l1-1-1-2z"/></svg><span>Viber</span></a>
+  <a href="https://t.me/brendmedia" target="_blank" rel="noopener" class="mbar-tg"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-3 18-7-5-4 4v-6l10-8-13 7-3-1z"/></svg><span>Telegram</span></a>
+  <a href="index.html#catalog"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Каталог</span></a>
+</nav>
+<script src="js/init-data.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/calc.js?v=3"></script>
+<script src="js/product-router.js?v=3"></script>
+<script src="js/search.js?v=3"></script>
+<script src="js/catalog.js?v=3"></script>
+<script src="js/promo-home.js?v=3"></script>
+<script src="js/seo.js?v=3"></script>
+<script src="js/home-extra.js?v=3"></script>
 </body>
 </html>

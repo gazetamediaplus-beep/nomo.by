@@ -2,10 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://challenges.cloudflare.com https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Печать — Бренд Медиа плюс</title>
 <meta name="description" content="Печати для ИП и ЮЛ в Бренд Медиа плюс. Оснастка, клише, сменная подушка. Расчёт стоимости онлайн.">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 <link rel="icon" href="/favicon.ico">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
@@ -56,44 +57,36 @@
     .info-hint-icon{width:20px;height:20px;font-size:13px}
   }
 </style>
+<link rel="stylesheet" href="css/modern.css?v=3">
+<script src="js/common.js?v=3"></script>
+<script src="js/metrika.js?v=3" async></script>
 </head>
 <body>
 <header class="header">
   <div class="container header-inner">
-    <a href="index.html" class="logo">Бренд <span>Медиа плюс</span></a>
-    <nav class="nav">
-      <a href="index.html">Каталог</a>
-      <a href="index.html#calc">Расчёт</a>
-      <a href="info.html">Полезно</a>
-      <a href="contacts.html">Контакты</a>
-    </nav>
+    <a href="index.html" class="logo"><i class="logo-mark" aria-hidden="true">БМ</i>Бренд <span>Медиа плюс</span></a>
     <div class="site-search">
-      <input type="text" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off">
+      <input type="search" id="siteSearchInput" class="site-search-input" placeholder="Поиск по товарам…" autocomplete="off" aria-label="Поиск по товарам">
       <div id="siteSearchResults" class="site-search-results"></div>
     </div>
     <div class="header-contacts">
-      <div class="hc-item"><span class="hc-label">Тел./факс</span><a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a></div>
-      <div class="hc-item"><span class="hc-label">Мобильный</span><a href="tel:+375292243243" class="hc-value">+375 (29) 224-32-43</a></div>
-      <div class="hc-item"><span class="hc-label">Email</span><a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a></div>
+      <div class="hc-item"><a href="tel:+375292243243" class="hc-value hc-main">+375 (29) 224-32-43</a></div>
+      <div class="hc-item"><a href="tel:+375164334645" class="hc-value">+375 (1643) 3-46-45</a></div>
+      <div class="hc-item"><span class="hc-label">Пн–Пт 9:00–17:30</span></div>
+      <div class="hc-item hc-mail"><a href="mailto:gazeta_media@mail.ru" class="hc-value">gazeta_media@mail.ru</a></div>
     </div>
-    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
-      </svg>
-    </button>
+    <button class="header-contacts-toggle" id="headerContactsToggle" aria-label="Показать контакты" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></button>
   </div>
+  <nav class="nav" aria-label="Основное меню"><div class="container">
+    <a href="index.html#catalog">Каталог</a>
+    <a href="pechati-bereza.php">Печати и штампы</a>
+    <a href="vizitki-bereza.php">Визитки</a>
+    <a href="chip-domofona-bereza.php">Чипы для домофона</a>
+    <a href="index.html#calc">Расчёт</a>
+    <a href="info.html">Полезно</a>
+    <a href="contacts.html">Контакты</a>
+  </div></nav>
 </header>
-<script>
-  (function () {
-    var btn = document.getElementById('headerContactsToggle');
-    var hdr = document.querySelector('.header');
-    if (!btn || !hdr) return;
-    btn.addEventListener('click', function () {
-      var open = hdr.classList.toggle('contacts-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  })();
-</script>
 <main class="container section">
   <div class="breadcrumbs" id="breadcrumbs"></div>
   <div class="product-layout">
@@ -116,8 +109,8 @@
       </div>
       <div class="info-hint-group">
         <a href="info.html#refill" class="info-hint-btn" title="Как заправить подушку и ухаживать за печатью"><span class="info-hint-icon">ⓘ</span><span class="info-hint-text">Как заправить подушку</span></a>
-        <a href="info.html#unichtozhenie" class="info-hint-btn info-hint-btn--danger" title="Процедура уничтожения печати и образец акта"><span class="info-hint-icon">📋</span><span class="info-hint-text">Как уничтожить печать</span></a>
-        <a href="files/zayavka-na-izgotovlenie.html" target="_blank" rel="noopener" class="info-hint-btn info-hint-btn--success" title="Образец заявки на изготовление штемпельной продукции"><span class="info-hint-icon">📄</span><span class="info-hint-text">Образец заявки</span></a>
+        <a href="info.html#unichtozhenie" class="info-hint-btn info-hint-btn--danger" title="Процедура уничтожения печати и образец акта"><span class="info-hint-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h6"/></svg></span><span class="info-hint-text">Как уничтожить печать</span></a>
+        <a href="files/zayavka-na-izgotovlenie.html" target="_blank" rel="noopener" class="info-hint-btn info-hint-btn--success" title="Образец заявки на изготовление штемпельной продукции"><span class="info-hint-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></svg></span><span class="info-hint-text">Образец заявки</span></a>
       </div>
       <div class="variant-block compact" id="kitBlock">
         <h4><span class="step-num">1</span> Комплектация</h4>
@@ -168,8 +161,8 @@
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAFid9RplIBNsAPt8" data-theme="light"></div>
 
           <div class="order-actions">
-            <button class="btn btn-primary" id="sendTelegram">📨 Отправить в Telegram</button>
-            <button class="btn btn-outline" id="sendEmail">✉️ Email</button>
+            <button class="btn btn-primary" id="sendTelegram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z M22 2 11 13"/></svg> Отправить в Telegram</button>
+            <button class="btn btn-outline" id="sendEmail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email</button>
             <button class="btn btn-outline btn-sm" id="sendViber">Viber</button>
           </div>
           <p class="order-status" id="orderStatus"></p>
@@ -178,7 +171,21 @@
     </div>
   </div>
 </main>
-<footer class="footer"><div class="container">© Бренд Медиа плюс, 2026</div></footer>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><div class="footer-logo">Бренд Медиа плюс</div><p>Печати, штампы и оперативная полиграфия в Берёзе. Работаем без НДС.</p></div>
+    <div><b>Услуги</b><a href="pechati-bereza.php">Печати в Берёзе</a><a href="vizitki-bereza.php">Визитки в Берёзе</a><a href="chip-domofona-bereza.php">Чип для домофона</a><a href="promo.html">Восстановление подушек</a></div>
+    <div><b>Клиентам</b><a href="index.html#how">Как заказать</a><a href="info.html">Полезная информация</a><a href="contacts.html">Контакты и реквизиты</a><a href="privacy.html">Политика конфиденциальности</a></div>
+    <div><b>Контакты</b><a href="tel:+375292243243">+375 (29) 224-32-43</a><a href="tel:+375164334645">+375 (1643) 3-46-45</a><a href="mailto:gazeta_media@mail.ru">gazeta_media@mail.ru</a><span>Берёза, ул. В. Ленина, 66, ТЦ «7Небо», оф. 334</span></div>
+  </div>
+  <div class="container footer-bottom">© Бренд Медиа плюс, 2026 · ООО «Бренд Медиа плюс», УНП 291480273</div>
+</footer>
+<nav class="mbar" aria-label="Быстрая связь">
+  <a href="tel:+375292243243"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Позвонить</span></a>
+  <a href="viber://chat?number=%2B375292243243" class="mbar-viber"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a3 3 0 0 1 3-2h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-4 4v-4H7a3 3 0 0 1-3-3z"/><path d="M9 7.5c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.4-2-1.500-2.500-2.500l1-1-1-2z"/></svg><span>Viber</span></a>
+  <a href="https://t.me/brendmedia" target="_blank" rel="noopener" class="mbar-tg"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-3 18-7-5-4 4v-6l10-8-13 7-3-1z"/></svg><span>Telegram</span></a>
+  <a href="index.html#catalog"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Каталог</span></a>
+</nav>
 <dialog id="lightboxDialog" class="lightbox">
   <button type="button" class="lightbox-close" aria-label="Закрыть">✕</button>
   <button type="button" class="lightbox-prev" aria-label="Предыдущее">‹</button>
@@ -212,14 +219,14 @@
     <div id="pricePanelMount"></div>
   </div>
 </div>
-<script src="js/init-data.js"></script>
-<script src="js/data.js"></script>
-<script src="js/calc.js"></script>
-<script src="js/search.js"></script>
-<script src="js/lightbox.js"></script>
-<script src="js/seo.js"></script>
-<script src="js/order-common.js"></script>
-<script>window.__PRODUCT_TYPE__ = 'seal';</script>
-<script src="js/product-stamp-seal.js"></script>
+<script src="js/init-data.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/calc.js?v=3"></script>
+<script src="js/search.js?v=3"></script>
+<script src="js/lightbox.js?v=3"></script>
+<script src="js/seo.js?v=3"></script>
+<script src="js/order-common.js?v=3"></script>
+<script src="js/type-seal.js?v=3"></script>
+<script src="js/product-stamp-seal.js?v=3"></script>
 </body>
 </html>

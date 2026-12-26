@@ -7,9 +7,9 @@
  *      или /category.php?cat=cat-1
  */
 
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
+ini_set('display_errors', '0');
 error_reporting(E_ALL);
+require_once __DIR__ . '/api/_cache.php';
 
 $root = realpath(__DIR__);
 if ($root === false) {
@@ -102,7 +102,7 @@ function renderProductCard(array $p) {
     $url  = esc(productUrl($p));
     $name = esc(isset($p['name']) ? $p['name'] : 'Товар');
     $desc = esc(isset($p['description']) ? $p['description'] : '');
-    $image = esc(isset($p['image']) ? $p['image'] : '');
+    $image = esc(bm_webp(isset($p['image']) ? $p['image'] : ''));
     $type = isset($p['productType']) ? $p['productType'] : '';
     $basePrice = isset($p['basePrice']) ? (float)$p['basePrice'] : 0;
     $showPrice = in_array($type, array('stamp','seal','chip','paint'), true);
@@ -111,7 +111,7 @@ function renderProductCard(array $p) {
         : 'Рассчитать →';
 
     $imgHtml = $image !== ''
-        ? '<img src="' . $image . '" alt="' . $name . '">'
+        ? '<img src="' . $image . '" alt="' . $name . '" loading="lazy">'
         : '<div class="product-img-placeholder">Нет фото</div>';
 
     return '<a class="product-card" href="' . $url . '">'
@@ -150,8 +150,44 @@ foreach ($subcats as $s) {
 $catName = isset($category['name']) ? $category['name'] : 'Категория';
 $breadcrumbsHtml = '<a href="index.html">Главная</a> / <span>' . esc($catName) . '</span>';
 
-$siteName = 'Бренд Медиа плюс';
-$pageTitle = $catName . ' — ' . $siteName;
+// ---------- SEO для каждой категории: [title, h1, description, вступление] ----------
+$seoMap = array(
+    'cat-1' => array('Печати и штампы в Берёзе — изготовление за 1 день | Бренд Медиа', 'Печати и штампы в Берёзе',
+        'Изготовление печатей и штампов в Берёзе: для ИП, организаций и врачей, факсимиле, датеры, краска. Оснастки Colop и Trodat, заявка онлайн.',
+        'Печати для ИП и организаций, врачебные печати, штампы, факсимиле и краска. Выберите товар, оснастку и отправьте заявку — изготовим обычно за 1 день.'),
+    'cat-2' => array('Полиграфия в Берёзе: визитки, буклеты, брошюры | Бренд Медиа', 'Полиграфия в Берёзе: визитки, буклеты, брошюры',
+        'Печать визиток, листовок, дипломов, открыток, буклетов и брошюр в Берёзе. Расчёт стоимости онлайн по тиражу, без НДС.',
+        'Визитки, листовки, дипломы, открытки, буклеты и многополосные брошюры. Цена считается сразу по выбранному тиражу.'),
+    'cat-3' => array('Чип для домофона в Берёзе — копия ключа | Бренд Медиа', 'Чипы и ключи для домофона в Берёзе',
+        'Изготовление копий ключей домофона в Берёзе: Южук, RW1990, TM2007, RFID. ТЦ «7Небо», 3 этаж, офис 334.',
+        'Копируем домофонные ключи: Южук, 1990, 2007 и R-Fid. Принесите оригинал в офис — копия делается при вас.'),
+    'cat-4' => array('Печать фотографий 10×15 в Берёзе | Бренд Медиа', 'Печать фотографий в Берёзе',
+        'Печать фотографий 10×15 (А6) в Берёзе: 6-цветная струйная печать на глянцевой бумаге 230 г/м². Заявка онлайн.',
+        'Шестицветная печать фотографий на плотной глянцевой бумаге.'),
+);
+$seo = isset($seoMap[$catId]) ? $seoMap[$catId] : array($catName . ' в Берёзе | Бренд Медиа', $catName . ' в Берёзе',
+    $catName . ' в Берёзе: расчёт стоимости онлайн, заявка через Telegram, Viber или по телефону.', '');
+
+$canonical = 'https://nomo.by/category.html?cat=' . $catId;
+$items = array();
+foreach ($catProducts as $i => $p) {
+    $items[] = array('@type' => 'ListItem', 'position' => $i + 1, 'name' => $p['name'] ?? 'Товар', 'url' => 'https://nomo.by/' . productUrl($p));
+}
+$ld = array(
+    array('@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array(
+        array('@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => 'https://nomo.by/'),
+        array('@type' => 'ListItem', 'position' => 2, 'name' => $catName, 'item' => $canonical),
+    )),
+    array('@context' => 'https://schema.org', '@type' => 'ItemList', 'itemListElement' => $items),
+);
+$headHtml = '<link rel="canonical" href="' . esc($canonical) . '">' . "\n"
+    . '<meta name="description" content="' . esc($seo[2]) . '">' . "\n"
+    . '<meta property="og:title" content="' . esc($seo[0]) . '">' . "\n"
+    . '<meta property="og:description" content="' . esc($seo[2]) . '">' . "\n"
+    . '<meta property="og:url" content="' . esc($canonical) . '">' . "\n";
+foreach ($ld as $block) {
+    $headHtml .= '<script type="application/ld+json">' . json_encode($block, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>' . "\n";
+}
 
 $tpl = file_get_contents($tplPath);
 if ($tpl === false) {
@@ -161,10 +197,12 @@ if ($tpl === false) {
 }
 
 $out = str_replace(
-    array('{{PAGE_TITLE}}', '{{CAT_TITLE}}', '{{BREADCRUMBS_HTML}}', '{{SUBCAT_CHIPS_HTML}}', '{{PRODUCTS_HTML}}'),
+    array('{{SEO_HEAD}}', '{{CAT_INTRO}}', '{{PAGE_TITLE}}', '{{CAT_TITLE}}', '{{BREADCRUMBS_HTML}}', '{{SUBCAT_CHIPS_HTML}}', '{{PRODUCTS_HTML}}'),
     array(
-        esc($pageTitle),
-        esc($catName),
+        $headHtml,
+        esc($seo[3]),
+        esc($seo[0]),
+        esc($seo[1]),
         $breadcrumbsHtml,
         $subcatChipsHtml,
         $productsHtml
@@ -172,5 +210,6 @@ $out = str_replace(
     $tpl
 );
 
+header('Link: </css/style.css?v=3>; rel=preload; as=style, </css/modern.css?v=3>; rel=preload; as=style');
 header('Content-Type: text/html; charset=utf-8');
 echo $out;

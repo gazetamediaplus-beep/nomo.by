@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://nomo.by/index.html</loc>
+    <loc>https://nomo.by/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -19,6 +19,26 @@
     <loc>https://nomo.by/promo-article.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nomo.by/pechati-bereza.php</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nomo.by/vizitki-bereza.php</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nomo.by/chip-domofona-bereza.php</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nomo.by/info.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://nomo.by/category.html?cat=cat-1</loc>
@@ -131,22 +151,22 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nomo.by/product.php?type=card&amp;prod=prod-1793625742485</loc>
+    <loc>https://nomo.by/product.php?type=paint&amp;prod=prod-1793625742485</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nomo.by/product.php?type=card&amp;prod=prod-1793626368422</loc>
+    <loc>https://nomo.by/product.php?type=paint&amp;prod=prod-1793626368422</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nomo.by/product.php?type=card&amp;prod=prod-1793626427395</loc>
+    <loc>https://nomo.by/product.php?type=paint&amp;prod=prod-1793626427395</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nomo.by/product.php?type=card&amp;prod=prod-1793626471952</loc>
+    <loc>https://nomo.by/product.php?type=paint&amp;prod=prod-1793626471952</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

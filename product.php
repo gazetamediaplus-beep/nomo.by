@@ -14,13 +14,15 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/api/_js-to-json.php';
+require_once __DIR__ . '/api/_cache.php';
+ini_set('display_errors', '0');
 
 // ---------- Конфиг ----------
 $dataJsonPath = __DIR__ . '/data/products.json';
 $dataJsPath   = __DIR__ . '/js/data.js';
 $siteName     = 'Бренд Медиа плюс';
 $legalName    = 'ООО «Бренд Медиа плюс»';
-$defaultImage = '/images/brand/logo.svg';
+$defaultImage = '/images/og-cover.jpg';
 
 $categories = [];
 $products   = [];
@@ -99,8 +101,7 @@ if (!$product) {
 }
 
 // ---------- Базовый URL ----------
-$scheme  = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-$baseUrl = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'nomo.by');
+$baseUrl = 'https://nomo.by';
 
 // ---------- Метаданные товара ----------
 $productName = $product['name'] ?? 'Товар';
@@ -114,7 +115,7 @@ $pageTitle = $productName . ' — цены и расчёт | ' . $siteName;
 $pageDesc  = $productDesc . ' Работаем без НДС. Заявка через Telegram, Viber или Email.';
 
 // ---------- Картинка ----------
-$productImage = !empty($product['image']) ? (string)$product['image'] : '';
+$productImage = !empty($product['image']) ? (string)bm_webp($product['image']) : '';
 if ($productImage !== '' && strpos($productImage, 'http') !== 0) {
     $productImage = $baseUrl . '/' . ltrim($productImage, '/');
 }
@@ -173,8 +174,7 @@ $html = preg_replace(
 );
 
 // ---------- Убираем лишние скрипты, которые ломают страницу товара ----------
-$html = str_replace('<script src="js/catalog.js"></script>', '', $html);
-$html = str_replace('<script src="js/seo.js"></script>', '', $html);
+$html = preg_replace('#<script src="js/(catalog|seo)\.js(\?v=\d+)?"></script>#', '', $html);
 
 // ---------- Чистим битый HTML ----------
 $html = str_replace('</dialog>>', '</dialog>', $html);
@@ -244,6 +244,14 @@ if ($lowPrice > 0) {
 }
 
 // ---------- Schema.org: BreadcrumbList ----------
+$categoryName = $typeMap[$type]['label'];
+$categoryUrl  = $baseUrl . '/';
+foreach (json_decode((string)@file_get_contents(__DIR__ . '/data/categories.json'), true) ?: [] as $c) {
+    if (($c['id'] ?? null) === ($product['categoryId'] ?? '')) {
+        $categoryName = $c['name'];
+        $categoryUrl  = $baseUrl . '/category.html?cat=' . urlencode($c['id']);
+    }
+}
 $breadcrumbs = [
     '@context'        => 'https://schema.org',
     '@type'           => 'BreadcrumbList',
@@ -252,13 +260,13 @@ $breadcrumbs = [
             '@type'    => 'ListItem',
             'position' => 1,
             'name'     => 'Главная',
-            'item'     => $baseUrl . '/index.html',
+            'item'     => $baseUrl . '/',
         ],
         [
             '@type'    => 'ListItem',
             'position' => 2,
-            'name'     => $typeMap[$type]['label'],
-            'item'     => $baseUrl . '/index.html',
+            'name'     => $categoryName,
+            'item'     => $categoryUrl,
         ],
         [
             '@type'    => 'ListItem',
@@ -269,7 +277,7 @@ $breadcrumbs = [
     ],
 ];
 
-$jsonLdFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
+$jsonLdFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG;
 $jsonLd = json_encode($schema, $jsonLdFlags);
 $jsonLdBreadcrumbs = json_encode($breadcrumbs, $jsonLdFlags);
 
@@ -280,5 +288,6 @@ $jsonLdTags =
 $html = str_replace('</body>', $jsonLdTags . '</body>', $html);
 
 // ---------- Вывод ----------
+header('Link: </css/style.css?v=3>; rel=preload; as=style, </css/modern.css?v=3>; rel=preload; as=style');
 header('Content-Type: text/html; charset=utf-8');
 echo $html;
