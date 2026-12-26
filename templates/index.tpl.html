@@ -57,7 +57,7 @@
 </script>
 <link rel="stylesheet" href="css/modern.css?v=3">
 <script src="js/common.js?v=3"></script>
-<script src="js/metrika.js?v=3" async></script>
+<script src="js/metrika.js?v=4" async></script>
 </head>
 <body>
 <header class="header">
@@ -94,7 +94,8 @@
       <p class="hero-kicker">Берёза · ТЦ «7Небо», офис 334</p>
       <h1>Печати, штампы и&nbsp;полиграфия в&nbsp;Берёзе</h1>
       <p class="hero-lead">Печать для ИП или организации обычно за 1 день, визитки, буклеты, фото и копии домофонных ключей. Цену видно онлайн.</p>
-      <div class="hero-actions"><a href="#catalog" class="btn btn-large">Выбрать услугу</a><a href="tel:+375292243243" class="btn btn-outline btn-large"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Позвонить</a></div>
+      <div class="hero-actions"><a href="#catalog" class="btn btn-large">Выбрать услугу</a>
+      <a href="assistant.html" data-assistant="" class="btn btn-outline btn-large">Подобрать за 1 минуту</a><a href="tel:+375292243243" class="btn btn-outline btn-large"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Позвонить</a></div>
       <ul class="hero-facts"><li>Без НДС</li><li>Нал и безнал</li><li>Заявка за 2 минуты</li></ul>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -171,6 +172,34 @@
 <!-- ===== /PROMO HERO ===== -->
 
 <!-- ===== КАЛЬКУЛЯТОР (сразу после промо) ===== -->
+<style>
+  .bm-cta{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:16px;padding:22px}
+  .bm-cta h2{margin:0 0 8px;font-size:22px}
+  .bm-cta p{margin:0 0 14px;color:#475569;font-size:15px;line-height:1.55;max-width:70ch}
+  .bm-cta-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .bm-cta-chips a{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:#fff;
+    border:1px solid #c7d2fe;color:#1e3a8a;font-weight:600;font-size:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .bm-cta-chips a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,.15)}
+  .bm-cta-note{margin:12px 0 0;font-size:12.5px;color:#64748b}
+</style>
+<section class="container section" aria-label="Быстрый подбор печати и оснастки">
+  <div class="bm-cta">
+    <h2>Не знаете, что именно нужно?</h2>
+    <p>Отвечу на пару вопросов — или напишите своими словами, можно надиктовать голосом. Определю, что вам подходит:
+      круглая печать, штамп, только клише или оснастка, краска — и покажу предварительный макет с ценой и сроком.
+      Точный эскиз подготовим по вашим документам и согласуем до изготовления.</p>
+    <div class="bm-cta-chips">
+      <a href="assistant.html" data-assistant="Нужна круглая печать для ООО, для договоров и банка">Печать для ООО</a>
+      <a href="assistant.html" data-assistant="Я ИП, нужна печать для счетов и актов">Печать для ИП</a>
+      <a href="assistant.html" data-assistant="Оснастка целая, нужно только клише (резину)">Только клише</a>
+      <a href="assistant.html" data-assistant="Хочу угловой штамп с реквизитами для накладных">Штамп реквизитов</a>
+      <a href="assistant.html" data-assistant="Покажите образец эскиза врачебной печати">Печать врача</a>
+      <a href="assistant.html" data-assistant="Нужны визитки 500 штук">Визитки</a>
+    </div>
+    <p class="bm-cta-note">Обычно 1 рабочий день после согласования эскиза · без НДС · наличный и безналичный расчёт ·
+      Берёза, ТЦ «7Небо», офис 334 · +375 (29) 224-32-43</p>
+  </div>
+</section>
 <section id="calc" class="container section">
   <h2>Калькулятор стоимости цветной печати на лазерном принтере</h2>
   <div class="calc-box">
@@ -325,6 +354,8 @@
 
 <section id="how" class="container section">
   <h2>Как заказать</h2>
+  <p style="margin:-4px 0 12px;font-size:14px;color:#64748b">Не уверены, что именно нужно?
+     <a href="assistant.html" data-assistant="" style="color:#2563eb;font-weight:600">Подберём за 1 минуту →</a></p>
   <ol class="steps">
     <li><b>Выберите услугу</b><p>Найдите товар в каталоге, задайте параметры и посмотрите цену.</p></li>
     <li><b>Отправьте заявку</b><p>Через форму на сайте, по телефону, в Viber или Telegram.</p></li>
@@ -356,7 +387,7 @@
   <div class="container footer-grid">
     <div><div class="footer-logo">Бренд Медиа плюс</div><p>Печати, штампы и оперативная полиграфия в Берёзе. Работаем без НДС.</p></div>
     <div><b>Услуги</b><a href="pechati-bereza.php">Печати в Берёзе</a><a href="vizitki-bereza.php">Визитки в Берёзе</a><a href="chip-domofona-bereza.php">Чип для домофона</a><a href="promo.html">Восстановление подушек</a></div>
-    <div><b>Клиентам</b><a href="index.html#how">Как заказать</a><a href="info.html">Полезная информация</a><a href="contacts.html">Контакты и реквизиты</a><a href="privacy.html">Политика конфиденциальности</a></div>
+    <div><b>Клиентам</b><a href="assistant.html">Подобрать печать и оснастку</a><a href="index.html#how">Как заказать</a><a href="info.html">Полезная информация</a><a href="contacts.html">Контакты и реквизиты</a><a href="privacy.html">Политика конфиденциальности</a><a href="https://www.instagram.com/brendmediaplus/" target="_blank" rel="noopener">Instagram</a></div>
     <div><b>Контакты</b><a href="tel:+375292243243">+375 (29) 224-32-43</a><a href="tel:+375164334645">+375 (1643) 3-46-45</a><a href="mailto:gazeta_media@mail.ru">gazeta_media@mail.ru</a><span>Берёза, ул. В. Ленина, 66, ТЦ «7Небо», оф. 334</span></div>
   </div>
   <div class="container footer-bottom">© Бренд Медиа плюс, 2026 · ООО «Бренд Медиа плюс», УНП 291480273</div>
@@ -366,15 +397,17 @@
   <a href="viber://chat?number=%2B375292243243" class="mbar-viber"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a3 3 0 0 1 3-2h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-4 4v-4H7a3 3 0 0 1-3-3z"/><path d="M9 7.5c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.4-2-1.500-2.500-2.500l1-1-1-2z"/></svg><span>Viber</span></a>
   <a href="https://t.me/brendmedia" target="_blank" rel="noopener" class="mbar-tg"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-3 18-7-5-4 4v-6l10-8-13 7-3-1z"/></svg><span>Telegram</span></a>
   <a href="index.html#catalog"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Каталог</span></a>
+  <a href="assistant.html" data-assistant=""><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2"/><circle cx="12" cy="12" r="4.2"/></svg><span>Подбор</span></a>
 </nav>
 <script src="js/init-data.js?v=3"></script>
 <script src="js/data.js?v=3"></script>
 <script src="js/calc.js?v=3"></script>
 <script src="js/product-router.js?v=3"></script>
 <script src="js/search.js?v=3"></script>
-<script src="js/catalog.js?v=3"></script>
+<script src="js/catalog.js?v=4"></script>
 <script src="js/promo-home.js?v=3"></script>
 <script src="js/seo.js?v=3"></script>
 <script src="js/home-extra.js?v=3"></script>
+<script src="js/assistant-widget.js?v=5" defer></script>
 </body>
 </html>

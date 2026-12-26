@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Примеры работ — админка nomo.by</title>
+<style>
+  :root { --bd:#e2e8f0; --txt:#0f172a; --mut:#64748b; --acc:#2563eb; --ok:#16a34a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:#fff; font-size:14px; }
+  .wrap { padding: 4px 2px 40px; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  .sub { color: var(--mut); font-size: 13px; margin: 0 0 16px; line-height:1.5; }
+  .sub a { color: var(--acc); font-weight:600; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+  button, input, select, textarea { font: inherit; }
+  button { padding:8px 13px; border:1px solid var(--bd); border-radius:8px; background:#fff; cursor:pointer; font-weight:600; }
+  button.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
+  button.dan { color:#dc2626; border-color:#fecaca; }
+  button:hover { background:#f1f5f9; }
+  button.pri:hover { background:#1d4ed8; }
+  button.pri[disabled] { opacity:.6; cursor:default; }
+  .login { background:#f8fafc; border:1px solid var(--bd); border-radius:12px; padding:24px; text-align:center; }
+  .login a { color: var(--acc); font-weight: 700; }
+  .card { border:1px solid var(--bd); border-radius:12px; padding:14px; margin-bottom:12px; background:#fff; }
+  .card.off { opacity:.55; background:#f8fafc; }
+  .card-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .card-top b { font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; }
+  .fld { display:flex; flex-direction:column; gap:4px; }
+  .fld.full { grid-column: 1 / -1; }
+  label { font-size:12px; font-weight:600; color:var(--mut); }
+  input[type=text], input[type=number], textarea { padding:8px 10px; border:1px solid var(--bd); border-radius:8px; width:100%; background:#fff; }
+  textarea { resize: vertical; min-height:56px; line-height:1.45; }
+  .types { display:flex; gap:6px; flex-wrap:wrap; }
+  .types label { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--bd); border-radius:999px; padding:5px 10px; cursor:pointer; font-size:12.5px; font-weight:600; color:var(--txt); background:#fff; }
+  .types input { margin:0; }
+  .types label:has(input:checked) { background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; }
+  .row-check { display:flex; align-items:center; gap:8px; }
+  .row-check label { font-size:13px; color:var(--txt); font-weight:600; }
+  .badge { font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:#dcfce7; color:#15803d; }
+  .badge.off { background:#f1f5f9; color:var(--mut); }
+  .toast { position:fixed; right:16px; bottom:16px; background:#0f172a; color:#fff; padding:11px 16px; border-radius:10px; font-size:13.5px; font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.on { opacity:1; }
+  .empty { padding:30px; text-align:center; color:var(--mut); border:1px dashed var(--bd); border-radius:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Примеры работ и сроки</h1>
+  <p class="sub">Эти карточки показываются на посадочных страницах: <a href="pechati-bereza.php" target="_blank">печати</a>, <a href="vizitki-bereza.php" target="_blank">визитки</a>, <a href="chip-domofona-bereza.php" target="_blank">чипы</a>. Пример попадает на страницу, если его типы совпадают с типами товара этой услуги и включён флажок «Показывать».</p>
+
+  <div id="login" class="login" hidden>
+    <b>Нужен вход в админку</b>
+    <p class="sub">Войдите в <a href="admin.html" target="_top">admin.html</a> и вернитесь на вкладку.</p>
+    <button type="button" onclick="load()">Проверить снова</button>
+  </div>
+
+  <div id="app" hidden>
+    <div class="bar">
+      <button type="button" class="pri" id="saveAllBtn">Сохранить все изменения</button>
+      <button type="button" id="addBtn">+ Добавить пример</button>
+      <button type="button" id="reloadBtn">Обновить</button>
+      <span id="counter" style="margin-left:auto;color:var(--mut);font-size:13px;font-weight:600"></span>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var TOKEN = '';
+try { TOKEN = localStorage.getItem('bm_admin_token') || ''; } catch (e) { TOKEN = ''; }
+
+var TYPE_LABELS = {
+  seal: 'Печати', stamp: 'Штампы', paint: 'Краска/подушки', card: 'Визитки',
+  flyer: 'Листовки', booklet: 'Буклеты', brochure: 'Брошюры', chip: 'Чипы домофона',
+  photo: 'Фото', print: 'Печать документов'
+};
+var ALL = [];
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(function () { t.classList.remove('on'); }, 2200);
+}
+function esc(s) { var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
+
+function api(opts) {
+  opts = opts || {};
+  return fetch('api/works.php', {
+    method: opts.method || 'GET',
+    headers: { 'X-Admin-Token': TOKEN, 'Content-Type': 'application/json' },
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  }).then(function (r) { return r.json(); });
+}
+
+function typesField(item) {
+  var out = '<div class="fld full"><label>Показывать на страницах услуги (типы товара)</label><div class="types">';
+  Object.keys(TYPE_LABELS).forEach(function (t) {
+    var on = (item.types || []).indexOf(t) !== -1;
+    out += '<label><input type="checkbox" data-t="' + t + '"' + (on ? ' checked' : '') + '> ' + TYPE_LABELS[t] + '</label>';
+  });
+  return out + '</div></div>';
+}
+
+function render() {
+  var html = '';
+  ALL.forEach(function (item, i) {
+    html += '<div class="card' + (item.published ? '' : ' off') + '" data-i="' + i + '">' +
+      '<div class="card-top">' +
+        '<b>' + esc(item.title || 'Без названия') + '</b>' +
+        '<span class="badge' + (item.published ? '' : ' off') + '">' + (item.published ? 'Показывается' : 'Скрыт') + '</span>' +
+        '<span style="margin-left:auto;display:flex;gap:6px">' +
+          '<button type="button" data-up="' + i + '" title="Выше">↑</button>' +
+          '<button type="button" data-down="' + i + '" title="Ниже">↓</button>' +
+          '<button type="button" class="dan" data-del="' + i + '">Удалить</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="grid">' +
+        '<div class="fld"><label>Название *</label><input type="text" data-f="title" value="' + esc(item.title) + '"></div>' +
+        '<div class="fld"><label>Клиент / город</label><input type="text" data-f="client" value="' + esc(item.client) + '"></div>' +
+        '<div class="fld"><label>Срок выполнения *</label><input type="text" data-f="timeline" value="' + esc(item.timeline) + '" placeholder="1 рабочий день"></div>' +
+        '<div class="fld"><label>Когда выполнено</label><input type="text" data-f="date" value="' + esc(item.date) + '" placeholder="2026-01"></div>' +
+        '<div class="fld full"><label>Что сделали</label><textarea data-f="description">' + esc(item.description) + '</textarea></div>' +
+        '<div class="fld full"><label>Результат</label><textarea data-f="result">' + esc(item.result) + '</textarea></div>' +
+        '<div class="fld"><label>Порядок (меньше — выше)</label><input type="number" data-f="sortOrder" value="' + (item.sortOrder || 100) + '"></div>' +
+        '<div class="fld"><label>Публикация</label><div class="row-check"><input type="checkbox" data-f="published"' + (item.published ? ' checked' : '') + ' id="pub' + i + '"><label for="pub' + i + '">Показывать на сайте</label></div></div>' +
+        typesField(item) +
+      '</div></div>';
+  });
+  document.getElementById('list').innerHTML = html || '<div class="empty">Примеров пока нет — нажмите «+ Добавить пример»</div>';
+  document.getElementById('counter').textContent = ALL.length + ' примеров · ' +
+    ALL.filter(function (x) { return x.published; }).length + ' показывается';
+  bind();
+}
+
+function collect(el) {
+  var card = el.closest('.card');
+  var i = Number(card.getAttribute('data-i'));
+  var item = ALL[i];
+  card.querySelectorAll('[data-f]').forEach(function (f) {
+    var k = f.getAttribute('data-f');
+    if (k === 'published') item.published = f.checked;
+    else if (k === 'sortOrder') item.sortOrder = Number(f.value || 100);
+    else item[k] = f.value;
+  });
+  var types = [];
+  card.querySelectorAll('[data-t]').forEach(function (cb) { if (cb.checked) types.push(cb.getAttribute('data-t')); });
+  item.types = types;
+  render();
+}
+
+function bind() {
+  document.querySelectorAll('[data-f]').forEach(function (f) {
+    f.onchange = function () { collect(f); };
+  });
+  document.querySelectorAll('[data-t]').forEach(function (cb) {
+    cb.onchange = function () { collect(cb); };
+  });
+  document.querySelectorAll('[data-del]').forEach(function (b) {
+    b.onclick = function () {
+      if (!confirm('Удалить этот пример?')) return;
+      ALL.splice(Number(b.getAttribute('data-del')), 1);
+      render(); toast('Удалено — не забудьте «Сохранить»');
+    };
+  });
+  document.querySelectorAll('[data-up],[data-down]').forEach(function (b) {
+    b.onclick = function () {
+      var dir = b.hasAttribute('data-up') ? -1 : 1;
+      var i = Number(b.getAttribute('data-up') !== null ? b.getAttribute('data-up') : b.getAttribute('data-down'));
+      var j = i + dir;
+      if (j < 0 || j >= ALL.length) return;
+      var t = ALL[i]; ALL[i] = ALL[j]; ALL[j] = t;
+      ALL.forEach(function (x, k) { x.sortOrder = (k + 1) * 10; });
+      render();
+    };
+  });
+}
+
+function load() {
+  if (!TOKEN) { document.getElementById('login').hidden = false; document.getElementById('app').hidden = true; return; }
+  document.getElementById('login').hidden = true;
+  document.getElementById('app').hidden = false;
+  api().then(function (d) {
+    if (!d || !d.ok) { document.getElementById('login').hidden = false; document.getElementById('app').hidden = true; return; }
+    ALL = (d.items || []).map(function (x) {
+      return {
+        id: x.id || ('w-' + Math.random().toString(36).slice(2, 8)),
+        types: Array.isArray(x.types) ? x.types : ['seal'],
+        title: x.title || '', client: x.client || '', description: x.description || '',
+        timeline: x.timeline || '', result: x.result || '', date: x.date || '',
+        published: !!x.published, sortOrder: Number(x.sortOrder || 100)
+      };
+    });
+    render();
+  });
+}
+
+document.getElementById('addBtn').onclick = function () {
+  ALL.push({
+    id: 'w-' + Date.now().toString(36),
+    types: ['seal'], title: 'Новый пример работы', client: '', description: '',
+    timeline: '1 рабочий день', result: '', date: '', published: false, sortOrder: (ALL.length + 1) * 10
+  });
+  render();
+  var inputs = document.querySelectorAll('.card input[data-f="title"]');
+  if (inputs.length) inputs[inputs.length - 1].focus();
+};
+
+document.getElementById('saveAllBtn').onclick = function () {
+  var btn = this;
+  var missing = ALL.some(function (x) { return !x.title || !x.timeline; });
+  if (missing && !confirm('У некоторых примеров нет названия или срока. Сохранить всё равно?')) return;
+  btn.disabled = true; btn.textContent = 'Сохраняю…';
+  api({ method: 'POST', body: { items: ALL } }).then(function (d) {
+    btn.disabled = false; btn.textContent = 'Сохранить все изменения';
+    if (d && d.ok) toast('Сохранено: ' + d.count + ' примеров. На посадочных страницах уже обновлено.');
+    else toast((d && d.error) || 'Ошибка сохранения');
+    load();
+  }).catch(function () { btn.disabled = false; btn.textContent = 'Сохранить все изменения'; toast('Ошибка сети'); });
+};
+
+document.getElementById('reloadBtn').onclick = load;
+load();
+</script>
+</body>
+</html>

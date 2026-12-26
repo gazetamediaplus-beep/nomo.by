@@ -1,0 +1,94 @@
+<!-- ============================================================
+     КУДА ВСТРОИТЬ АССИСТЕНТА — готовые блоки для вставки
+     Файл: snippet-cta.html  (справочный, на сервер не загружается)
+     Все блоки работают и без JavaScript: это обычные ссылки на
+     assistant.html. Если подключён js/assistant-widget.js, клик
+     открывает подбор в модальном окне прямо на странице.
+     ============================================================ -->
+
+
+<!-- ▸ 0. ОДИН РАЗ НА ВСЕХ СТРАНИЦАХ — перед закрывающим </body> -->
+<script src="js/assistant-widget.js?v=5" defer></script>
+
+<!-- варианты подключения:
+     <script src="js/assistant-widget.js?v=5" defer
+             data-src="assistant.html" data-delay="45"
+             data-label="Подобрать за 1 минуту"></script>
+     data-delay="0" — отключить всплывающее приглашение -->
+
+
+<!-- ▸ 1. ГЛАВНАЯ, ПЕРВЫЙ ЭКРАН — третья кнопка рядом с «Выбрать услугу» -->
+<div class="hero-actions">
+  <a href="#catalog" class="btn btn-large">Выбрать услугу</a>
+  <a href="assistant.html" data-assistant="" class="btn btn-outline btn-large">Подобрать за 1 минуту</a>
+  <a href="tel:+375292243243" class="btn btn-outline btn-large">Позвонить</a>
+</div>
+
+
+<!-- ▸ 2. ГЛАВНАЯ — БЛОК ПЕРЕД КАЛЬКУЛЯТОРОМ (section id="calc")
+     Логика размещения: калькулятор отвечает «сколько стоит», когда клиент
+     уже знает параметры. Ассистент отвечает «что мне нужно» — значит он
+     должен стоять ДО калькулятора и каталога. -->
+<style>
+  .bm-cta{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:16px;padding:22px;margin:8px 0 4px}
+  .bm-cta h2{margin:0 0 8px;font-size:22px}
+  .bm-cta p{margin:0 0 14px;color:#475569;font-size:15px;line-height:1.55;max-width:70ch}
+  .bm-cta-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .bm-cta-chips a{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;
+    background:#fff;border:1px solid #c7d2fe;color:#1e3a8a;font-weight:600;font-size:14px;text-decoration:none;
+    transition:transform .15s ease,box-shadow .15s ease}
+  .bm-cta-chips a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,.15)}
+  .bm-cta-note{margin:12px 0 0;font-size:12.5px;color:#64748b}
+</style>
+<section class="container section">
+  <div class="bm-cta">
+    <h2>Не знаете, что именно нужно?</h2>
+    <p>Отвечу на пару вопросов — или напишите своими словами, надиктуйте голосом. Определю, что вам подходит:
+      круглая печать, штамп, только клише или оснастка, краска — и покажу предварительный макет с ценой и сроком.
+      Точный эскиз подготовим по вашим документам и согласуем до изготовления.</p>
+    <div class="bm-cta-chips">
+      <a href="assistant.html" data-assistant="Нужна круглая печать для ООО, для договоров и банка">🔵 Печать для ООО</a>
+      <a href="assistant.html" data-assistant="Я ИП, нужна печать для счетов и актов">🔵 Печать для ИП</a>
+      <a href="assistant.html" data-assistant="Оснастка целая, нужно только клише (резину)">🔧 Только клише</a>
+      <a href="assistant.html" data-assistant="Хочу угловой штамп с реквизитами для накладных">📄 Штамп реквизитов</a>
+      <a href="assistant.html" data-assistant="Нужны визитки 500 штук">🖨 Визитки</a>
+    </div>
+    <p class="bm-cta-note">Обычно 1 рабочий день после согласования эскиза · без НДС · наличный и безналичный расчёт ·
+      Берёза, ТЦ «7Небо», офис 334</p>
+  </div>
+</section>
+
+
+<!-- ▸ 3. ГЛАВНАЯ — БЛОК «Как заказать» (section id="how"): пункт 0 -->
+<li><b>Не уверены в выборе?</b><p>Ассистент подберёт печать, штамп или клише под вашу задачу — <a href="assistant.html" data-assistant="">быстрый подбор</a>.</p></li>
+
+
+<!-- ▸ 4. МОБИЛЬНАЯ ПАНЕЛЬ (<nav class="mbar">) — пункт «Подбор» -->
+<a href="assistant.html" data-assistant=""><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2"/><circle cx="12" cy="12" r="4.2"/></svg><span>Подбор</span></a>
+
+
+<!-- ▸ 5. ПОСАДОЧНЫЕ СТРАНИЦЫ (pechati/vizitki/chip) — перед FAQ -->
+<section class="container section">
+  <h2>Подберём под вашу ситуацию</h2>
+  <p>Если не уверены в размере клише, типе оснастки или цвете оттиска — ответьте на несколько вопросов: покажу
+     предварительный макет, ближайший образец эскиза, цену и срок.</p>
+  <p><a class="btn btn-large" href="assistant.html" data-assistant="">Подобрать печать или штамп</a></p>
+</section>
+
+
+<!-- ▸ 6. СТРАНИЦЫ ТОВАРОВ — подсказка рядом с формой заявки -->
+<p style="margin:10px 0 0;font-size:13px;color:#64748b">
+  Сомневаетесь в параметрах? <a href="assistant.html" data-assistant="" style="color:#2563eb;font-weight:600">Подскажу за 1 минуту →</a>
+</p>
+
+
+<!-- ▸ 7. ФУТЕР — ссылка в колонке «Клиентам» -->
+<a href="assistant.html">Подобрать печать и оснастку</a>
+
+
+<!-- ▸ 8. ЦЕЛЬ В МЕТРИКЕ (рекомендуется) -->
+Виджет отправляет события:
+  open_assistant    — открытие подбора (кнопка, чип, приглашение)
+  assistant_seed    — старт с готовой фразой (клик по чипу)
+  assistant_order   — отправлена заявка из подбора
+Тип цели в Метрике: «JavaScript-событие», идентификатор — как выше.

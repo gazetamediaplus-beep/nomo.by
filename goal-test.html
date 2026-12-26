@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Проверка целей Яндекс.Метрики — nomo.by</title>
+<style>
+  :root { --bd:#e2e8f0; --txt:#0f172a; --mut:#64748b; --acc:#2563eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:#f8fafc; font-size:14px; }
+  .wrap { max-width: 900px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .sub { color:var(--mut); font-size:13.5px; line-height:1.55; margin:0 0 20px; }
+  .box { background:#fff; border:1px solid var(--bd); border-radius:12px; padding:16px; margin-bottom:14px; }
+  .box h2 { font-size:15px; margin:0 0 10px; }
+  .row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #f1f5f9; flex-wrap:wrap; }
+  .row:last-child { border-bottom:none; }
+  code { background:#0f172a; color:#34d399; padding:2px 8px; border-radius:6px; font-size:12.5px; font-weight:700; }
+  button { font:inherit; font-weight:600; padding:8px 14px; border-radius:8px; border:1px solid var(--bd); background:#fff; cursor:pointer; }
+  button:hover { background:#f1f5f9; }
+  button.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
+  button.pri:hover { background:#1d4ed8; }
+  .st { margin-left:auto; font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:#f1f5f9; color:var(--mut); }
+  .st.ok { background:#dcfce7; color:#15803d; }
+  .st.warn { background:#fef3c7; color:#b45309; }
+  .st.bad { background:#fee2e2; color:#b91c1c; }
+  .muted { color:var(--mut); font-size:12.5px; line-height:1.5; }
+  a { color:var(--acc); font-weight:600; }
+  .note { border-left:3px solid var(--acc); padding-left:12px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Проверка целей Яндекс.Метрики</h1>
+  <p class="sub">Откройте эту страницу на своём сайте (<code style="background:#e2e8f0;color:#0f172a">https://nomo.by/goal-test.html</code>) и нажмите кнопки — события отправятся в Метрику так же, как при реальном клике по телефону, Viber, Telegram и при отправке формы. Через несколько минут события появятся в отчёте «Конверсии».</p>
+
+  <div class="box">
+    <h2>Состояние счётчика</h2>
+    <div class="row">
+      <b>Библиотека Метрики</b>
+      <span class="st" id="ymLib">проверяю…</span>
+    </div>
+    <div class="row">
+      <b>Счётчик 114196323</b>
+      <span class="st" id="ymMain">—</span>
+    </div>
+    <div class="row">
+      <b>Счётчик 60170857</b>
+      <span class="st" id="ymExtra">—</span>
+    </div>
+    <div class="row">
+      <b>Код целей (js/metrika.js)</b>
+      <span class="st" id="goalCode">—</span>
+    </div>
+    <p class="muted" style="margin-top:10px">Если «Код целей» показывает «старая версия» — браузер отдал закэшированный файл. Откройте сайт в режиме инкогнито или обновите страницу с очисткой кэша (Ctrl+F5).</p>
+  </div>
+
+  <div class="box">
+    <h2>Отправить события (обязательные цели)</h2>
+    <div class="row"><b>Клик по телефону</b><code>click_phone</code><button class="pri" data-goal="click_phone">Отправить</button><span class="st" data-st="click_phone">не отправлено</span></div>
+    <div class="row"><b>Клик по Viber</b><code>click_viber</code><button class="pri" data-goal="click_viber">Отправить</button><span class="st" data-st="click_viber">не отправлено</span></div>
+    <div class="row"><b>Клик по Telegram</b><code>click_telegram</code><button class="pri" data-goal="click_telegram">Отправить</button><span class="st" data-st="click_telegram">не отправлено</span></div>
+    <div class="row"><b>Отправка формы (заявка)</b><code>send_form</code><button class="pri" data-goal="send_form">Отправить</button><span class="st" data-st="send_form">не отправлено</span></div>
+  </div>
+
+  <div class="box">
+    <h2>Дополнительные цели</h2>
+    <div class="row"><b>Клик по Instagram</b><code>click_instagram</code><button data-goal="click_instagram">Отправить</button><span class="st" data-st="click_instagram">не отправлено</span></div>
+    <div class="row"><b>Клик по e-mail</b><code>click_email</code><button data-goal="click_email">Отправить</button><span class="st" data-st="click_email">не отправлено</span></div>
+    <div class="row"><b>Копирование телефона</b><code>copy_phone</code><button data-goal="click_phone2" data-send="copy_phone">Отправить</button><span class="st" data-st="copy_phone">не отправлено</span></div>
+  </div>
+
+  <div class="box">
+    <h2>Как проверить, что цель сработала</h2>
+    <p class="muted">
+      1. Добавьте к адресу страницы <code style="background:#e2e8f0;color:#0f172a">?_ym_debug=1</code> и откройте консоль браузера (F12) —
+      Метрика печатает туда строки «Goal reached».<br>
+      2. Или в Метрике: «Отчёты» → «Конверсии» / «Цели» — события видны через несколько минут.<br>
+      3. Если цели в отчёте нет, но событие отправляется — значит цель ещё не создана в настройках счётчика.
+    </p>
+    <p class="muted note">
+      После проверки эту страницу можно удалить с хостинга — на работу сайта она не влияет.
+    </p>
+  </div>
+
+  <div class="box">
+    <h2>Ссылки на связь, найденные на этой странице</h2>
+    <div class="row"><b>tel:</b><span class="st" id="cntTel">—</span></div>
+    <div class="row"><b>viber:</b><span class="st" id="cntViber">—</span></div>
+    <div class="row"><b>telegram</b><span class="st" id="cntTg">—</span></div>
+    <p class="muted" style="margin-top:10px">Так можно убедиться, что на странице вообще есть ссылки, по которым срабатывают цели. Перейдите на главную или посадочную — счётчики там такие же.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var COUNTERS = [114196323, 60170857];
+
+  function set(id, text, cls) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'st ' + (cls || '');
+  }
+
+  // Состояние библиотеки
+  if (typeof window.ym === 'function') {
+    set('ymLib', 'загружена', 'ok');
+    // Проверяем, что счётчик реально инициализирован: ym добавляет счётчик в _ym
+    var host = window._ym || {};
+    setTimeout(function () {
+      set('ymMain', typeof window.ym === 'function' ? 'проверьте кнопками ниже' : '—', 'warn');
+      set('ymExtra', typeof window.ym === 'function' ? 'проверьте кнопками ниже' : '—', 'warn');
+    }, 1200);
+  } else {
+    set('ymLib', 'НЕ ЗАГРУЖЕНА', 'bad');
+    set('ymMain', 'нет', 'bad');
+    set('ymExtra', 'нет', 'bad');
+  }
+
+  // Определяем версию кода целей: новая версия ставит window.bmGoal
+  if (typeof window.bmGoal === 'function') {
+    set('goalCode', 'новая версия установлена', 'ok');
+  } else {
+    set('goalCode', 'СТАРАЯ ВЕРСИЯ — обновите js/metrika.js', 'warn');
+  }
+
+  // Отправка события
+  function fire(goalId) {
+    var sent = false;
+    if (typeof window.bmGoal === 'function') {
+      window.bmGoal(goalId);
+      sent = true;
+    } else if (typeof window.ym === 'function') {
+      for (var i = 0; i < COUNTERS.length; i++) {
+        try { window.ym(COUNTERS[i], 'reachGoal', goalId); } catch (e) {}
+      }
+      sent = true;
+    }
+    var el = document.querySelector('[data-st="' + goalId + '"]');
+    if (el) {
+      el.textContent = sent ? 'отправлено ✓' : 'код целей не найден';
+      el.className = 'st ' + (sent ? 'ok' : 'bad');
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goal]'), function (btn) {
+    btn.addEventListener('click', function () {
+      fire(btn.getAttribute('data-send') || btn.getAttribute('data-goal'));
+    });
+  });
+
+  // Считаем ссылки связи в разметке страницы
+  var links = document.querySelectorAll('a[href]');
+  var tel = 0, vib = 0, tg = 0;
+  Array.prototype.forEach.call(links, function (a) {
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) tel++;
+    else if (h.indexOf('viber:') === 0) vib++;
+    else if (h.indexOf('t.me') !== -1 || h.indexOf('tg://') === 0) tg++;
+  });
+  set('cntTel', tel ? 'найдено: ' + tel : 'не найдено', tel ? 'ok' : 'warn');
+  set('cntViber', vib ? 'найдено: ' + vib : 'не найдено', vib ? 'ok' : 'warn');
+  set('cntTg', tg ? 'найдено: ' + tg : 'не найдено', tg ? 'ok' : 'warn');
+})();
+</script>
+</body>
+</html>

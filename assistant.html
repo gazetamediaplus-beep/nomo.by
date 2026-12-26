@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow">
+<title>Подбор печати, штампа и оснастки — Бренд Медиа плюс, Берёза</title>
+<meta name="description" content="Ассистент подскажет, что именно вам нужно: печать, штамп, клише, оснастка, краска или визитки. Покажем предварительный макет, образец эскиза, цену и срок.">
+<link rel="canonical" href="https://nomo.by/assistant.html">
+<link rel="stylesheet" href="css/modern.css?v=3">
+<style>
+  .as-wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 60px; }
+  .as-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .as-grid { grid-template-columns: 1fr; } }
+  .as-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; overflow:hidden; }
+  .as-head { padding:14px 18px; border-bottom:1px solid #f1f5f9; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .as-head b { font-size:15px; }
+  .as-chat { padding:16px 18px; height:430px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; background:#f8fafc; }
+  .as-msg { max-width:88%; padding:11px 14px; border-radius:16px; font-size:14px; line-height:1.55; white-space:pre-wrap; }
+  .as-msg.bot { align-self:flex-start; background:#fff; border:1px solid #e2e8f0; border-bottom-left-radius:6px; color:#334155; }
+  .as-msg.user { align-self:flex-end; background:#2563eb; color:#fff; border-bottom-right-radius:6px; }
+  .as-msg b { color:#0f172a; } .as-msg.user b { color:#fff; }
+  .as-chips { padding:12px 18px; display:flex; flex-wrap:wrap; gap:8px; }
+  .as-chip { padding:9px 13px; border-radius:12px; border:1px solid #bfdbfe; background:#eff6ff; color:#1e40af; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; text-align:left; }
+  .as-chip small { display:block; font-size:11px; font-weight:500; color:#3b82f6; margin-top:2px; }
+  .as-chip:hover { background:#dbeafe; }
+  .as-inputbar { padding:12px 18px; border-top:1px solid #f1f5f9; display:flex; gap:8px; }
+  .as-inputbar input { flex:1; min-width:0; padding:12px 14px; border:1px solid #e2e8f0; border-radius:12px; font-size:14px; font-family:inherit; }
+  .as-btn { padding:0 16px; border-radius:12px; border:1px solid #e2e8f0; background:#fff; cursor:pointer; font-weight:700; font-size:14px; font-family:inherit; }
+  .as-btn.pri { background:#2563eb; color:#fff; border-color:#2563eb; }
+  .as-panel { padding:18px; position:sticky; top:14px; }
+  .as-panel h2 { margin:0 0 10px; font-size:16px; }
+  .as-preview { display:flex; justify-content:center; align-items:center; background:#fdfcf8; border:1px dashed #e2e8f0; border-radius:12px; padding:10px; min-height:150px; }
+  .as-preview img, .as-preview svg { max-width:100%; height:auto; }
+  .as-row { display:flex; gap:10px; margin-top:12px; }
+  .as-stat { flex:1; background:#eff6ff; border-radius:12px; padding:10px 12px; }
+  .as-stat.g { background:#ecfdf5; }
+  .as-stat small { display:block; font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#2563eb; }
+  .as-stat.g small { color:#059669; }
+  .as-list { margin:12px 0 0; padding-left:18px; font-size:13px; color:#475569; line-height:1.6; }
+  .as-warn { margin-top:10px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.5; }
+  .as-info { margin-top:10px; background:#f0fdf4; border:1px solid #bbf7d0; color:#14532d; border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.5; }
+  .as-inks { display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap; }
+  .as-ink { display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border:1px solid #e2e8f0; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; background:#fff; font-family:inherit; }
+  .as-ink.on { border-color:#2563eb; box-shadow:0 0 0 2px #dbeafe; }
+  .as-ink i { width:14px; height:14px; border-radius:50%; display:inline-block; }
+  .as-samples { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  .as-sample { border:1px solid #e2e8f0; border-radius:10px; background:#fdfcf8; padding:5px; cursor:pointer; }
+  .as-sample.on { border-color:#2563eb; box-shadow:0 0 0 2px #dbeafe; }
+  .as-sample img { width:100%; height:78px; object-fit:contain; display:block; }
+  .as-sample span { display:block; font-size:10px; color:#64748b; text-align:center; margin-top:2px; }
+  .as-order { margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+  .as-order input { padding:11px 13px; border:1px solid #e2e8f0; border-radius:10px; font-size:14px; font-family:inherit; width:100%; }
+  .as-order button { padding:12px; border-radius:12px; border:none; background:#2563eb; color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; }
+  .as-links { display:flex; gap:8px; margin-top:8px; }
+  .as-links a { flex:1; text-align:center; padding:9px 4px; border-radius:10px; border:1px solid #e2e8f0; font-size:12.5px; font-weight:700; text-decoration:none; color:#0f172a; background:#fff; }
+  .as-empty { color:#94a3b8; font-size:13px; text-align:center; padding:24px 6px; line-height:1.5; }
+  .as-field { margin-top:9px; }
+  .as-field label { display:block; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#94a3b8; margin-bottom:3px; }
+  .as-field input { width:100%; padding:9px 11px; border:1px solid #e2e8f0; border-radius:9px; font-size:14px; font-family:inherit; }
+
+  /* Режим встраивания (assistant.html?embed=1 — открывается в модалке виджета) */
+  html.as-embed body { background:#fff; }
+  html.as-embed .as-wrap { max-width:none; padding:8px 10px 14px; }
+  html.as-embed .as-wrap > h1, html.as-embed .as-wrap > p { display:none; }
+  html.as-embed .as-grid { grid-template-columns:1fr; gap:12px; }
+  html.as-embed .as-chat { height:300px; }
+  html.as-embed .as-panel { position:static; padding:14px; }
+  @media (min-width:840px) {
+    html.as-embed .as-grid { grid-template-columns:1.05fr .95fr; }
+    html.as-embed .as-chat { height:400px; }
+    html.as-embed .as-panel { position:sticky; top:0; }
+  }
+</style>
+</head>
+<body>
+<div class="as-wrap">
+  <h1 style="margin:4px 0 6px;font-size:24px">Что вам подобрать?</h1>
+  <p style="color:#64748b;margin:0 0 16px;font-size:14px;line-height:1.55">
+    Ассистент «Бренд Медиа плюс» поможет определить, что именно нужно: печать или штамп, только клише,
+    новую оснастку, подушку, краску — или визитки и полиграфию. Покажем предварительный макет, подберём
+    образец эскиза, назовём цену и срок.
+  </p>
+
+  <div class="as-grid">
+    <div class="as-card">
+      <div class="as-head">
+        <b>Диалог подбора</b>
+        <button type="button" class="as-btn" id="restartBtn" style="padding:7px 12px;font-size:12px">Начать заново</button>
+      </div>
+      <div class="as-chat" id="chat"></div>
+      <div class="as-chips" id="chips"></div>
+      <div class="as-inputbar">
+        <button type="button" class="as-btn" id="micBtn" title="Надиктовать голосом">🎙</button>
+        <input id="in" type="text" placeholder="Например: оснастка сломалась, нужно только клише для печати ООО…" autocomplete="off">
+        <button type="button" class="as-btn pri" id="sendBtn">Отправить</button>
+      </div>
+    </div>
+
+    <div class="as-card as-panel">
+      <h2>Предварительный макет</h2>
+      <div class="as-preview" id="preview"><div class="as-empty">Здесь появится макет,<br>когда определимся с задачей</div></div>
+      <div class="as-inks" id="inks"></div>
+      <div id="fields"></div>
+      <h2 style="margin-top:16px">Образцы эскизов</h2>
+      <p style="font-size:12px;color:#64748b;margin:0 0 4px;line-height:1.45">Нажмите на образец — подставим его компоновку. Свои примеры добавляются в <code style="background:#f1f5f9;padding:1px 4px;border-radius:4px">images/escizy/</code>.</p>
+      <div class="as-samples" id="samples"></div>
+      <div id="solution"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/*
+ * Ассистент подбора для сайта nomo.by — автономная версия.
+ *
+ * Работает без внешних сервисов: разбор свободной речи — встроенный,
+ * образцы эскизов берутся из images/escizy/escizy.json, заявка уходит
+ * в api/leads.php (файл из пакета обновления).
+ *
+ * Опционально: если у вас поднята ИИ-панель с DeepSeek/Qwen, впишите её
+ * адрес в AI_ENDPOINT — ассистент начнёт понимать сложные формулировки.
+ *
+ * ⚙️ ЦВЕТА И ЦЕНЫ — в объекте CFG ниже. Меняйте под свой прайс.
+ */
+var AI_ENDPOINT = '';
+
+var CFG = {
+  phone: '+375292243243',
+  phoneLabel: '+375 (29) 224-32-43',
+  viber: 'viber://chat?number=%2B375292243243',
+  telegram: 'https://t.me/brendmedia',
+  email: 'gazeta_media@mail.ru',
+  address: 'Берёза, ул. В. Ленина, 66, ТЦ «7Небо», оф. 334',
+  leads: 'api/leads.php',
+  samples: 'images/escizy/escizy.json',
+  inkSurcharge: 15,
+  prices: {
+    seal: 'от 85 BYN', kopia: 'от 40 BYN',
+    stamps: { '38×14 мм': '35 BYN', '47×18 мм': '40 BYN', '59×23 мм': '45 BYN', '60×40 мм': '72 BYN', '75×37 мм': '75 BYN' },
+    clishe: 'от 25 BYN', tooling: 'от 20 BYN', pad: 'от 15 BYN', ink: 'от 15 BYN',
+    poly: { card: 'от 23 BYN', flyer: 'от 5 BYN', booklet: 'от 5 BYN', photo: 'от 0.50 BYN/шт', print: 'от 0.20 BYN/стр.' }
+  },
+  inks: [
+    { id: 'blue', label: 'Синяя', hex: '#1e3a8a', sur: false, note: 'входит в цену' },
+    { id: 'black', label: 'Чёрная', hex: '#111827', sur: true, note: '+' + 15 + ' BYN' },
+    { id: 'red', label: 'Красная', hex: '#b91c1c', sur: true, note: '+' + 15 + ' BYN' }
+  ],
+  process: [
+    'Вы описываете задачу — ассистент определяет, что нужно: печать, штамп, клише, оснастка, краска или полиграфия.',
+    'Вы приносите документы в офис или присылаете их в Telegram / на e-mail (фото свидетельства, юридический адрес).',
+    'Мы готовим эскиз по вашим точным данным и показываем его на согласование и проверку.',
+    'Только после согласования — изготовление, обычно 1 рабочий день.'
+  ],
+  disclaimer: 'Показанный макет — предварительный вариант: он помогает выбрать форму, размер и компоновку текста. Точный эскиз подготовим по вашим документам и пришлём на согласование и проверку. Печать или штамп изготавливаем только после вашего согласия.'
+};
+
+(function () {
+  var chatEl = document.getElementById('chat'), chipsEl = document.getElementById('chips'),
+      inEl = document.getElementById('in'), previewEl = document.getElementById('preview'),
+      fieldsEl = document.getElementById('fields'), solutionEl = document.getElementById('solution'),
+      inksEl = document.getElementById('inks'), samplesEl = document.getElementById('samples');
+
+  var answers = {}, solution = null, edit = null, inkId = 'blue', samples = [], applied = null, busy = false;
+
+  /* --- режим встраивания и связь с assistant-widget.js --- */
+  if (/[?&]embed=1/.test(location.search)) {
+    document.documentElement.className += ' as-embed';
+  }
+  function toParent(type, extra) {
+    try {
+      if (window.parent && window.parent !== window) {
+        var m = { type: 'bm-agent:' + type };
+        for (var k in (extra || {})) m[k] = extra[k];
+        window.parent.postMessage(m, '*');
+      }
+    } catch (e) {}
+  }
+  function seedText(text) {
+    text = String(text || '').trim();
+    if (!text || busy) return;
+    say(text, 'user');
+    var step = nextStep();
+    if (step && !step.o) { answers[step.id] = text; advance(); return; }
+    applyFree(text);
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'bm-seed' && typeof d.text === 'string') seedText(d.text);
+  });
+
+  var INTENTS = [
+    ['make', 'Печать или штамп — изготовить', ''],
+    ['clishe', 'Только клише (резину)', 'оснастка своя — дешевле'],
+    ['tooling', 'Только новую оснастку', 'переставим ваше клише'],
+    ['pad', 'Подушку / восстановление', ''],
+    ['ink', 'Краску или заправку', ''],
+    ['polygraphy', 'Визитки или полиграфию', 'листовки, буклеты, фото'],
+    ['help', 'Не знаю — помогите выбрать', '']
+  ];
+  var KINDS = [
+    ['seal', 'Печать (круглая)', ''], ['corner', 'Штамп документов и реквизитов', ''],
+    ['kopia', 'Штамп «Копия верна»', ''], ['datter', 'Штамп с датой (датер)', ''],
+    ['facsimile', 'Факсимиле подписи', ''], ['doctor', 'Печать врача', ''],
+    ['triangle', 'Треугольный штамп', ''], ['oval', 'Овальный / экслибрис', ''],
+    ['help', 'Не знаю — подскажете?', '']
+  ];
+  var WHO = [['org', 'Организация (ООО, ОАО…)', ''], ['ip', 'Индивидуальный предприниматель', ''],
+             ['doctor', 'Врач', ''], ['person', 'Частное лицо', '']];
+  var PURPOSE = [
+    ['contracts', 'Договоры, счета, акты', ''], ['invoices', 'Накладные и реквизиты', ''],
+    ['copies', 'Заверение копий', ''], ['orders', 'Приказы, письма, даты', ''],
+    ['prescriptions', 'Рецепты и мед. документы', ''], ['personal', 'Для личных нужд', 'экслибрис, подарок']];
+  var DATAWAYS = [
+    ['here', 'Напишу данные сейчас', 'название, город, УНП'],
+    ['photo', 'Пришлю фото свидетельства', 'в Telegram или на почту'],
+    ['office', 'Принесу документы в офис', ''],
+    ['sample', 'Покажите образец эскиза', 'данные внесём сами']];
+  var TOOLINGS = [['auto', 'Автоматическая оснастка', ''], ['premium', 'Премиум / металлическая', ''],
+                  ['wood', 'Ручная деревянная', 'бюджет']];
+  var POLY = [['card', 'Визитки 90×50 мм', ''], ['flyer', 'Листовки и флаеры', ''],
+              ['booklet', 'Буклеты, евробуклеты', ''], ['photo', 'Фото, фотомагниты', ''],
+              ['print', 'Печать документов, копии', '']];
+  var URGENCY = [['urgent', 'Как можно скорее', ''], ['normal', 'Не срочно', '']];
+
+  var MAKE = ['make', 'help'], PARTS = ['clishe', 'tooling', 'pad', 'ink'];
+  var FLOW = [
+    { id: 'intent', q: 'Что вам нужно? Выберите самое близкое — остальное подскажу.', o: INTENTS,
+      h: 'Можно написать своими словами или надиктовать голосом.' },
+    { id: 'polyKind', q: 'Какая полиграфия нужна?', o: POLY, ap: ['polygraphy'] },
+    { id: 'kind', q: 'Какое изделие делаем?', o: KINDS, ap: MAKE.concat(PARTS),
+      h: 'Если не уверены — выберите «Не знаю», определим по назначению.' },
+    { id: 'forWho', q: 'Для кого делаем?', o: WHO, ap: MAKE.concat(PARTS) },
+    { id: 'purpose', q: 'Для чего будете использовать?', o: PURPOSE, ap: MAKE,
+      h: 'От этого зависят размер клише, формат и оснастка.' },
+    { id: 'dataWay', q: 'Как удобнее передать точные данные для эскиза?', o: DATAWAYS, ap: MAKE.concat(PARTS),
+      h: 'Макет сейчас — предварительный. Название и адрес внесём по документам и пришлём эскиз на согласование.' },
+    { id: 'name', q: 'Напишите название полностью — как должно стоять на печати.', ap: MAKE, inp: 'text',
+      ph: 'Например: Общество с ограниченной ответственностью «Вектор»' },
+    { id: 'city', q: 'Укажите населённый пункт — он ставится на круглой печати.', ap: MAKE, inp: 'text', ph: 'Например: Берёза' },
+    { id: 'unp', q: 'УНП, если хотите видеть его на оттиске (необязательно).', ap: MAKE, inp: 'optional', ph: '9 цифр УНП' },
+    { id: 'tooling', q: 'Какая оснастка удобнее?', o: TOOLINGS, ap: MAKE.concat(['clishe', 'pad', 'ink']),
+      h: 'Автоматическая — нажал и готово.' },
+    { id: 'inkColor', q: 'Цвет оттиска?', o: [['blue', 'Синяя (входит в цену)', ''], ['black', 'Чёрная (+' + CFG.inkSurcharge + ' BYN)', ''], ['red', 'Красная (+' + CFG.inkSurcharge + ' BYN)', '']],
+      ap: MAKE.concat(PARTS), h: 'Чёрный или красный — меняем краску и подушку, это +' + CFG.inkSurcharge + ' BYN.' },
+    { id: 'urgency', q: 'Насколько срочно?', o: URGENCY }
+  ];
+
+  function ink() {
+    for (var i = 0; i < CFG.inks.length; i++) if (CFG.inks[i].id === inkId) return CFG.inks[i];
+    return CFG.inks[0];
+  }
+
+  function nextStep() {
+    for (var i = 0; i < FLOW.length; i++) {
+      var s = FLOW[i];
+      if (s.id in answers && answers[s.id] !== undefined) continue;
+      if (s.ap && answers.intent && s.ap.indexOf(answers.intent) === -1) continue;
+      if (s.id === 'forWho' && (answers.kind === 'doctor' || answers.intent === 'polygraphy')) continue;
+      if ((s.id === 'name' || s.id === 'city' || s.id === 'unp') && answers.dataWay && answers.dataWay !== 'here') continue;
+      if (s.id === 'name' && answers.intent === 'polygraphy') continue;
+      if (s.id === 'city' && (answers.kind === 'facsimile' || answers.purpose === 'personal')) continue;
+      if (s.id === 'unp' && answers.forWho !== 'org' && answers.forWho !== 'ip') continue;
+      if ((s.id === 'tooling' || s.id === 'inkColor') && answers.intent === 'polygraphy') continue;
+      return s;
+    }
+    return null;
+  }
+
+  function say(t, who) {
+    var d = document.createElement('div');
+    d.className = 'as-msg ' + (who || 'bot');
+    d.innerHTML = t.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    chatEl.appendChild(d);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function renderChips(step) {
+    chipsEl.innerHTML = '';
+    if (!step || !step.o) return;
+    step.o.forEach(function (opt) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'as-chip';
+      b.innerHTML = opt[1] + (opt[2] ? '<small>' + opt[2] + '</small>' : '');
+      b.onclick = function () { choose(opt[0], opt[1]); };
+      chipsEl.appendChild(b);
+    });
+    if (step.inp === 'optional') {
+      var sk = document.createElement('button');
+      sk.type = 'button'; sk.className = 'as-chip'; sk.textContent = 'Пропустить';
+      sk.onclick = function () { choose(' ', 'Пропустить'); };
+      chipsEl.appendChild(sk);
+    }
+  }
+
+  function advance() {
+    var step = nextStep();
+    renderChips(step);
+    if (!step) { renderSolution(); return; }
+    var t = step.q;
+    if (step.h) t += '\n' + step.h;
+    if (step.ph) t += '\n' + step.ph;
+    say(t);
+    inEl.placeholder = step.ph || 'Напишите или надиктуйте своими словами…';
+  }
+
+  function choose(value, label) {
+    var step = nextStep();
+    if (!step) return;
+    say(label, 'user');
+    answers[step.id] = value;
+    if (step.id === 'inkColor') inkId = value;
+    advance();
+  }
+
+  /* ---------------- разбор свободной речи ---------------- */
+  var CITIES = ['Берёза','Белоозёрск','Брест','Кобрин','Пружаны','Ивацевичи','Дрогичин','Минск','Слуцк','Барановичи','Пинск','Гродно','Гомель'];
+  function parseFree(text) {
+    var t = text.toLowerCase(), out = {}, heard = [];
+    function re(r) { return r.test(t); }
+
+    if (re(/визитк|листовк|флаер|буклет|брошюр|фотограф|фото на|магнит|наклейк|распечата|копии документ/)) {
+      out.intent = 'polygraphy'; heard.push('полиграфию');
+      out.polyKind = re(/визитк/) ? 'card' : re(/листовк|флаер/) ? 'flyer' : re(/буклет|брошюр/) ? 'booklet' : re(/фото|магнит/) ? 'photo' : 'print';
+    } else if (re(/только клише|лишь клише|одно клише|резин|штемпельн|новое клише/)) { out.intent = 'clishe'; heard.push('только клише'); }
+    else if (re(/только оснастк|новая оснастк|лишь оснастк|корпус|переставить/)) { out.intent = 'tooling'; heard.push('только оснастку'); }
+    else if (re(/подушк/)) { out.intent = 'pad'; heard.push('подушку'); }
+    else if (re(/краск|заправ|чернил/)) { out.intent = 'ink'; heard.push('краску или заправку'); }
+    else if (re(/печать|штамп|клише|оснастк|экслибрис|факсимиле|датер/)) { out.intent = 'make'; heard.push('изготовление печати или штампа'); }
+
+    if (re(/копия верна|завер.*копи/)) { out.kind = 'kopia'; heard.push('штамп «Копия верна»'); }
+    else if (re(/факсимиле|моя подпись/)) { out.kind = 'facsimile'; heard.push('факсимиле'); }
+    else if (re(/датер|штамп.*дат/)) { out.kind = 'datter'; heard.push('датер'); }
+    else if (re(/треугольн/)) { out.kind = 'triangle'; heard.push('треугольный штамп'); }
+    else if (re(/овал|экслибрис|библиотек/)) { out.kind = 'oval'; heard.push('овальный штамп'); }
+    else if (re(/углов|прямоугольн|накладных|реквизиты/)) { out.kind = 'corner'; heard.push('угловой штамп'); }
+    else if (re(/врач|специальност|рецепт/)) { out.kind = 'doctor'; out.forWho = 'doctor'; heard.push('печать врача'); }
+    else if (re(/кругл/) || re(/(?:^|\s)печать(?:\s|,|\.|$)/)) { out.kind = 'seal'; heard.push('круглую печать'); }
+
+    if (!out.forWho) {
+      if (/(^|\s)ип([\s,.;:]|$)/.test(t) || re(/индивидуальн/)) { out.forWho = 'ip'; heard.push('вы ИП'); }
+      else if (/(^|[^а-яё])(ооо|оао|зао|чтуп|чуп|суз)([^а-яё]|$)/.test(t)) { out.forWho = 'org'; heard.push('вы организация'); }
+      else if (re(/для себя|частное лицо|мне лично/)) { out.forWho = 'person'; }
+    }
+    if (re(/договор|сч[её]т|акт|банк|тендер/)) { out.purpose = 'contracts'; heard.push('для договоров и счетов'); }
+    else if (re(/накладн|реквизит/)) { out.purpose = 'invoices'; heard.push('для накладных'); }
+    else if (re(/копи|архив/)) { out.purpose = 'copies'; heard.push('для заверения копий'); }
+    else if (re(/приказ|писем|входящ|дат/)) { out.purpose = 'orders'; heard.push('для приказов и писем'); }
+    else if (re(/рецепт|медицин|пациент/)) { out.purpose = 'prescriptions'; }
+    else if (re(/книг|подарок|себе|личн/)) { out.purpose = 'personal'; }
+
+    if (re(/пришлю фото|фото свидет|скину фото|вышлю фото/)) { out.dataWay = 'photo'; heard.push('фото документов'); }
+    else if (re(/принесу|подъеду|заеду|в офис|приду/)) { out.dataWay = 'office'; heard.push('документы в офис'); }
+    else if (re(/покажите пример|покажите образец|просто образец|данные потом/)) { out.dataWay = 'sample'; heard.push('образец эскиза'); }
+
+    if (re(/деревян|бюджет|эконом|подешев/)) out.tooling = 'wood';
+    else if (re(/металл|премиум/)) out.tooling = 'premium';
+    else if (re(/автомат/)) out.tooling = 'auto';
+
+    if (re(/черн(ый|ое|ую)/)) { out.inkColor = 'black'; heard.push('чёрный цвет (+' + CFG.inkSurcharge + ' BYN)'); }
+    else if (re(/красн(ый|ое|ую)/)) { out.inkColor = 'red'; heard.push('красный цвет (+' + CFG.inkSurcharge + ' BYN)'); }
+    else if (re(/син(ий|яя|им)/)) out.inkColor = 'blue';
+
+    if (re(/срочно|сегодня|завтра|как можно скорее/)) { out.urgency = 'urgent'; heard.push('срочно'); }
+
+    var u = text.match(/\b(\d{9})\b/);
+    if (u) { out.unp = u[1]; heard.push('УНП ' + u[1]); }
+
+    for (var i = 0; i < CITIES.length; i++) {
+      if (t.indexOf(CITIES[i].toLowerCase()) !== -1) { out.city = CITIES[i]; heard.push('город ' + CITIES[i]); break; }
+    }
+    var q = text.match(/[«"]([^«"]{3,80})["»]/);
+    if (q) { out.name = q[1].trim(); out.dataWay = out.dataWay || 'here'; heard.push('название «' + out.name + '»'); }
+    else {
+      var m = text.match(/(ООО|ОАО|ЗАО|ЧУП|ЧТУП|ИП)\s*[«"']?([А-ЯЁ][а-яё]+[^,.;\n]{1,40})/);
+      if (m) {
+        out.name = m[1] + ' «' + m[2].replace(/[»"]/g, '').trim() + '»';
+        out.forWho = out.forWho || (m[1] === 'ИП' ? 'ip' : 'org');
+        heard.push('название «' + out.name + '»');
+      }
+    }
+    return { out: out, heard: heard };
+  }
+
+  /* ---------------- рекомендации ---------------- */
+  function inferKind() {
+    if (answers.kind && answers.kind !== 'help') return answers.kind;
+    if (answers.purpose === 'copies') return 'kopia';
+    if (answers.purpose === 'invoices') return 'corner';
+    if (answers.purpose === 'orders') return 'datter';
+    if (answers.purpose === 'prescriptions') return 'doctor';
+    if (answers.purpose === 'personal') return 'oval';
+    if (answers.forWho === 'doctor') return 'doctor';
+    if (answers.forWho === 'person') return 'oval';
+    return 'seal';
+  }
+  function toolingText(intent) {
+    if (intent === 'clishe') return 'ваша оснастка (клише под неё)';
+    if (intent === 'tooling') return 'новая оснастка (клише переставим)';
+    if (answers.tooling === 'premium') return 'премиум-оснастка (композит / металл)';
+    if (answers.tooling === 'wood') return 'ручная деревянная оснастка';
+    return 'автоматическая пластиковая оснастка';
+  }
+  function timeline(extra) {
+    return (answers.urgency === 'urgent' ? 'Стараемся сделать в день обращения или за 1 рабочий день' : 'Обычно 1 рабочий день') +
+      ' — срок считаем от согласования эскиза' + (extra ? ', ' + extra : '');
+  }
+  function withInk(base) { var c = ink(); return c.sur ? base + ' + ' + CFG.inkSurcharge + ' BYN за цвет' : base; }
+
+  function pickSample(kind, who, lineCount) {
+    var pool = samples.filter(function (s) { return s.kind === kind; });
+    if (!pool.length) return null;
+    var exact = who ? pool.filter(function (s) { return s.forWho === who; }) : [];
+    if (exact.length) pool = exact;
+    var name = (answers.name || '');
+    // Круглая печать: длинное наименование -> образец Ø45 мм
+    if (kind === 'seal' && who !== 'ip' && name.length > 44) {
+      var wide = pool.filter(function (s) { return s.size.indexOf('45') !== -1; });
+      if (wide.length) return wide[0];
+    }
+    // Угловой штамп: 4 и больше строк -> образец 60x40, иначе 47x18
+    if (kind === 'corner') {
+      var ideal = lineCount >= 4 ? '60×40' : '47×18';
+      var m = pool.filter(function (s) { return s.size.indexOf(ideal) !== -1; });
+      if (m.length) return m[0];
+    }
+    return pool[0];
+  }
+
+  function documents(kind) {
+    var who = answers.forWho;
+    if (kind === 'facsimile') return ['Образец подписи в хорошем качестве (фото на белом листе)', 'Документ о полномочиях подписанта', 'Согласование эскиза'];
+    if (who === 'ip') return ['Заявление', 'Копия свидетельства о регистрации ИП', 'Паспорт при получении'];
+    if (who === 'doctor') return ['Заявление', 'Документ о врачебной специальности', 'Паспорт при получении'];
+    if (who === 'person') return ['Заявление', 'Текст и пожелания по оформлению', 'Паспорт при получении'];
+    if (kind === 'corner' || kind === 'kopia' || kind === 'datter')
+      return ['Заявление с оттиском круглой печати организации', 'Реквизиты для штампа (можно фото)', 'Паспорт, представителю — доверенность'];
+    return ['Заявление на изготовление печати', 'Копия устава со штампом регистрации или свидетельства', 'Паспорт, представителю — доверенность'];
+  }
+
+  var KL = { seal: 'Круглая печать', corner: 'Угловой штамп', kopia: 'Штамп «Копия верна»', datter: 'Штамп-датер',
+             facsimile: 'Факсимиле', doctor: 'Печать врача', triangle: 'Треугольный штамп', oval: 'Овальный штамп' };
+  var PL = { card: 'Визитки 90×50 мм', flyer: 'Листовки и флаеры', booklet: 'Буклеты и евробуклеты',
+             photo: 'Печать фотографий', print: 'Печать документов и копии' };
+  var IL = { make: 'Изготовление печати или штампа', clishe: 'Клише (штемпельная резина)', tooling: 'Новая оснастка',
+             pad: 'Подушка / восстановление', ink: 'Краска или заправка', polygraphy: 'Полиграфия', help: 'Подбор решения' };
+
+  function recommend() {
+    var intent = answers.intent || 'make', c = ink(), sur = c.sur ? CFG.inkSurcharge : 0;
+    var name = (answers.name || '').trim(), city = (answers.city || '').trim(), unp = (answers.unp || '').trim();
+
+    if (intent === 'polygraphy') {
+      var pk = answers.polyKind || 'card';
+      var tl = pk === 'card' ? '1–2 рабочих дня (тираж от 24 шт.)' : pk === 'booklet' ? '2–3 рабочих дня' : pk === 'photo' ? '10–20 минут' : '1–2 рабочих дня';
+      var why = [];
+      if (pk === 'card') why.push('Визитки 90×50 мм на бумаге от 300 г/м², односторонние и двусторонние, можно с матовой ламинацией. Тираж от 24 штук.');
+      else if (pk === 'booklet') why.push('Евробуклет в развёрнутом виде А6, А5 или А4, печать 4+4, один или два сгиба — биговку и фальцовку делаем сами.');
+      else if (pk === 'photo') why.push('6-цветная струйная печать на глянцевой бумаге 230 г/м² — яркая цветопередача, подходит для альбомного хранения.');
+      else if (pk === 'print') why.push('Печать документов и копий на лазере, ч/б и цвет, формат до А4.');
+      else why.push('Листовки и флаеры — печать 4+0 или 4+4, форматы А6–А4, бумага от 130 г/м².');
+      why.push('На сайте есть калькулятор: задаёте формат, цветность, бумагу и тираж — цена считается сразу.');
+      var lns = [];
+      if (name) lns.push(name);
+      lns.push(PL[pk]);
+      if (city) lns.push('г. ' + city);
+      return { intent: intent, kindLabel: PL[pk], shape: 'rect', size: pk === 'card' ? '90×50 мм' : 'формат уточним',
+        tooling: 'печать в собственной типографии', price: CFG.prices.poly[pk], priceBase: CFG.prices.poly[pk],
+        priceNote: 'без НДС, точно — по тиражу на калькуляторе', inkLabel: 'полноцветная печать', sur: 0,
+        timeline: 'Срок: ' + tl, lines: lns, top: '', bot: '', center: [],
+        why: why, docs: ['Готовый макет (PDF/JPG) или описание, что разместить', 'Тираж, бумага, стороны печати', 'Наличный или безналичный расчёт'],
+        warns: ['Макет в подборе — предварительный: перед печатью покажем пробный лист или макет на согласование.'],
+        sample: null, alts: [], links: [['Калькулятор на главной', 'index.html#calc'], ['Визитки в Берёзе', 'vizitki-bereza.php']] };
+    }
+
+    var kind = inferKind();
+    if (intent === 'clishe' || intent === 'tooling' || intent === 'pad' || intent === 'ink') {
+      var base = intent === 'clishe' ? CFG.prices.clishe : intent === 'tooling' ? CFG.prices.tooling : intent === 'pad' ? CFG.prices.pad : CFG.prices.ink;
+      var sm = pickSample(kind, answers.forWho, 0);
+      var wr = [], wy = [];
+      if (intent === 'clishe') { wy.push('Если корпус оснастки целый, достаточно изготовить только клише — это дешевле новой печати, а оснастка остаётся ваша.'); wy.push('Клише делаем по вашему оттиску или фото оснастки: важно попасть в размер и тип крепления.'); }
+      if (intent === 'tooling') wy.push('Новая оснастка с перестановкой вашего клише — когда корпус разбился или надоел. Рисунок оттиска не меняется.');
+      if (intent === 'pad') wy.push('Подушка — расходник: сохнет, забивается краской, даёт рваный оттиск. Замена или восстановление часто решает вопрос без новой печати.');
+      if (intent === 'ink') wy.push('Заправка или смена краски — быстрый вариант. Смена цвета требует другого красящего состава и обычно новой подушки.');
+      if (sur) wy.push('Цвет «' + c.label.toLowerCase() + '» — ' + CFG.inkSurcharge + ' BYN сверх цены: меняем краску и подушку.');
+      wr.push('Пришлите фото оснастки и текущего оттиска в Telegram ' + '@brendmedia или принесите к нам — точно определим размер, крепление и тип краски.');
+      wr.push(CFG.disclaimer);
+      return { intent: intent, kindLabel: (KL[kind] || 'Изделие') + ' — ' + (intent === 'clishe' ? 'клише' : intent === 'tooling' ? 'оснастка' : intent === 'pad' ? 'подушка' : 'краска'),
+        shape: sm ? sm.shape : (kind === 'seal' || kind === 'doctor' ? 'round' : 'rect'),
+        size: sm ? sm.size : (kind === 'seal' ? 'Ø40 мм' : '47×18 мм'), tooling: toolingText(intent),
+        price: withInk(base), priceBase: base, priceNote: 'без НДС, точно — по фото оснастки и размеру',
+        inkLabel: c.label, sur: sur, timeline: timeline(intent === 'ink' || intent === 'pad' ? 'в офисе 20–40 минут' : ''),
+        lines: sm ? sm.lines : [], top: sm ? sm.topArc : '', bot: sm ? sm.bottomArc : '', center: sm ? sm.centerLines : [],
+        why: wy, docs: ['Фото оснастки и текущего оттиска', answers.dataWay === 'here' && name ? 'Текст: ' + name : 'Данные, если что-то меняем', 'Наличный или безналичный расчёт'],
+        warns: wr, sample: sm, alts: samples.filter(function (s) { return s.kind === kind && (!sm || s.id !== sm.id); }).slice(0, 3), links: [] };
+    }
+
+    /* изготовление */
+    var shape = 'round', size, price, top = '', bot = '', center = [], lines = [], why2 = [], warns2 = [];
+    var showSample = answers.dataWay && answers.dataWay !== 'here';
+    if (showSample) warns2.push('Точные наименование и адрес внесём сами по документам — сейчас показан образец компоновки.');
+
+    if (kind === 'seal' || kind === 'doctor') {
+      size = kind === 'doctor' ? 'Ø38 мм' : answers.forWho === 'ip' ? 'Ø38 мм' : name.length > 44 ? 'Ø45 мм' : 'Ø40 мм';
+      price = CFG.prices.seal;
+      if (kind === 'doctor') {
+        top = upStr('Врач ' + (name || 'Фамилия Имя Отчество')); bot = upStr('г. ' + (city || 'Берёза')); center = ['ВРАЧ'];
+        why2.push('На врачебной печати — ФИО и специальность. Ø38 мм стандартен: текст читается полностью.');
+        warns2.push('Частная медицинская деятельность ведётся по лицензии — уточним документы.');
+      } else if (answers.forWho === 'ip') {
+        top = upStr('ИП ' + (name || 'Фамилия Имя Отчество')); bot = unp ? 'УНП ' + unp : upStr('г. ' + (city || 'город')); center = [upStr(city || 'город')];
+        warns2.push('Для ИП круглая печать по закону необязательна, но банки и контрагенты часто её просят.');
+        why2.push('Ø38 мм — обычный размер для ИП: ФИО, «ИП», УНП и город читаются без мельчения.');
+      } else {
+        top = upStr(name || 'Название организации как в уставе'); bot = upStr('Республика Беларусь');
+        center = [upStr(city || 'город'), unp ? 'УНП ' + unp : ''].filter(function (x) { return x; });
+        if (answers.forWho === 'org' || answers.purpose === 'contracts')
+          why2.push('Круглая печать организации обязательна: полное наименование, организационно-правовая форма и местонахождение — город или район.');
+        why2.push(name.length > 44 ? 'Наименование длинное, берём Ø45 мм — иначе текст мельчит в оттиске.' : 'Ø40 мм — стандарт для организаций: наименование, город и УНП помещаются читаемо.');
+        why2.push('Текст на белорусском или русском — как записано в уставе или свидетельстве.');
+      }
+      if (answers.purpose === 'personal') warns2.push('Круглая печать организации частным лицам не делается — предложим именной или овальный штамп.');
+    } else if (kind === 'corner') {
+      shape = 'rect';
+      var cnt = 2 + (city ? 1 : 0) + (unp ? 1 : 0);
+      size = cnt >= 4 ? '60×40 мм' : '47×18 мм';
+      price = CFG.prices.stamps[size];
+      if (name) lines.push(name);
+      if (city) lines.push('г. ' + city);
+      if (unp) lines.push('УНП ' + unp);
+      if (!lines.length) lines = ['Название организации', 'Юридический адрес', 'тел. ' + CFG.phoneLabel];
+      why2.push(size === '60×40 мм' ? 'Полный блок реквизитов комфортно встаёт в формат 60×40 мм — он самый популярный для накладных и счетов.' : 'Для одной-двух строк хватает компактного штампа: не перекрывает текст и стоит дешевле.');
+      why2.push('Угловой штамп по форме не регламентирован — набор строк выбираете вы.');
+    } else if (kind === 'kopia') {
+      shape = 'rect'; size = '38×14 мм'; price = CFG.prices.kopia;
+      lines = ['КОПИЯ ВЕРНА', name || 'ООО «Название»', 'подпись, дата'];
+      why2.push('Штамп 38×14 мм заверяет копию одним нажатием и не закрывает текст документа.');
+    } else if (kind === 'datter') {
+      shape = 'rect'; size = '47×18 мм'; price = CFG.prices.stamps['47×18 мм'];
+      lines = ['«___» ____________ 20__ г.', name || 'Название организации'];
+      why2.push('Датер сам набирает текущую дату — не нужно крутить колёсики на каждом документе.');
+    } else if (kind === 'facsimile') {
+      shape = 'rect'; size = 'по образцу подписи'; price = CFG.prices.kopia; lines = [name || 'Подпись руководителя'];
+      why2.push('Факсимиле экономит время на массовых однотипных документах.');
+      warns2.push('На договорах и финансовых документах, где нужна собственноручная подпись, факсимиле рискованно — документ могут оспорить.');
+    } else if (kind === 'triangle') {
+      shape = 'triangle'; size = 'вписан в Ø45 мм'; price = CFG.prices.seal;
+      lines = [name || 'Название организации'].concat(city ? ['г. ' + city] : []);
+      why2.push('Треугольная форма выглядит нестандартно — берут для фирменных и юбилейных оттисков.');
+      warns2.push('Треугольный штамп не заменяет обязательную круглую печать организации.');
+    } else {
+      shape = 'oval'; size = '55×35 мм'; price = CFG.prices.seal;
+      lines = [name ? upStr(name) : 'ИВАНОВ И. И.', 'ЭКСЛИБРИС', city ? 'г. ' + upStr(city) : 'БИБЛИОТЕКА'];
+      why2.push('Овал компактнее круга и хорошо смотрится на книжной странице — классический экслибрис.');
+      warns2.push('Для частных лиц делаем именные штампы и экслибрисы.');
+    }
+    if (answers.tooling === 'wood') why2.push('Ручная деревянная оснастка дешевле, но оттиск нужно ставить с усилием — вариант для редкого использования.');
+    else if (answers.tooling === 'premium') why2.push('Премиум-оснастка тяжелее и долговечнее — для больших штампов и ежедневной нагрузки.');
+    else why2.push('Автоматическая пластиковая оснастка даёт чёткий оттиск одним нажатием и прячет клише.');
+
+    var sm2 = pickSample(kind, answers.forWho, (kind === 'corner' && typeof cnt !== 'undefined') ? cnt : 0);
+    return { intent: intent, kindLabel: KL[kind], shape: shape, size: size, tooling: toolingText(intent),
+      price: withInk(price), priceBase: price,
+      priceNote: 'без НДС · ' + (sur ? 'цвет «' + c.label.toLowerCase() + '» +' + CFG.inkSurcharge + ' BYN' : 'синий цвет входит в цену'),
+      inkLabel: c.label, sur: sur, timeline: timeline(),
+      top: top, bot: bot, center: center, lines: lines, why: why2, docs: documents(kind), warns: warns2,
+      sample: sm2, alts: samples.filter(function (s) { return s.kind === kind && (!sm2 || s.id !== sm2.id); }).slice(0, 3),
+      links: [['Все образцы эскизов', 'images/escizy/'], ['Каталог на сайте', 'index.html#catalog']] };
+  }
+
+  function upStr(s) { return String(s).toUpperCase(); }
+
+  /* ---------------- отрисовка ---------------- */
+  function renderSolution() {
+    solution = recommend();
+    edit = { top: solution.top, bot: solution.bot, center: (solution.center || []).join(' '), lines: (solution.lines || []).slice() };
+    inkId = solution.sur ? inkId : (answers.inkColor || 'blue');
+    applied = solution.sample ? solution.sample.id : null;
+    drawPreview(); renderInks(); renderFields(); renderSamples(); paintSolution();
+    say('Готово. Справа — **предварительный макет** и ближайший образец эскиза; там же цена, срок, цвет и список документов.');
+    say('Обратите внимание: **макет предварительный**. Когда вы принесёте документы или пришлёте их в Telegram / на e-mail, мы подготовим эскиз по точным данным и пришлём его на согласование. Изготавливаем только после вашего согласия.');
+    renderChips(null);
+  }
+
+  function renderInks() {
+    inksEl.innerHTML = '';
+    CFG.inks.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'as-ink' + (inkId === c.id ? ' on' : '');
+      b.innerHTML = '<i style="background:' + c.hex + '"></i>' + c.label + ' · ' + c.note;
+      b.onclick = function () { inkId = c.id; paintSolution(); drawPreview(); renderInks(); };
+      inksEl.appendChild(b);
+    });
+  }
+
+  function renderFields() {
+    var h = '';
+    if (solution.shape === 'round') {
+      h += fld('Верхняя дуга', 'top', edit.top) + fld('Нижняя дуга', 'bot', edit.bot) + fld('В центре', 'center', edit.center);
+    } else {
+      edit.lines.forEach(function (l, i) { h += fld(i === 0 ? 'Первая строка' : 'Строка ' + (i + 1), 'line' + i, l); });
+    }
+    fieldsEl.innerHTML = h;
+    Array.prototype.forEach.call(fieldsEl.querySelectorAll('input'), function (inp) {
+      inp.addEventListener('input', function () {
+        var k = inp.getAttribute('data-k');
+        if (k === 'top') edit.top = inp.value;
+        else if (k === 'bot') edit.bot = inp.value;
+        else if (k === 'center') edit.center = inp.value;
+        else edit.lines[Number(k.slice(4))] = inp.value;
+        drawPreview();
+      });
+    });
+  }
+  function fld(label, key, value) {
+    return '<div class="as-field"><label>' + label + '</label><input type="text" data-k="' + key + '" value="' + String(value == null ? '' : value).replace(/"/g, '&quot;') + '"></div>';
+  }
+
+  function renderSamples() {
+    var list = solution && solution.alts && solution.alts.length
+      ? [solution.sample].concat(solution.alts).filter(Boolean)
+      : samples.slice(0, 6);
+    var h = '';
+    list.forEach(function (s) {
+      h += '<button type="button" class="as-sample' + (applied === s.id ? ' on' : '') + '" data-id="' + s.id + '" title="' + s.label.replace(/"/g, '&quot;') + '">' +
+        '<img src="' + s.file + '" alt="' + s.label.replace(/"/g, '&quot;') + '" loading="lazy">' +
+        '<span>' + s.size + '</span></button>';
+    });
+    samplesEl.innerHTML = h;
+    Array.prototype.forEach.call(samplesEl.querySelectorAll('.as-sample'), function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-id');
+        for (var i = 0; i < samples.length; i++) {
+          if (samples[i].id === id) applySample(samples[i]);
+        }
+      };
+    });
+  }
+
+  function applySample(s) {
+    applied = s.id;
+    edit = { top: s.topArc, bot: s.bottomArc, center: (s.centerLines || []).join(' '), lines: (s.lines || []).slice() };
+    solution.shape = s.shape; solution.size = s.size;
+    if (!answers.kind) answers.kind = s.kind;
+    drawPreview(); renderFields(); renderSamples(); paintSolution();
+    say('Показываю образец «' + s.label + '».' + (s.note ? ' ' + s.note : '') + '\n\n**Это предварительный макет:** точные данные внесём по документам и пришлём эскиз на согласование.');
+  }
+
+  function drawPreview() {
+    var s = solution;
+    if (!s) { previewEl.innerHTML = '<div class="as-empty">Здесь появится макет</div>'; return; }
+    var c = ink();
+    var body = '';
+    if (s.shape === 'round') {
+      var ctr = (edit.center || '').split(' ').filter(Boolean);
+      if (!ctr.length) ctr = s.center || [];
+      var topSize = fit([edit.top || ''], 18, 26), botSize = fit([edit.bot || ''], 15, 22);
+      var mid = ctr.map(function (line, i) {
+        return '<text x="150" y="' + (150 + (i - (ctr.length - 1) / 2) * 28 + 7) + '" text-anchor="middle" font-family="serif" font-size="' + fit([line], 21, 15) + '" font-weight="bold" fill="' + c.hex + '">' + xml(line) + '</text>';
+      }).join('');
+      body = '<svg viewBox="0 0 300 300" width="250" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs><path id="pT" d="M 38,150 A 112,112 0 0 1 262,150" fill="none"/><path id="pB" d="M 262,150 A 112,112 0 0 1 38,150" fill="none"/></defs>' +
+        '<circle cx="150" cy="150" r="142" fill="none" stroke="' + c.hex + '" stroke-width="4"/>' +
+        '<circle cx="150" cy="150" r="104" fill="none" stroke="' + c.hex + '" stroke-width="1.6"/>' +
+        (edit.top ? '<text font-family="serif" font-size="' + topSize + '" font-weight="bold" fill="' + c.hex + '"><textPath href="#pT" startOffset="50%" text-anchor="middle">' + xml(edit.top) + '</textPath></text>' : '') +
+        (edit.bot ? '<text font-family="serif" font-size="' + botSize + '" font-weight="bold" fill="' + c.hex + '"><textPath href="#pB" startOffset="50%" text-anchor="middle">' + xml(edit.bot) + '</textPath></text>' : '') +
+        mid + '</svg>';
+    } else if (s.shape === 'triangle') {
+      body = svgPoly('polygon', '150,14 286,246 14,246', edit.lines, c.hex, 300, 270, 150);
+    } else if (s.shape === 'oval') {
+      body = svgEllipse(edit.lines, c.hex);
+    } else {
+      body = svgRect(edit.lines, c.hex);
+    }
+    previewEl.innerHTML = body + '<p style="width:100%;text-align:center;font-size:10.5px;color:#94a3b8;margin:6px 0 0">Предварительный макет · эскиз согласуем отдельно</p>';
+  }
+  function xml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fit(arr, base, maxChars) {
+    var longest = 1; arr.forEach(function (t) { longest = Math.max(longest, String(t).length); });
+    return Math.max(11, Math.round(base * Math.min(1, maxChars / longest) * 10) / 10);
+  }
+  function svgRect(lines, col) {
+    var ls = (lines || []).filter(Boolean), w = 340, h = Math.max(110, 44 + ls.length * 34);
+    var body = ls.map(function (l, i) {
+      return '<text x="' + w / 2 + '" y="' + (44 + i * 34) + '" text-anchor="middle" font-family="serif" font-size="' + (i === 0 ? fit(ls, 23, 24) : Math.max(11, fit(ls, 23, 24) - 3)) + '" font-weight="' + (i === 0 ? 'bold' : 'normal') + '" fill="' + col + '">' + xml(l) + '</text>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="300" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="' + (w - 12) + '" height="' + (h - 12) + '" rx="10" fill="none" stroke="' + col + '" stroke-width="3.5"/>' + body + '</svg>';
+  }
+  function svgPoly(tag, points, lines, col, w, h, y0) {
+    var ls = (lines || []).filter(Boolean), sz = fit(ls, 18, 20);
+    var body = ls.map(function (l, i) {
+      return '<text x="' + w / 2 + '" y="' + (y0 + i * 28) + '" text-anchor="middle" font-family="serif" font-size="' + sz + '" font-weight="bold" fill="' + col + '">' + xml(l) + '</text>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="250" xmlns="http://www.w3.org/2000/svg"><polygon points="' + points + '" fill="none" stroke="' + col + '" stroke-width="4" stroke-linejoin="round"/>' + body + '</svg>';
+  }
+  function svgEllipse(lines, col) {
+    var ls = (lines || []).filter(Boolean), sz = fit(ls, 19, 22);
+    var body = ls.map(function (l, i) {
+      return '<text x="170" y="' + (94 + i * 27) + '" text-anchor="middle" font-family="serif" font-size="' + sz + '" font-weight="bold" fill="' + col + '">' + xml(l) + '</text>';
+    }).join('');
+    return '<svg viewBox="0 0 340 220" width="300" xmlns="http://www.w3.org/2000/svg"><ellipse cx="170" cy="110" rx="162" ry="102" fill="none" stroke="' + col + '" stroke-width="4"/><ellipse cx="170" cy="110" rx="142" ry="86" fill="none" stroke="' + col + '" stroke-width="1.4"/>' + body + '</svg>';
+  }
+
+  function paintSolution() {
+    if (!solution) { solutionEl.innerHTML = ''; return; }
+    var c = ink();
+    var price = c.sur ? solution.priceBase + ' + ' + CFG.inkSurcharge + ' BYN за цвет' : solution.priceBase;
+    var why = solution.why.map(function (r) { return '<li>' + xml(r.replace(/\*\*/g, '')) + '</li>'; }).join('');
+    var warns = solution.warns.map(function (w) { return '<div class="as-warn">⚠️ ' + xml(w.replace(/\*\*/g, '')) + '</div>'; }).join('');
+    var docs = solution.docs.map(function (d) { return '<li>' + xml(d) + '</li>'; }).join('');
+    var proc = CFG.process.map(function (p, i) { return '<li>' + xml(p) + '</li>'; }).join('');
+    var links = (solution.links || []).map(function (l) { return '<li><a href="' + l[1] + '" style="color:#2563eb">' + xml(l[0]) + '</a></li>'; }).join('');
+    solutionEl.innerHTML =
+      '<h2 style="margin-top:18px">Подобранное решение</h2>' +
+      '<p style="margin:0;font-size:11px;font-weight:800;text-transform:uppercase;color:#94a3b8">' + xml(IL[solution.intent] || '') + '</p>' +
+      '<p style="margin:4px 0 0;font-weight:800;font-size:15px">' + xml(solution.kindLabel) + ', клише ' + xml(solution.size) + '</p>' +
+      '<p style="margin:4px 0 0;color:#475569;font-size:13px">' + xml(solution.tooling) + '</p>' +
+      '<div class="as-row"><div class="as-stat"><small>Цена</small><b>' + xml(price) + '</b><div style="font-size:11px;color:#64748b">' + xml(solution.priceNote) + '</div></div>' +
+      '<div class="as-stat g"><small>Срок</small><b style="font-size:12.5px">' + xml(solution.timeline) + '</b></div></div>' +
+      '<ul class="as-list">' + why + '</ul>' + warns +
+      '<div class="as-info"><b>Как пройдёт заказ</b><ol class="as-list" style="margin-top:6px">' + proc + '</ol>' +
+      '<div style="margin-top:8px;font-size:12.5px">' + xml(CFG.disclaimer) + '</div></div>' +
+      '<p style="margin:14px 0 0;font-weight:700;font-size:13px">Что нужно для заказа</p><ul class="as-list" style="margin-top:4px">' + docs + '</ul>' +
+      (links ? '<ul class="as-list">' + links + '</ul>' : '') +
+      '<div class="as-order"><input id="ordName" type="text" placeholder="Ваше имя">' +
+      '<input id="ordPhone" type="tel" placeholder="Телефон *">' +
+      '<p style="font-size:11.5px;color:#64748b;margin:0">Фото свидетельства и юридический адрес можно прислать позже — в Telegram или на e-mail. Данные внесём в эскиз сами.</p>' +
+      '<button type="button" id="ordBtn">Отправить заявку с макетом</button>' +
+      '<div class="as-links"><a href="tel:' + CFG.phone + '">Позвонить</a><a href="' + CFG.viber + '">Viber</a>' +
+      '<a href="' + CFG.telegram + '" target="_blank" rel="noopener">Telegram</a><a href="mailto:' + CFG.email + '">E-mail</a></div>' +
+      '<p style="font-size:11px;color:#94a3b8;margin:0;text-align:center">' + CFG.address + '</p></div>';
+    document.getElementById('ordBtn').onclick = submitOrder;
+  }
+
+  function solutionText() {
+    var s = solution, c = ink();
+    var parts = ['Подбор на сайте (ассистент):', 'Назначение: ' + (IL[s.intent] || ''),
+      'Что подобрано: ' + s.kindLabel + ', клише ' + s.size, 'Оснастка: ' + s.tooling,
+      'Цвет: ' + c.label + (c.sur ? ' (+' + CFG.inkSurcharge + ' BYN)' : ' (синий, входит в цену)'),
+      'Цена ориентировочно: ' + (c.sur ? s.priceBase + ' + ' + CFG.inkSurcharge + ' BYN за цвет' : s.priceBase),
+      'Срок: ' + s.timeline];
+    if (s.shape === 'round') parts.push('Макет: верх — ' + edit.top + '; центр — ' + edit.center + '; низ — ' + edit.bot);
+    else parts.push('Текст: ' + (edit.lines || []).filter(Boolean).join(' / '));
+    if (applied) parts.push('Образец эскиза: ' + applied);
+    if (answers.name) parts.push('Название от клиента: ' + answers.name);
+    if (answers.city) parts.push('Город: ' + answers.city);
+    if (answers.unp && answers.unp.trim()) parts.push('УНП: ' + answers.unp);
+    if (answers.dataWay) parts.push('Данные передаст: ' + ({ here: 'напишет в диалоге', photo: 'фото документов в Telegram/на почту', office: 'принесёт в офис', sample: 'нужен только образец эскиза' })[answers.dataWay]);
+    parts.push('', 'Важно: макет предварительный, эскиз согласуем до изготовления.');
+    return parts.join('\n');
+  }
+
+  function submitOrder() {
+    var phone = document.getElementById('ordPhone').value.trim();
+    var nm = document.getElementById('ordName').value.trim();
+    if (!phone) { say('Оставьте телефон — иначе не сможем связаться по заказу.'); return; }
+    fetch(CFG.leads, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: nm, phone: phone, contactType: 'form',
+        service: 'Подбор оснастки: ' + solution.kindLabel + ' ' + solution.size,
+        message: solutionText(), sourcePage: 'assistant.html'
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) {
+        toParent('order');
+        say('Заявка принята. Свяжемся, попросим документы, подготовим эскиз на согласование — и только после вашего согласия изготовим. Быстрее будет, если сразу пришлёте фото свидетельства в Telegram.');
+      } else throw new Error('bad');
+    }).catch(function () {
+      say('Не удалось отправить автоматически. Позвоните: ' + CFG.phoneLabel + ' или напишите в Viber/Telegram, приложив описание макета.');
+    });
+  }
+
+  function applyFree(text) {
+    var p = parseFree(text);
+    for (var k in p.out) if (p.out.hasOwnProperty(k)) answers[k] = p.out[k];
+    if (p.out.inkColor) inkId = p.out.inkColor;
+    if (p.heard.length) say('Понял: ' + p.heard.join(', ') + '.');
+    var step = nextStep();
+    if (step && !step.o && !answers[step.id]) answers[step.id] = text;
+    advance();
+  }
+
+  function handleText() {
+    var text = inEl.value.trim();
+    if (!text || busy) return;
+    inEl.value = '';
+    say(text, 'user');
+    var step = nextStep();
+
+    if (AI_ENDPOINT) {
+      busy = true;
+      fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'extract', text: text }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          busy = false;
+          if (d && d.answers && Object.keys(d.answers).length) {
+            for (var k in d.answers) answers[k] = d.answers[k];
+            if (d.understood && d.understood.length) say('Понял: ' + d.understood.join(', ') + '.');
+            if (step && !step.o && !answers[step.id]) answers[step.id] = text;
+            advance();
+          } else applyFree(text);
+        })
+        .catch(function () { busy = false; applyFree(text); });
+      return;
+    }
+
+    if (step && !step.o) { answers[step.id] = text; advance(); return; }
+    applyFree(text);
+  }
+
+  document.getElementById('sendBtn').onclick = handleText;
+  inEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') handleText(); });
+  document.getElementById('restartBtn').onclick = function () {
+    answers = {}; solution = null; edit = null; applied = null; inkId = 'blue';
+    chatEl.innerHTML = ''; chipsEl.innerHTML = ''; fieldsEl.innerHTML = ''; solutionEl.innerHTML = ''; samplesEl.innerHTML = '';
+    previewEl.innerHTML = '<div class="as-empty">Здесь появится макет,<br>когда определимся с задачей</div>';
+    start();
+  };
+
+  var micBtn = document.getElementById('micBtn'), rec = null;
+  micBtn.onclick = function () {
+    var Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Ctor) { say('Голосовой ввод не поддерживается в этом браузере. Попробуйте Chrome или напишите текстом.'); return; }
+    if (rec) { try { rec.stop(); } catch (e) {} rec = null; micBtn.textContent = '🎙'; return; }
+    rec = new Ctor(); rec.lang = 'ru-RU'; rec.interimResults = false;
+    rec.onresult = function (e) {
+      var t = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
+      if (t) { inEl.value = t; micBtn.textContent = '🎙'; rec = null; }
+    };
+    rec.onend = function () { micBtn.textContent = '🎙'; rec = null; };
+    try { rec.start(); micBtn.textContent = '⏹'; } catch (e) { rec = null; }
+  };
+
+  function start() {
+    say('Здравствуйте! Я ассистент «Бренд Медиа плюс». Помогу определить, что именно вам нужно: печать или штамп, только клише, оснастка, подушка, краска — или визитки и полиграфия.\n\nОтвечайте кнопками, пишите своими словами или надиктуйте голосом. Макет покажу предварительный: точный эскиз согласуем по вашим документам.');
+    renderInks();
+    advance();
+  }
+
+  // Загружаем образцы эскизов с сайта
+  fetch(CFG.samples).then(function (r) { return r.json(); }).then(function (d) {
+    samples = (d && d.items) || [];
+    if (!samples.length) {
+      samplesEl.innerHTML = '<p style="font-size:12px;color:#94a3b8">Папка images/escizy/ пуста — добавьте образцы и манифест escizy.json</p>';
+      return;
+    }
+    // Если решение уже построено до загрузки манифеста — дорисовываем галерею
+    if (solution) {
+      if (!solution.sample) solution.sample = pickSample(inferKind(), answers.forWho, 0);
+      renderSamples();
+    } else {
+      renderSamples();
+    }
+  }).catch(function () {
+    samplesEl.innerHTML = '<p style="font-size:12px;color:#94a3b8">Не удалось загрузить images/escizy/escizy.json — проверьте путь к папке образцов</p>';
+  });
+
+  start();
+  toParent('ready');
+})();
+</script>
+</body>
+</html>

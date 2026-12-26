@@ -129,6 +129,18 @@ $subject = '=?UTF-8?B?' . base64_encode('Заявка с сайта nomo.by ' . 
 $mailBody = $text . ($tgOk ? '' : "\n\n(!) В Telegram эта заявка НЕ доставлена.");
 $mailOk = function_exists('mail') && @mail($to, $subject, chunk_split(base64_encode($mailBody)), $headers);
 
+// Журнал заявок: пишем в data/leads.json. Ошибка журнала не влияет на отправку заявки.
+require_once __DIR__ . '/_lead-journal.php';
+bm_lead_journal_append([
+    'name'        => $name,
+    'phone'       => $phone,
+    'contactType' => 'form',
+    'service'     => (string)($data['service'] ?? ''),
+    'message'     => $comment,
+    'sourcePage'  => (string)($data['page'] ?? ($_SERVER['HTTP_REFERER'] ?? '')),
+    'status'      => 'new',
+]);
+
 if (!$tgOk && !$mailOk) {
     bm_json_exit(['ok' => false, 'error' => 'Не удалось отправить заявку. Позвоните нам: +375 (29) 224-32-43'], 500);
 }

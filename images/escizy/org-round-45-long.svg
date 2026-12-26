@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 356" width="336" height="356" role="img" aria-label="Круглая печать для длинного наименования, Ø45 мм">
+<rect width="336" height="356" fill="#fdfcf8"/>
+<defs>
+<path id="arcTop" d="M 56,168 A 112,112 0 0 1 280,168" fill="none"/>
+<path id="arcBot" d="M 280,168 A 112,112 0 0 1 56,168" fill="none"/>
+</defs>
+<circle cx="168" cy="168" r="142" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+<circle cx="168" cy="168" r="104" fill="none" stroke="#1e3a8a" stroke-width="1.6"/>
+<text font-family="'Times New Roman', Times, serif" font-size="11" font-weight="bold" fill="#1e3a8a"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ПРОИЗВОДСТВЕННОЕ УНИТАРНОЕ ПРЕДПРИЯТИЕ «ЛУЧ»</textPath></text>
+<text font-family="'Times New Roman', Times, serif" font-size="15" font-weight="bold" fill="#1e3a8a"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">РБ · Г. БЕРЕЗА</textPath></text>
+<text x="168" y="175" text-anchor="middle" font-family="'Times New Roman', Times, serif" font-size="21" font-weight="bold" fill="#1e3a8a">УНП 234567890</text>
+<text x="72" y="176" font-size="13" fill="#1e3a8a" text-anchor="middle">★</text>
+<text x="264" y="176" font-size="13" fill="#1e3a8a" text-anchor="middle">★</text>
+<text x="8" y="348" font-family="'Times New Roman', Times, serif" font-size="11" fill="#94a3b8">Предварительный макет — эскиз согласуется отдельно</text>
+</svg>

@@ -301,7 +301,8 @@ async function sendOrderToServer(payload) {
   });
   let data = null;
   try { data = await res.json(); } catch (e) { data = null; }
-  return { ok: res.ok && data && data.ok, data };
+  if (res.ok && data && data.ok) { if (typeof window.bmGoal === 'function') window.bmGoal('send_form'); }
+    return { ok: res.ok && data && data.ok, data };
 }
 
 function initOrder() {

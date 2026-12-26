@@ -77,6 +77,7 @@ $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach ($urls as $u) {
     $xml .= "  <url>\n";
     $xml .= '    <loc>' . htmlspecialchars($u['loc'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</loc>\n";
+    $xml .= '    <lastmod>' . date('Y-m-d') . "</lastmod>\n";
     if (!empty($u['changefreq'])) {
         $xml .= '    <changefreq>' . $u['changefreq'] . "</changefreq>\n";
     }

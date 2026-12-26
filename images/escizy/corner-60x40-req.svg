@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 222" width="380" height="222" role="img" aria-label="Угловой штамп с реквизитами, 60×40 мм">
+<rect width="380" height="222" fill="#fdfcf8"/>
+<rect x="10" y="10" width="360" height="188" rx="12" fill="none" stroke="#1e3a8a" stroke-width="3.5"/>
+<text x="190" y="72" text-anchor="middle" font-family="'Times New Roman', Times, serif" font-size="16.2" font-weight="bold" fill="#1e3a8a">ООО «Вектор»</text>
+<text x="190" y="108" text-anchor="middle" font-family="'Times New Roman', Times, serif" font-size="13.2" font-weight="normal" fill="#1e3a8a">225209, г. Берёза, ул. Ленина, 66-334</text>
+<text x="190" y="144" text-anchor="middle" font-family="'Times New Roman', Times, serif" font-size="13.2" font-weight="normal" fill="#1e3a8a">тел. +375 (29) 224-32-43</text>
+<text x="190" y="180" text-anchor="middle" font-family="'Times New Roman', Times, serif" font-size="13.2" font-weight="normal" fill="#1e3a8a">УНП 123456789</text>
+<text x="8" y="214" font-family="'Times New Roman', Times, serif" font-size="11" fill="#94a3b8">Предварительный макет — эскиз согласуется отдельно</text>
+</svg>

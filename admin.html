@@ -17,6 +17,7 @@
     <a href="index.html" class="logo">Бренд <span>Медиа плюс</span> — Админ</a>
     <nav class="nav">
       <a href="index.html">← На сайт</a>
+      <a href="admin-leads.html" target="_blank" rel="noopener">Журнал заявок</a>
       <a href="#" id="logoutBtn">Выйти</a>
     </nav>
   </div>
@@ -40,6 +41,8 @@
     <button class="tab" data-tab="prices">Цены калькулятора</button>
     <button class="tab" data-tab="upload">UPLOAD</button>
     <button class="tab" data-tab="settings">Настройки</button>
+    <button class="tab" data-tab="works">Примеры работ</button>
+    <button class="tab" data-tab="leads">Журнал заявок</button>
   </div>
 
   <div class="tab-content active" id="tab-categories">
@@ -127,6 +130,26 @@
       <button class="btn btn-small btn-outline" id="refreshListBtn">Обновить</button>
     </div>
     <div id="filesList" class="upload-files-list"></div>
+  </div>
+
+  <div class="tab-content" id="tab-works">
+    <h2>Примеры работ и сроки</h2>
+    <p class="muted" style="font-size:13px;color:#64748b;margin:-4px 0 10px">
+      Карточки показываются на посадочных страницах — печати, визитки, чипы.
+      Пример попадает на страницу услуги, если его типы совпадают с типами товара и включён флажок «Показывать».
+    </p>
+    <iframe src="admin-works.html" title="Редактор примеров работ" loading="lazy"
+      style="width:100%;height:920px;border:1px solid #e2e8f0;border-radius:12px;background:#fff"></iframe>
+  </div>
+
+  <div class="tab-content" id="tab-leads">
+    <h2>Журнал заявок</h2>
+    <p class="muted" style="font-size:13px;color:#64748b;margin:-4px 0 10px">
+      Все заявки с сайта: форма, телефон, Viber, Telegram. Хранятся в <code>data/leads.json</code>.
+      Статусы и экспорт в CSV для Excel.
+    </p>
+    <iframe src="admin-leads.html" title="Журнал заявок" loading="lazy"
+      style="width:100%;height:820px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc"></iframe>
   </div>
 
   <div class="tab-content" id="tab-settings">

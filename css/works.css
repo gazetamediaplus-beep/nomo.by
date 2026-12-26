@@ -1,0 +1,35 @@
+/* Примеры работ на посадочных страницах (nomo.by) */
+.bm-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.bm-work {
+  display: flex; flex-direction: column; gap: 10px;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;
+  transition: box-shadow .2s, transform .2s;
+}
+.bm-work:hover { box-shadow: 0 8px 24px rgba(0,0,0,.06); transform: translateY(-2px); }
+.bm-work-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.bm-work-date { font-size: 12px; color: #94a3b8; }
+.bm-work h3 { margin: 0; font-size: 16px; line-height: 1.35; color: #0f172a; }
+.bm-work-client { font-size: 13px; font-weight: 600; color: #64748b; }
+.bm-work-desc { margin: 0; font-size: 14px; line-height: 1.55; color: #334155; }
+.bm-work-result {
+  margin: 0; padding-left: 12px; border-left: 2px solid #10b981;
+  font-size: 13px; line-height: 1.5; color: #475569;
+}
+.bm-work-meta { margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bm-work-time {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; color: #1d4ed8;
+  background: #eff6ff; border-radius: 999px; padding: 5px 11px;
+}
+.bm-work-time svg { width: 14px; height: 14px; }
+.bm-works-note {
+  margin-top: 14px; font-size: 13px; color: #64748b;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.bm-works-note a { color: #2563eb; font-weight: 600; text-decoration: none; }
+.bm-works-note a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .bm-works { grid-template-columns: 1fr; gap: 12px; }
+  .bm-work { padding: 15px; }
+}
